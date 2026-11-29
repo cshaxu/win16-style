@@ -3,6 +3,15 @@
 
 #define CHECK(x) do { if(!(x)){fprintf(stderr,"AERO FRAME FAIL line=%d error=%lu\n",__LINE__,GetLastError());return 1;} } while(0)
 
+static unsigned native_paints,native_mouse_moves;
+
+static LRESULT CALLBACK window_proc(HWND window,UINT message,WPARAM wp,LPARAM lp)
+{
+    if(message==WM_NCPAINT)++native_paints;
+    if(message==WM_NCMOUSEMOVE)++native_mouse_moves;
+    return DefWindowProcW(window,message,wp,lp);
+}
+
 static BOOL save_frame(HWND window,PCWSTR path)
 {
     RECT rect;
@@ -51,14 +60,18 @@ int wmain(int argc,WCHAR **argv)
     CHECK(vista || !lstrcmpW(argv[1],L"win7"));
     if(argc==3)SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_UNAWARE);
     else SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
-    WNDCLASSW type={.lpfnWndProc=DefWindowProcW,.hInstance=GetModuleHandleW(NULL),
+    WNDCLASSW type={.lpfnWndProc=window_proc,.hInstance=GetModuleHandleW(NULL),
         .hIcon=LoadIconW(NULL,IDI_APPLICATION),.hbrBackground=(HBRUSH)(COLOR_WINDOW+1),
         .lpszClassName=L"Run16s.AeroFrameProbe"};
     CHECK(RegisterClassW(&type));
     RECT work;
     CHECK(SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0));
+    HMENU menu=CreateMenu(),game=CreatePopupMenu();
+    CHECK(menu && game && AppendMenuW(game,MF_STRING,1,L"&New Game") &&
+        AppendMenuW(menu,MF_POPUP,(UINT_PTR)game,L"&Game") &&
+        AppendMenuW(menu,MF_STRING,2,L"&Help"));
     HWND window=CreateWindowExW(WS_EX_TOPMOST,type.lpszClassName,L"Untitled - Notepad",WS_OVERLAPPEDWINDOW,
-        work.left+16,work.top+16,vista?508:640,vista?384:480,NULL,NULL,type.hInstance,NULL);
+        work.left+16,work.top+16,vista?508:640,vista?384:480,NULL,menu,type.hInstance,NULL);
     CHECK(window);
     ShowWindow(window,SW_SHOWNORMAL);
     MSG msg;
@@ -67,7 +80,9 @@ int wmain(int argc,WCHAR **argv)
     UINT dpi=GetDpiForWindow(window);
     CHECK(dpi && (argc!=3 || dpi==96));
     SendMessageW(window,WM_NCACTIVATE,TRUE,0);
+    unsigned paints=native_paints;
     RedrawWindow(window,NULL,NULL,RDW_FRAME|RDW_INVALIDATE|RDW_UPDATENOW);
+    CHECK(native_paints==paints);
     RECT rect,client_rect;
     POINT client={0};
     CHECK(GetWindowRect(window,&rect) && GetClientRect(window,&client_rect) && ClientToScreen(window,&client));
@@ -81,16 +96,36 @@ int wmain(int argc,WCHAR **argv)
     CHECK(client.x-rect.left==MulDiv(8,dpi,96));
     CHECK(rect.right-client.x-client_rect.right==MulDiv(8,dpi,96));
     CHECK(rect.bottom-client.y-client_rect.bottom==MulDiv(8,dpi,96));
-    CHECK(client.y-rect.top==MulDiv(8,dpi,96)+MulDiv(vista?20:22,dpi,96));
-    CHECK(rect.right-right==MulDiv(6,dpi,96));
+    int title_height=MulDiv(8,dpi,96)+MulDiv(vista?20:22,dpi,96);
+    CHECK(client.y-rect.top>title_height);
+    CHECK(rect.right-right==MulDiv(vista?7:6,dpi,96));
+    POINT cursor={rect.left+120,rect.top+MulDiv(10,dpi,96)};
+    LPARAM position=MAKELPARAM(cursor.x,cursor.y);
+    unsigned moves=native_mouse_moves;
+    COLORREF still=sample(window,120,MulDiv(10,dpi,96));
+    for(unsigned i=0;i<24;++i){
+        SendMessageW(window,WM_NCMOUSEMOVE,HTCAPTION,position);
+        SendMessageW(window,WM_NCMOUSEMOVE,HTTOP,MAKELPARAM(cursor.x,rect.top+1));
+        SendMessageW(window,WM_NCMOUSELEAVE,0,0);
+        CHECK(still==sample(window,120,MulDiv(10,dpi,96)));
+    }
+    CHECK(native_mouse_moves==moves);
+    const POINT rim[]={{250,0},{0,125},{rect.right-rect.left-1,125},{250,rect.bottom-rect.top-1}};
+    for(unsigned i=0;i<ARRAYSIZE(rim);++i){
+        COLORREF edge=sample(window,rim[i].x,rim[i].y);
+        CHECK(edge!=CLR_INVALID && GetRValue(edge)>=125 && GetGValue(edge)>=145 && GetBValue(edge)>=160);
+    }
     for(unsigned i=0;i<ARRAYSIZE(slots);++i){
         RECT box=title.rgrect[slots[i]];
-        CHECK(box.top==rect.top && box.right-box.left==MulDiv(widths[i],dpi,96));
-        CHECK(box.bottom-box.top==MulDiv(vista?19:20,dpi,96));
+        CHECK(box.top-rect.top==MulDiv(1,dpi,96) && box.right-box.left==MulDiv(widths[i],dpi,96));
+        CHECK(box.bottom-box.top==MulDiv(vista?18:20,dpi,96));
         POINT point={(box.left+box.right)/2,(box.top+box.bottom)/2};
         LPARAM position=MAKELPARAM(point.x,point.y);
         CHECK(SendMessageW(window,WM_NCHITTEST,0,position)==hits[i]);
         SendMessageW(window,WM_NCMOUSEMOVE,hits[i],position);
+        TITLEBARINFOEX hover={.cbSize=sizeof(hover)};
+        SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&hover);
+        CHECK(hover.rgstate[slots[i]]&STATE_SYSTEM_HOTTRACKED);
         SendMessageW(window,WM_NCLBUTTONDOWN,hits[i],position);
         CHECK(GetCapture()==window);
         SendMessageW(window,WM_CANCELMODE,0,0);

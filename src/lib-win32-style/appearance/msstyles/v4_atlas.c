@@ -4,6 +4,7 @@
 #include "classic_theme.h"
 #include "lib-win32-style/application/window/caption_paint.h"
 #include <stdlib.h>
+#include <string.h>
 #include <wchar.h>
 
 enum { image_atlas=213, atlas_rectangle=8002, image_count=2401, sizing_margins=3601 };
@@ -41,7 +42,7 @@ HRESULT msstyles_v4_atlas_open(const msstyles_v4_theme *theme,IWICImagingFactory
 }
 
 typedef struct aero_frame_profile {
-    unsigned top,caption_height,button_height,minimize,maximize,close;
+    unsigned top,caption_height,button_height,right_inset,minimize,maximize,close;
 } aero_frame_profile;
 
 static COLORREF frame_backing(BOOL active)
@@ -60,8 +61,8 @@ static HRESULT frame_profile(const msstyles_v4_theme *theme,aero_frame_profile *
     status=msstyles_v4_theme_png(theme,L"STREAM",atlas.short_value,&png,&size);
     if(FAILED(status))return status;
     /* The two supported DWM schemas use different part numbers and frame metrics. */
-    if(size.cx==1199 && size.cy==774)*out=(aero_frame_profile){57,20,19,26,25,43};
-    else if(size.cx==1357 && size.cy==780)*out=(aero_frame_profile){56,22,20,28,27,49};
+    if(size.cx==1199 && size.cy==774)*out=(aero_frame_profile){57,20,18,7,26,25,43};
+    else if(size.cx==1357 && size.cy==780)*out=(aero_frame_profile){56,22,20,6,28,27,49};
     else return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
     return S_OK;
 }
@@ -103,6 +104,28 @@ static void dispose_button(style_frame_sprite_button *button)
     for(unsigned i=0;i<ARRAYSIZE(button->variants);++i)dispose_strip(&button->variants[i].image);
 }
 
+/* Remove the atlas bleed before scaling. Keep the retained edge samples
+ * fixed at the source DPI and stretch only the interior. */
+static BOOL trim_strip(style_dib_strip *strip,RECT crop)
+{
+    if(strip->width<=(unsigned)(crop.left+crop.right) ||
+       strip->height<=(unsigned)(crop.top+crop.bottom))return FALSE;
+    unsigned width=strip->width-crop.left-crop.right,height=strip->height-crop.top-crop.bottom;
+    BYTE *pixels=(BYTE *)strip->bits;
+    for(unsigned i=0;i<strip->count;++i){
+        for(unsigned y=0;y<height;++y){
+            memmove(pixels+((size_t)i*height+y)*strip->stride,
+                pixels+((size_t)i*strip->height+y+crop.top)*strip->stride+crop.left*4,width*4);
+        }
+    }
+    strip->width=width;strip->height=height;
+    strip->margins.left=max(0,strip->margins.left-crop.left);
+    strip->margins.top=max(0,strip->margins.top-crop.top);
+    strip->margins.right=max(0,strip->margins.right-crop.right);
+    strip->margins.bottom=max(0,strip->margins.bottom-crop.bottom);
+    return TRUE;
+}
+
 void msstyles_v4_frame_dispose(style_frame_sprites *sprites)
 {
     dispose_strip(&sprites->caption);
@@ -125,24 +148,38 @@ static HRESULT atlas_button(const msstyles_v4_atlas *atlas,unsigned face,unsigne
         result=msstyles_v4_atlas_strip(atlas,glyph+i,&button->variants[i].image);
         button->variants[i].minimum_dpi=dpi[i];
     }
+    if(SUCCEEDED(result)){
+        RECT crop={0,1,0,1};
+        if(!trim_strip(&button->face,crop) || !trim_strip(&button->inactive_face,crop))
+            return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+        button->content.bottom=2;
+        if(glyph==25)button->content.left=2;
+    }
     return result;
 }
 
-static void flatten_frame(style_dib_strip *strip)
+static HRESULT flatten_frame(style_dib_strip *strip,RECT outer)
 {
+    if(!trim_strip(strip,outer))return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     for(unsigned state=0;state<strip->count;++state){
         COLORREF backing=frame_backing(!state);
         const BYTE under[]={GetBValue(backing),GetGValue(backing),GetRValue(backing)};
-        BYTE *pixel=(BYTE *)strip->bits+(size_t)state*strip->height*strip->stride;
         for(unsigned y=0;y<strip->height;++y){
+            BYTE *pixel=(BYTE *)strip->bits+((size_t)state*strip->height+y)*strip->stride;
             for(unsigned x=0;x<strip->width;++x,pixel+=4){
                 unsigned alpha=pixel[3];
+                /* This edge is the glass shadow. On an opaque frame give it
+                 * a light tinted rim while retaining the inner bevel. */
+                if((outer.left && !x) || (outer.right && x+1==strip->width) ||
+                   (outer.top && !y) || (outer.bottom && y+1==strip->height))
+                    alpha=(alpha+2)/4;
                 for(unsigned i=0;i<ARRAYSIZE(under);++i)
                     pixel[i]=(BYTE)((pixel[i]*alpha+under[i]*(255-alpha)+127u)/255u);
                 pixel[3]=255;
             }
         }
     }
+    return S_OK;
 }
 
 HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_sprites *out)
@@ -157,21 +194,23 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
         &IID_IWICImagingFactory,(void **)&factory);
     msstyles_v4_atlas atlas={0};
     if(SUCCEEDED(result))result=msstyles_v4_atlas_open(theme,factory,L"DWMWindow",&atlas);
-    style_frame_sprites sprites={.border=8,.right_inset=6,.button_height=profile.button_height,
+    style_frame_sprites sprites={.border=8,.right_inset=profile.right_inset,.button_top=1,.button_height=profile.button_height,
         .text_offset={-3,-5},.icon_offset={-2,-4}};
     sprites.button_width[CLASSIC_BUTTON_MINIMIZE]=profile.minimize;
     sprites.button_width[CLASSIC_BUTTON_MAXIMIZE]=profile.maximize;
     sprites.button_width[CLASSIC_BUTTON_HELP]=profile.maximize;
     sprites.button_width[CLASSIC_BUTTON_CLOSE]=profile.close;
-    struct { unsigned part; style_dib_strip *strip; } frames[]={
-        {profile.top,&sprites.caption},{33,&sprites.left},{41,&sprites.right},{1,&sprites.bottom}
+    struct { unsigned part; style_dib_strip *strip; RECT outer; } frames[]={
+        {profile.top,&sprites.caption,{0,1,0,0}},{33,&sprites.left,{1,0,0,0}},
+        {41,&sprites.right,{0,0,1,0}},{1,&sprites.bottom,{0,0,0,1}}
     };
     for(unsigned i=0;i<ARRAYSIZE(frames) && SUCCEEDED(result);++i){
         result=msstyles_v4_atlas_strip(&atlas,frames[i].part,frames[i].strip);
-        if(SUCCEEDED(result))flatten_frame(frames[i].strip);
+        if(SUCCEEDED(result))result=flatten_frame(frames[i].strip,frames[i].outer);
     }
     /* Stretch the middle column and keep the original corner samples. */
     sprites.caption.margins.left=sprites.caption.margins.right=(LONG)sprites.caption.width/2;
+    sprites.caption.margins.top=3;
     sprites.bottom.margins.left=sprites.bottom.margins.right=(LONG)sprites.bottom.width/2;
     const struct { unsigned face,glyph; style_frame_sprite_button *button; } buttons[]={
         {3,25,&sprites.buttons[CLASSIC_BUTTON_MINIMIZE]},{3,21,&sprites.buttons[CLASSIC_BUTTON_MAXIMIZE]},

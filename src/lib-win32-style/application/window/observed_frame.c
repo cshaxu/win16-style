@@ -202,7 +202,8 @@ static BOOL sprite_caption_buttons(HWND window,const style_frame_sprites *sprite
     BOOL maximized=measured && IsZoomed(window);
     LONG edge=maximized?min(outer.right,caption->right):outer.right;
     LONG right=edge-(measured?MulDiv((int)sprites->right_inset,(int)dpi,96):frame+edge_x);
-    LONG top=measured?(maximized?max(outer.top,caption->top):outer.top):outer.top+frame+edge_y;
+    LONG top=measured?(maximized?max(outer.top,caption->top):outer.top)+MulDiv((int)sprites->button_top,(int)dpi,96):
+        outer.top+frame+edge_y;
     for(unsigned i=STYLE_NATIVE_CAPTION_BUTTONS;i>0;--i){
         if(!present[i-1])continue;
         const style_dib_strip *face=&sprites->buttons[CLASSIC_BUTTON_MINIMIZE+i-1].face;
@@ -508,6 +509,17 @@ static BOOL button_input(HWND window,frame_window *frame,UINT message,WPARAM wp,
  * their existing native paths. */
 static BOOL sprite_caption_hover(HWND window,frame_window *frame,UINT message,WPARAM hit)
 {
+    if(frame->theme.sprites.border){
+        WPARAM hover=message==WM_NCMOUSEMOVE && style_caption_role((int)hit)>=CLASSIC_BUTTON_MINIMIZE?hit+1:0;
+        if(hover==frame->native.hover)return TRUE;
+        frame->native.hover=hover;
+        if(hover){
+            TRACKMOUSEEVENT track={.cbSize=sizeof(track),.dwFlags=TME_LEAVE|TME_NONCLIENT,.hwndTrack=window};
+            TrackMouseEvent(&track);
+        }
+        paint(window);
+        return TRUE;
+    }
     if(message==WM_NCMOUSEMOVE &&
        (hit==HTCAPTION || style_caption_role((int)hit)>=CLASSIC_BUTTON_MINIMIZE)){
         WPARAM hover=hit+1;
@@ -592,6 +604,11 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
         }
     }
     if(!IsIconic(window) && compact_enabled(window) && message==WM_NCPAINT){
+        LONG_PTR style=GetWindowLongPtrW(window,GWL_STYLE),ex=GetWindowLongPtrW(window,GWL_EXSTYLE);
+        if(frame->theme.sprites.border && !(style&(WS_HSCROLL|WS_VSCROLL)) && !(ex&WS_EX_CLIENTEDGE)){
+            paint(window);
+            SetLastError(incoming);return 0;
+        }
         HRGN region=style_frame_native_region(window,wp);
         if(region){DefSubclassProc(window,message,(WPARAM)region,lp);DWORD error=GetLastError();
             DeleteObject(region);

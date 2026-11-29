@@ -88,7 +88,7 @@ const style_dib_strip *style_caption_glyph(const style_frame_sprite_button *butt
 typedef struct style_frame_sprites {
     style_dib_strip caption,maximized,left,right,bottom;
     style_frame_sprite_button buttons[CLASSIC_BUTTON_CLOSE+1],restore;
-    unsigned border,right_inset,button_height;
+    unsigned border,right_inset,button_top,button_height;
     unsigned button_width[CLASSIC_BUTTON_CLOSE+1];
     POINT text_offset,icon_offset;
 } style_frame_sprites;
