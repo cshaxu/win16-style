@@ -223,7 +223,7 @@ S3 正式 Win32 静态外框已发布，Vista 和 Win7 各通过 x86/x64 的 96 
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T35 S1 P1 b861b475，两处、七件远端和 1,284 项源码清单已复核。
+- Last verified remote delivery: M0 T36 S3 P2 `7f7362c0`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
