@@ -2,6 +2,33 @@
   "schema": 1,
   "files": [
     {
+      "path": "src/lib-win32-style/appearance/msstyles/v4_theme.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "cce52ae56d515e1922810a40673aec323e89e1de7db7a3ffdf66bb9a5815396e",
+      "disposition": "authored",
+      "review": "T36 S2: read and verify original Vista and Windows 7 v4 theme properties.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/v4_theme.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "baaa1230b23862cb248d3214883f6e3c8a6ec05c16b65e23ca76a4464b0218f1",
+      "disposition": "authored",
+      "review": "T36 S2: read and verify original Vista and Windows 7 v4 theme properties.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
+      "path": "tests/lib-win32-style/appearance/msstyles/v4_theme.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "df59ebe7f871ba8530e08702294bcb3037673b171c007f26e6f14226969e86a0",
+      "disposition": "authored",
+      "review": "T36 S2: read and verify original Vista and Windows 7 v4 theme properties.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
       "path": "tests/run16s-exe/self_elevate_unit.c",
       "source": null,
       "source_blob": null,

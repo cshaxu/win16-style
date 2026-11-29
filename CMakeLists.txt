@@ -303,6 +303,7 @@ add_library(style-msstyles STATIC
   src/lib-win32-style/appearance/msstyles/v3_theme.c
   src/lib-win32-style/appearance/msstyles/v3_frame.c
   src/lib-win32-style/appearance/msstyles/v4_property.c
+  src/lib-win32-style/appearance/msstyles/v4_theme.c
   src/lib-win32-style/appearance/msstyles/v4_tables.c)
 target_include_directories(style-msstyles PUBLIC src)
 target_compile_definitions(style-msstyles PRIVATE _WIN32_WINNT=0x0A00)
@@ -853,6 +854,9 @@ if(BUILD_TESTING)
   target_link_libraries(core-style-msstyles-v4 PRIVATE style-msstyles)
   target_link_options(core-style-msstyles-v4 PRIVATE -municode)
   add_test(NAME core/style-msstyles-v4 COMMAND $<TARGET_FILE:core-style-msstyles-v4>)
+  add_executable(core-style-v4-theme tests/lib-win32-style/appearance/msstyles/v4_theme.c)
+  target_link_libraries(core-style-v4-theme PRIVATE style-msstyles)
+  target_link_options(core-style-v4-theme PRIVATE -municode)
   add_executable(core-style-theme-file tests/lib-win32-style/appearance/msstyles/theme_file.c)
   target_include_directories(core-style-theme-file PRIVATE src)
   target_link_libraries(core-style-theme-file PRIVATE style-msstyles)

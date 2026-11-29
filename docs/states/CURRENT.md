@@ -183,26 +183,29 @@ M0 T35 S1 与 T35 已通过用户验收并收口。Luna 普通 Win32 窗口的�
 M0 T36 S1 的 XP Luna v3 基线已完成。用户验收三配色标题栏，双宽各九个变体读回，
 修正采样后的两轮实窗复验 30/30。见 [S1 收口记录](../history/M0-T36-S1-luna-v3-baseline.md)。
 
-## M0 T36 S2 Packet
+M0 T36 S2 已完成 Vista 和 Win7 原版 Aero 样本提取及双宽 v4 读回。
+见 [S2 证据](../history/M0-T36-S2-aero-v4-readback.md)。
+
+## M0 T36 S3 Packet
 
 | Field | Required record |
 | --- | --- |
 | Identifier Mode | Continuation |
-| Admission And Approval | 用户准入 T36 并要求继续，S1 的 XP Luna 基线已验证。 |
-| Objective | 固定 Vista 与 Win7 Aero 原版样本，验证并补齐 v4 的主题装载及资源读取。 |
-| Non-goals | 静态窗口应用和实时玻璃在后续阶段验证。 |
-| Reference Baseline | T35 正式七件及 S1 双宽 Luna v3 回归。 |
+| Admission And Approval | 用户要求 S2 完成后继续实现 Win32 静态外框，以同 DPI 原版截图验收。 |
+| Objective | 从两代原版 Aero 资源构建并应用静态 Win32 外框。 |
+| Non-goals | 实时玻璃留在 S4，内部控件和现代应用宿主独立验证。 |
+| Reference Baseline | T35 正式七件、S1 Luna 回归及 S2 双宽 v4 读回。 |
 | Candidate Proposal | [T36 实施顺序](../proposals/msstyles-v3-v4.md)。 |
-| Files And ABI Surface | 复用公共 MSStyles 读取组件与产品主题入口，按样本确定 v4 缺口。 |
+| Files And ABI Surface | 复用公共 v4 读取、窗口布局和绘制，不新增发行文件。 |
 | Applicable Rules | M0 固定，按双位宽验证，保留原版样本摘要和正式七件契约。 |
-| Verification | 双宽核对原版 v4 元数据、属性、资源和错误输入，回归 Luna 与经典主题。 |
-| Expected Markers | V3 LUNA PASS，Vista 与 Win7 Aero 样本独立的 v4 读回结果。 |
-| Asset Needs | 本地已定位 Vista 及 Win7 安装镜像，提取后固定来源及文件摘要。 |
-| Reporting Requirements | 区分样本来源、可解析属性、已消费资源和后续应用范围。 |
-| Stop Conditions | 样本身份或可用性不明时先核验来源。 |
-| Exit Criteria | 两代 Aero 的双宽装载和资源读取有实际证据，已有主题回归通过。 |
-| Original Owner Request | 准入 MSStyles v3/v4 主题加载与应用，并确认 v3 基线。 |
-| Similar-Issue Sweep | 盘点现有 v4 表、属性及图像读取，并与原版样本对照。 |
+| Verification | 原版同 DPI 核对外框几何、按钮、状态，并走双宽正式路径及回归。 |
+| Expected Markers | 两代原始素材读取与双宽静态窗口通过记录。 |
+| Asset Needs | S2 固定的 Vista 和 Win7 原版主题与同 DPI 外框截图。 |
+| Reporting Requirements | 区分素材、静态外框、真实窗口行为和未验证项。 |
+| Stop Conditions | 样本身份或截图 DPI 未知时不判断几何验收通过。 |
+| Exit Criteria | 两代原版外框由正式入口应用，双宽验证及同 DPI 截图对照通过。 |
+| Original Owner Request | 跑通双位宽 v4 读取后完成 Win32 静态外框，实时玻璃放到 S4。 |
+| Similar-Issue Sweep | 核对 DWMWindow 部件及状态、原生命中与窗口恢复路径。 |
 
 ## Identifier State
 
@@ -225,8 +228,8 @@ M0 T36 S1 的 XP Luna v3 基线已完成。用户验收三配色标题栏，双�
 - Last allocated T33 S: 1
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
-- Last allocated T36 S: 2
-- Open task: M0 T36 S2，Vista 与 Win7 Aero 原版样本和 v4 读取。
+- Last allocated T36 S: 3
+- Open task: M0 T36 S3，Vista 与 Win7 的 Win32 静态外框。
 
 ## Technical Baseline
 
