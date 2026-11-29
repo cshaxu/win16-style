@@ -2,6 +2,33 @@
   "schema": 1,
   "files": [
     {
+      "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "b203215ed898697c770ae2c3c776c5ac67679e25c98d9a801f7b74716319a1a7",
+      "disposition": "authored",
+      "review": "T36 S3: decode original Aero atlases and verify native drawing.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "6e99c3265136b4d43069e5affb60ffb9ec5a4da130f0b6146eb3a396426fc6dc",
+      "disposition": "authored",
+      "review": "T36 S3: decode original Aero atlases and verify native drawing.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
+      "path": "tests/lib-win32-style/appearance/msstyles/v4_atlas.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "ef05450f263488f2f8a104c7593bfbde87030de52dc25aa29d6decb7f9bc0ca6",
+      "disposition": "authored",
+      "review": "T36 S3: decode original Aero atlases and verify native drawing.",
+      "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
+    },
+    {
       "path": "src/lib-win32-style/appearance/msstyles/v4_theme.h",
       "source": null,
       "source_blob": null,
