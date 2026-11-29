@@ -205,9 +205,11 @@ static BOOL paint_sprite_button(HDC dc,const style_caption_render_model *model,e
     if(!item->face.bits)return FALSE;
     UINT flags=model->flags[role];
     unsigned state=flags&DFCS_INACTIVE?3u:flags&DFCS_PUSHED?2u:flags&DFCS_HOT?1u:0u;
-    if(!model->active && item->face.count>=8)state+=4;
+    const style_dib_strip *face=&item->face;
+    if(!model->active && item->inactive_face.bits)face=&item->inactive_face;
+    else if(!model->active && face->count>=8)state+=4;
     RECT bounds=model->buttons[role];
-    if(!style_dib_strip_draw(dc,bounds,&item->face,state,model->dpi))return FALSE;
+    if(!style_dib_strip_draw(dc,bounds,face,state,model->dpi))return FALSE;
     int dpi=(int)model->dpi;
     bounds.left+=MulDiv(item->content.left,dpi,96);
     bounds.top+=MulDiv(item->content.top,dpi,96);
@@ -233,6 +235,7 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
     if(model->sprites){
         const style_dib_strip *caption=model->maximized?&model->sprites->maximized:&model->sprites->caption;
         RECT image=IsRectEmpty(&model->sprite_band)?model->band:model->sprite_band;
+        if(model->sprites->border)style_caption_fill(dc,image,model->start,model->start,FALSE);
         (void)style_dib_strip_draw(dc,image,caption,model->active?0u:1u,model->dpi);
     }
     RECT text=model->text;
@@ -240,6 +243,8 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
         (presentation->text_mode==STYLE_CAPTION_TEXT_CENTER_CLIP?0:2);
     text.left+=inset;
     text.bottom=min(text.bottom,band.bottom);
+    if(model->sprites)OffsetRect(&text,MulDiv(model->sprites->text_offset.x,(int)model->dpi,96),
+        MulDiv(model->sprites->text_offset.y,(int)model->dpi,96));
     style_caption_title(dc,text,title,font,model->ink,presentation->text_mode);
     for(enum classic_button_role role=CLASSIC_BUTTON_SYSTEM;role<=CLASSIC_BUTTON_CLOSE;++role){
         if(IsRectEmpty(&model->buttons[role]))continue;
@@ -251,6 +256,8 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
     }
     if(model->icon && !IsRectEmpty(&model->icon_bounds)){
         RECT bounds=model->icon_bounds;
+        if(model->sprites)OffsetRect(&bounds,MulDiv(model->sprites->icon_offset.x,(int)model->dpi,96),
+            MulDiv(model->sprites->icon_offset.y,(int)model->dpi,96));
         int width=min(bounds.right-bounds.left,model->icon_size.cx);
         int height=min(bounds.bottom-bounds.top,model->icon_size.cy);
         if(width>0 && height>0)

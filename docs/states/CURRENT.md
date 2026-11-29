@@ -207,8 +207,10 @@ M0 T36 S2 已完成 Vista 和 Win7 原版 Aero 样本提取及双宽 v4 读回�
 | Original Owner Request | 跑通双位宽 v4 读取后完成 Win32 静态外框，实时玻璃放到 S4。 |
 | Similar-Issue Sweep | 核对 DWMWindow 部件及状态、原生命中与窗口恢复路径。 |
 
-S3 已完成原版 DWM 图集裁片、颜色及透明通道解码，以及 96 DPI 双宽离屏绘制。
-生产窗口接入和同 DPI 原版实窗截图验收仍在 S3。见 [S3 验证](../history/M0-T36-S3-aero-atlas.md)。
+S3 正式 Win32 静态外框已发布，Vista 和 Win7 各通过 x86/x64 的 96 与 144 DPI 实窗。
+两代 96 DPI 窗口截图都已与原尺寸参考对照，参考 DPI 由原始像素尺寸推定。
+同包聚焦回归复跑 13/13，当前待用户验收。实时玻璃留在 S4。
+见 [S3 验证](../history/M0-T36-S3-aero-atlas.md)。
 
 ## Identifier State
 

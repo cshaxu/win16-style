@@ -1,7 +1,10 @@
 #define COBJMACROS
 #include "v4_atlas.h"
 #include "v4_endian.h"
+#include "classic_theme.h"
+#include "lib-win32-style/application/window/caption_paint.h"
 #include <stdlib.h>
+#include <wchar.h>
 
 enum { image_atlas=213, atlas_rectangle=8002, image_count=2401, sizing_margins=3601 };
 
@@ -34,6 +37,155 @@ HRESULT msstyles_v4_atlas_open(const msstyles_v4_theme *theme,IWICImagingFactory
     if(stream)IWICStream_Release(stream);
     if(FAILED(result)){msstyles_v4_atlas_close(&atlas);return result;}
     *out=atlas;
+    return S_OK;
+}
+
+typedef struct aero_frame_profile {
+    unsigned top,caption_height,button_height,minimize,maximize,close;
+} aero_frame_profile;
+
+static COLORREF frame_backing(BOOL active)
+{return active?RGB(191,215,237):RGB(223,230,237);}
+
+static HRESULT frame_profile(const msstyles_v4_theme *theme,aero_frame_profile *out)
+{
+    size_t cls;
+    HRESULT status=msstyles_v4_theme_class(theme,L"DWMWindow",&cls);
+    if(FAILED(status))return status;
+    msstyles_v4_property atlas;
+    status=msstyles_v4_theme_property(theme,cls,0,0,image_atlas,&atlas);
+    if(FAILED(status))return status;
+    msstyles_v4_bytes png;
+    SIZE size;
+    status=msstyles_v4_theme_png(theme,L"STREAM",atlas.short_value,&png,&size);
+    if(FAILED(status))return status;
+    /* The two supported DWM schemas use different part numbers and frame metrics. */
+    if(size.cx==1199 && size.cy==774)*out=(aero_frame_profile){57,20,19,26,25,43};
+    else if(size.cx==1357 && size.cy==780)*out=(aero_frame_profile){56,22,20,28,27,49};
+    else return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
+    return S_OK;
+}
+
+HRESULT msstyles_v4_frame_model(const msstyles_v4_theme *theme,classic_theme *out)
+{
+    aero_frame_profile profile;
+    HRESULT status=frame_profile(theme,&profile);
+    if(FAILED(status))return status;
+    COLORREF active=frame_backing(TRUE),inactive=frame_backing(FALSE);
+    classic_theme model={
+        .active={active,active,RGB(0,0,0)},.inactive={inactive,inactive,RGB(0,0,0)},
+        .frame={.present=TRUE,.face=active,.light=active,.shadow=active,.edge=active},
+        .dialog_policy={.window_provider=CLASSIC_WINDOW_PROVIDER_NONCLIENT,
+            .color=CLASSIC_STOCK_NATIVE,.font=CLASSIC_STOCK_NATIVE,.find=CLASSIC_STOCK_NATIVE},
+        .caption_presentation={.text_mode=STYLE_CAPTION_TEXT_LEFT_ELLIPSIS,.icon_mode=STYLE_CAPTION_ICON_NATIVE},
+        .border_presentation={.fill=STYLE_BORDER_CLIPPED,
+            .geometry={.scale=STYLE_FRAME_LOGICAL,.sizeable=8,.fixed=8,.dialog=8}},
+        .caption_metrics={.height=(int)profile.caption_height,.tool_height=18},
+        .caption_font={.points=9,.logical={.lfWeight=FW_NORMAL}},
+    };
+    wcscpy(model.caption_font.logical.lfFaceName,L"Segoe UI");
+    model.small_caption_font=model.caption_font;
+    *out=model;
+    return S_OK;
+}
+
+static void dispose_strip(style_dib_strip *strip)
+{
+    free((void *)strip->bits);
+    *strip=(style_dib_strip){0};
+}
+
+static void dispose_button(style_frame_sprite_button *button)
+{
+    dispose_strip(&button->face);
+    dispose_strip(&button->inactive_face);
+    dispose_strip(&button->glyph);
+    for(unsigned i=0;i<ARRAYSIZE(button->variants);++i)dispose_strip(&button->variants[i].image);
+}
+
+void msstyles_v4_frame_dispose(style_frame_sprites *sprites)
+{
+    dispose_strip(&sprites->caption);
+    dispose_strip(&sprites->left);
+    dispose_strip(&sprites->right);
+    dispose_strip(&sprites->bottom);
+    for(unsigned i=0;i<ARRAYSIZE(sprites->buttons);++i)dispose_button(&sprites->buttons[i]);
+    dispose_button(&sprites->restore);
+    *sprites=(style_frame_sprites){0};
+}
+
+static HRESULT atlas_button(const msstyles_v4_atlas *atlas,unsigned face,unsigned glyph,
+    style_frame_sprite_button *button)
+{
+    HRESULT result=msstyles_v4_atlas_strip(atlas,face,&button->face);
+    if(SUCCEEDED(result))result=msstyles_v4_atlas_strip(atlas,face+1,&button->inactive_face);
+    button->selection=STYLE_GLYPH_DPI;
+    const int dpi[]={96,120,144,192};
+    for(unsigned i=0;i<ARRAYSIZE(dpi) && SUCCEEDED(result);++i){
+        result=msstyles_v4_atlas_strip(atlas,glyph+i,&button->variants[i].image);
+        button->variants[i].minimum_dpi=dpi[i];
+    }
+    return result;
+}
+
+static void flatten_frame(style_dib_strip *strip)
+{
+    for(unsigned state=0;state<strip->count;++state){
+        COLORREF backing=frame_backing(!state);
+        const BYTE under[]={GetBValue(backing),GetGValue(backing),GetRValue(backing)};
+        BYTE *pixel=(BYTE *)strip->bits+(size_t)state*strip->height*strip->stride;
+        for(unsigned y=0;y<strip->height;++y){
+            for(unsigned x=0;x<strip->width;++x,pixel+=4){
+                unsigned alpha=pixel[3];
+                for(unsigned i=0;i<ARRAYSIZE(under);++i)
+                    pixel[i]=(BYTE)((pixel[i]*alpha+under[i]*(255-alpha)+127u)/255u);
+                pixel[3]=255;
+            }
+        }
+    }
+}
+
+HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_sprites *out)
+{
+    aero_frame_profile profile;
+    HRESULT result=frame_profile(theme,&profile);
+    if(FAILED(result))return result;
+    HRESULT apartment=CoInitializeEx(NULL,COINIT_MULTITHREADED);
+    if(FAILED(apartment) && apartment!=RPC_E_CHANGED_MODE)return apartment;
+    IWICImagingFactory *factory=NULL;
+    result=CoCreateInstance(&CLSID_WICImagingFactory,NULL,CLSCTX_INPROC_SERVER,
+        &IID_IWICImagingFactory,(void **)&factory);
+    msstyles_v4_atlas atlas={0};
+    if(SUCCEEDED(result))result=msstyles_v4_atlas_open(theme,factory,L"DWMWindow",&atlas);
+    style_frame_sprites sprites={.border=8,.right_inset=6,.button_height=profile.button_height,
+        .text_offset={-3,-5},.icon_offset={-2,-4}};
+    sprites.button_width[CLASSIC_BUTTON_MINIMIZE]=profile.minimize;
+    sprites.button_width[CLASSIC_BUTTON_MAXIMIZE]=profile.maximize;
+    sprites.button_width[CLASSIC_BUTTON_HELP]=profile.maximize;
+    sprites.button_width[CLASSIC_BUTTON_CLOSE]=profile.close;
+    struct { unsigned part; style_dib_strip *strip; } frames[]={
+        {profile.top,&sprites.caption},{33,&sprites.left},{41,&sprites.right},{1,&sprites.bottom}
+    };
+    for(unsigned i=0;i<ARRAYSIZE(frames) && SUCCEEDED(result);++i){
+        result=msstyles_v4_atlas_strip(&atlas,frames[i].part,frames[i].strip);
+        if(SUCCEEDED(result))flatten_frame(frames[i].strip);
+    }
+    /* Stretch the middle column and keep the original corner samples. */
+    sprites.caption.margins.left=sprites.caption.margins.right=(LONG)sprites.caption.width/2;
+    sprites.bottom.margins.left=sprites.bottom.margins.right=(LONG)sprites.bottom.width/2;
+    const struct { unsigned face,glyph; style_frame_sprite_button *button; } buttons[]={
+        {3,25,&sprites.buttons[CLASSIC_BUTTON_MINIMIZE]},{3,21,&sprites.buttons[CLASSIC_BUTTON_MAXIMIZE]},
+        {3,17,&sprites.buttons[CLASSIC_BUTTON_HELP]},{7,12,&sprites.buttons[CLASSIC_BUTTON_CLOSE]},
+        {3,29,&sprites.restore}
+    };
+    for(unsigned i=0;i<ARRAYSIZE(buttons) && SUCCEEDED(result);++i)
+        result=atlas_button(&atlas,buttons[i].face,buttons[i].glyph,buttons[i].button);
+    msstyles_v4_atlas_close(&atlas);
+    if(factory)IWICImagingFactory_Release(factory);
+    if(SUCCEEDED(apartment))CoUninitialize();
+    if(FAILED(result)){msstyles_v4_frame_dispose(&sprites);return result;}
+    sprites.maximized=sprites.caption;
+    *out=sprites;
     return S_OK;
 }
 

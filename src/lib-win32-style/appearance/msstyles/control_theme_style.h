@@ -17,7 +17,7 @@ static inline DWORD classic_control_theme_load(HMODULE module,enum classic_windo
     if(error){classic_theme_close(&source);return error;}
     const classic_theme *m=&source.model;
     *target=(style_control_theme){
-        .preserve_native=source.v3.resources!=NULL,
+        .preserve_native=source.v3.resources!=NULL || source.v4.module!=NULL,
         .resources=source.resources,.read_choice_art=classic_choice_art_get,
         .controls=m->controls,.push=m->push,.choice=m->choice,.label=m->label,.list=m->list,
         .combo=m->combo,.tab=m->tab,.header=m->header,.group=m->group,.frame=m->frame,.calendar=m->calendar,

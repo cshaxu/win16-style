@@ -8,6 +8,7 @@
 #include <wchar.h>
 #include "lib-win32-style/appearance/msstyles/native_caption_style.h"
 #include "lib-win32-style/appearance/msstyles/v3_frame.h"
+#include "lib-win32-style/appearance/msstyles/v4_atlas.h"
 #include "lib-win32-style/appearance/msstyles/native_scroll_style.h"
 
 extern IMAGE_DOS_HEADER __ImageBase;
@@ -30,6 +31,12 @@ static DWORD load_frame(style_observed_frame_theme *frame,style_native_scroll *s
     classic_theme_native_scroll(scroll,theme);
     if(source.v3.resources){
         if(!msstyles_v3_frame_images(&source.v3,&frame->sprites)){classic_theme_close(&source);return ERROR_INVALID_DATA;}
+        frame->sprite_resources=source.resources;
+        source.resources=NULL;
+    }else if(source.v4.module){
+        HRESULT status=msstyles_v4_frame_sprites(&source.v4,&frame->sprites);
+        if(FAILED(status)){classic_theme_close(&source);return HRESULT_CODE(status);}
+        frame->dispose_sprites=msstyles_v4_frame_dispose;
         frame->sprite_resources=source.resources;
         source.resources=NULL;
     }

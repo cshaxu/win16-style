@@ -19,4 +19,10 @@ void msstyles_v4_atlas_close(msstyles_v4_atlas *);
 /* Returns a vertical strip with straight-alpha BGRA. The caller frees its bits. */
 HRESULT msstyles_v4_atlas_strip(const msstyles_v4_atlas *,uint32_t part,style_dib_strip *);
 
+struct classic_theme;
+struct style_frame_sprites;
+HRESULT msstyles_v4_frame_model(const msstyles_v4_theme *,struct classic_theme *);
+HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *,struct style_frame_sprites *);
+void msstyles_v4_frame_dispose(struct style_frame_sprites *);
+
 #endif

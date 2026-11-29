@@ -1,0 +1,116 @@
+#include <windows.h>
+#include <stdio.h>
+
+#define CHECK(x) do { if(!(x)){fprintf(stderr,"AERO FRAME FAIL line=%d error=%lu\n",__LINE__,GetLastError());return 1;} } while(0)
+
+static BOOL save_frame(HWND window,PCWSTR path)
+{
+    RECT rect;
+    if(!GetWindowRect(window,&rect))return FALSE;
+    LONG width=rect.right-rect.left,height=rect.bottom-rect.top;
+    HDC source=GetWindowDC(window);
+    HDC target=source?CreateCompatibleDC(source):NULL;
+    BITMAPINFO info={.bmiHeader={.biSize=sizeof(BITMAPINFOHEADER),.biWidth=width,.biHeight=-height,
+        .biPlanes=1,.biBitCount=32,.biCompression=BI_RGB}};
+    BYTE *pixels=NULL;
+    HBITMAP bmp=target?CreateDIBSection(target,&info,DIB_RGB_COLORS,(void **)&pixels,NULL,0):NULL;
+    HGDIOBJ old=bmp?SelectObject(target,bmp):NULL;
+    BOOL ok=old && old!=HGDI_ERROR && BitBlt(target,0,0,width,height,source,0,0,SRCCOPY);
+    if(ok){
+        GdiFlush();
+        DWORD size=(DWORD)width*(DWORD)height*4u;
+        for(DWORD i=3;i<size;i+=4)pixels[i]=255;
+        BITMAPFILEHEADER file={.bfType=0x4d42,.bfOffBits=sizeof(file)+sizeof(info.bmiHeader),
+            .bfSize=sizeof(file)+sizeof(info.bmiHeader)+size};
+        FILE *output=_wfopen(path,L"wb");
+        ok=output && fwrite(&file,sizeof(file),1,output)==1 &&
+            fwrite(&info.bmiHeader,sizeof(info.bmiHeader),1,output)==1 &&
+            fwrite(pixels,1,size,output)==size;
+        if(output && fclose(output))ok=FALSE;
+    }
+    if(old && old!=HGDI_ERROR)SelectObject(target,old);
+    if(bmp)DeleteObject(bmp);
+    if(target)DeleteDC(target);
+    if(source)ReleaseDC(window,source);
+    return ok;
+}
+
+static COLORREF sample(HWND window,LONG x,LONG y)
+{
+    HDC dc=GetWindowDC(window);
+    if(!dc)return CLR_INVALID;
+    COLORREF pixel=GetPixel(dc,x,y);
+    ReleaseDC(window,dc);
+    return pixel;
+}
+
+int wmain(int argc,WCHAR **argv)
+{
+    CHECK(argc>=2 && argc<=3);
+    BOOL vista=!lstrcmpW(argv[1],L"vista");
+    CHECK(vista || !lstrcmpW(argv[1],L"win7"));
+    if(argc==3)SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_UNAWARE);
+    else SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    WNDCLASSW type={.lpfnWndProc=DefWindowProcW,.hInstance=GetModuleHandleW(NULL),
+        .hIcon=LoadIconW(NULL,IDI_APPLICATION),.hbrBackground=(HBRUSH)(COLOR_WINDOW+1),
+        .lpszClassName=L"Run16s.AeroFrameProbe"};
+    CHECK(RegisterClassW(&type));
+    RECT work;
+    CHECK(SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0));
+    HWND window=CreateWindowExW(WS_EX_TOPMOST,type.lpszClassName,L"Untitled - Notepad",WS_OVERLAPPEDWINDOW,
+        work.left+16,work.top+16,vista?508:640,vista?384:480,NULL,NULL,type.hInstance,NULL);
+    CHECK(window);
+    ShowWindow(window,SW_SHOWNORMAL);
+    MSG msg;
+    while(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)){TranslateMessage(&msg);DispatchMessageW(&msg);}
+    CHECK(GetPropW(window,L"Win2kStyle.Frame"));
+    UINT dpi=GetDpiForWindow(window);
+    CHECK(dpi && (argc!=3 || dpi==96));
+    SendMessageW(window,WM_NCACTIVATE,TRUE,0);
+    RedrawWindow(window,NULL,NULL,RDW_FRAME|RDW_INVALIDATE|RDW_UPDATENOW);
+    RECT rect,client_rect;
+    POINT client={0};
+    CHECK(GetWindowRect(window,&rect) && GetClientRect(window,&client_rect) && ClientToScreen(window,&client));
+    TITLEBARINFOEX title={.cbSize=sizeof(title)};
+    SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&title);
+    unsigned slots[]={2,3,5};
+    int hits[]={HTMINBUTTON,HTMAXBUTTON,HTCLOSE};
+    int widths[]={vista?26:28,vista?25:27,vista?43:49};
+    LONG first=title.rgrect[slots[0]].left;
+    LONG right=title.rgrect[5].right;
+    CHECK(client.x-rect.left==MulDiv(8,dpi,96));
+    CHECK(rect.right-client.x-client_rect.right==MulDiv(8,dpi,96));
+    CHECK(rect.bottom-client.y-client_rect.bottom==MulDiv(8,dpi,96));
+    CHECK(client.y-rect.top==MulDiv(8,dpi,96)+MulDiv(vista?20:22,dpi,96));
+    CHECK(rect.right-right==MulDiv(6,dpi,96));
+    for(unsigned i=0;i<ARRAYSIZE(slots);++i){
+        RECT box=title.rgrect[slots[i]];
+        CHECK(box.top==rect.top && box.right-box.left==MulDiv(widths[i],dpi,96));
+        CHECK(box.bottom-box.top==MulDiv(vista?19:20,dpi,96));
+        POINT point={(box.left+box.right)/2,(box.top+box.bottom)/2};
+        LPARAM position=MAKELPARAM(point.x,point.y);
+        CHECK(SendMessageW(window,WM_NCHITTEST,0,position)==hits[i]);
+        SendMessageW(window,WM_NCMOUSEMOVE,hits[i],position);
+        SendMessageW(window,WM_NCLBUTTONDOWN,hits[i],position);
+        CHECK(GetCapture()==window);
+        SendMessageW(window,WM_CANCELMODE,0,0);
+        SendMessageW(window,WM_NCMOUSELEAVE,0,0);
+        CHECK(!GetCapture());
+    }
+    COLORREF active=sample(window,250,12);
+    SendMessageW(window,WM_NCACTIVATE,FALSE,0);
+    COLORREF inactive=sample(window,250,12);
+    CHECK(active!=CLR_INVALID && inactive!=CLR_INVALID && active!=inactive);
+    SendMessageW(window,WM_NCACTIVATE,TRUE,0);
+    if(argc==3)CHECK(save_frame(window,argv[2]));
+    HMODULE runtime=GetModuleHandleW(sizeof(void *)==8?L"ntwshk64.dll":L"ntwshk32.dll");
+    CHECK(runtime);
+    typedef BOOL (__cdecl *remove_frame)(HWND);
+    remove_frame remove=(remove_frame)(uintptr_t)GetProcAddress(runtime,"Ntw2ksWindowRemove");
+    CHECK(remove && remove(window) && !GetPropW(window,L"Win2kStyle.Frame"));
+    CHECK(DestroyWindow(window));
+    printf("AERO FRAME PASS %s bits=%u dpi=%u left=%ld top=%ld buttons_left=%ld right=%ld\n",
+        vista?"Vista":"Win7",(unsigned)(sizeof(void *)*8),dpi,client.x-rect.left,client.y-rect.top,
+        first-rect.left,rect.right-right);
+    return 0;
+}

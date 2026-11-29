@@ -5,6 +5,7 @@
 #include "v4_endian.h"
 #include "v4_property.h"
 #include "v4_tables.h"
+#include "v4_atlas.h"
 #include "theme_file.h"
 #include <errno.h>
 #include <limits.h>
@@ -598,7 +599,8 @@ static HRESULT palette(HMODULE module,theme_resource map,theme_resource variant,
     return S_OK;
 }
 
-static HRESULT read_theme(HMODULE module,PCWSTR size,PCWSTR color,classic_theme *theme,msstyles_v3_theme *v3)
+static HRESULT read_theme(HMODULE module,PCWSTR size,PCWSTR color,classic_theme *theme,
+    msstyles_v3_theme *v3,msstyles_v4_theme *v4)
 {
     if(!module || !size || !color || !theme)return E_INVALIDARG;
     theme_resource version=resource(module,L"PACKTHEM_VERSION",MAKEINTRESOURCEW(1));
@@ -611,6 +613,13 @@ static HRESULT read_theme(HMODULE module,PCWSTR size,PCWSTR color,classic_theme 
         return S_OK;
     }
     theme_resource extension=resource(module,MAKEINTRESOURCEW(10),L"CLASSIC_STYLE");
+    if(!extension.bytes){
+        msstyles_v4_theme view={0};
+        HRESULT status=msstyles_v4_theme_read(module,size,color,&view);
+        if(SUCCEEDED(status))status=msstyles_v4_frame_model(&view,theme);
+        if(SUCCEEDED(status) && v4)*v4=view;
+        return status;
+    }
     theme_resource variant;
     classic_theme value={0};
     HRESULT result=version.bytes && version.size==2 && version.bytes[0]==4 && !version.bytes[1]?
@@ -649,14 +658,14 @@ static HRESULT read_theme(HMODULE module,PCWSTR size,PCWSTR color,classic_theme 
 }
 
 HRESULT classic_theme_read(HMODULE module,PCWSTR size,PCWSTR color,classic_theme *theme)
-{return read_theme(module,size,color,theme,NULL);}
+{return read_theme(module,size,color,theme,NULL,NULL);}
 
 static HRESULT map_theme(PCWSTR path,PCWSTR size,PCWSTR color,classic_theme_mapping *source)
 {
     HMODULE module=LoadLibraryExW(path,NULL,LOAD_LIBRARY_AS_DATAFILE|LOAD_LIBRARY_AS_IMAGE_RESOURCE);
     if(!module)return HRESULT_FROM_WIN32(GetLastError());
     classic_theme_mapping candidate={.resources=module};
-    HRESULT result=read_theme(module,size,color,&candidate.model,&candidate.v3);
+    HRESULT result=read_theme(module,size,color,&candidate.model,&candidate.v3,&candidate.v4);
     if(SUCCEEDED(result))*source=candidate;
     else FreeLibrary(module);
     return result;

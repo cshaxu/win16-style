@@ -97,7 +97,8 @@ static int frame_shift(HWND window,BOOL horizontal)
     enum style_frame_border_kind kind=(style&WS_THICKFRAME)?STYLE_FRAME_SIZEABLE:
         (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)?STYLE_FRAME_DIALOG:STYLE_FRAME_FIXED;
     int target=style_frame_window_border_width(window,geometry,kind,horizontal,dpi);
-    return max(0,style_frame_native_border_width(kind,horizontal,dpi)-target);
+    int difference=style_frame_native_border_width(kind,horizontal,dpi)-target;
+    return frame->theme.sprites.border?difference:max(0,difference);
 }
 
 static void offset_menu(HWND window,RECT *rect)
@@ -197,15 +198,20 @@ static BOOL sprite_caption_buttons(HWND window,const style_frame_sprites *sprite
     int edge_y=GetSystemMetricsForDpi(SM_CYEDGE,dpi);
     /* XP uses a four-pixel resize frame at 96 DPI even when the frame bitmap is wider. */
     int frame=MulDiv(4,(int)dpi,96);
-    LONG right=outer.right-frame-edge_x,top=outer.top+frame+edge_y;
+    BOOL measured=sprites->button_height!=0;
+    BOOL maximized=measured && IsZoomed(window);
+    LONG edge=maximized?min(outer.right,caption->right):outer.right;
+    LONG right=edge-(measured?MulDiv((int)sprites->right_inset,(int)dpi,96):frame+edge_x);
+    LONG top=measured?(maximized?max(outer.top,caption->top):outer.top):outer.top+frame+edge_y;
     for(unsigned i=STYLE_NATIVE_CAPTION_BUTTONS;i>0;--i){
         if(!present[i-1])continue;
         const style_dib_strip *face=&sprites->buttons[CLASSIC_BUTTON_MINIMIZE+i-1].face;
         if(!face->bits)return FALSE;
-        LONG left=right-MulDiv((int)face->width,(int)dpi,96);
-        RECT button={left,top,right,top+MulDiv((int)face->height,(int)dpi,96)};
+        unsigned role=CLASSIC_BUTTON_MINIMIZE+i-1;
+        LONG left=right-MulDiv((int)(measured?sprites->button_width[role]:face->width),(int)dpi,96);
+        RECT button={left,top,right,top+MulDiv((int)(measured?sprites->button_height:face->height),(int)dpi,96)};
         IntersectRect(&bounds[i-1],&button,&extent);
-        right=left-edge_x;
+        right=left-(measured?0:edge_x);
     }
     return TRUE;
 }
@@ -234,7 +240,8 @@ static void classic_buttons(HWND window,const frame_window *frame,TITLEBARINFOEX
         SetRectEmpty(&info->rgrect[CLASSIC_BUTTON_SYSTEM]);
         info->rgstate[CLASSIC_BUTTON_SYSTEM]|=STATE_SYSTEM_INVISIBLE;
     }
-    BOOL sprites=frame->theme.sprite_resources && !tool && !synthetic && !IsZoomed(window) &&
+    BOOL sprites=frame->theme.sprite_resources && !tool && !synthetic &&
+        (!IsZoomed(window) || frame->theme.sprites.button_height) &&
         sprite_caption_buttons(window,&frame->theme.sprites,&info->rcTitleBar,present,dpi,bounds);
     if(sprites || style_native_caption_buttons_with_system(&info->rcTitleBar,dpi,tool,present,
         &frame->theme.title_buttons,&frame->theme.caption_metrics,bounds,synthetic?&system:NULL)){
@@ -265,9 +272,9 @@ static BOOL caption_icon_rect(HWND window,const RECT *outer,RECT *icon)
 static void paint_frame_sprites(HDC dc,RECT caption,int width,int height,UINT dpi,
     const style_frame_sprites *sprites,BOOL active)
 {
-    int bottom=MulDiv((int)sprites->bottom.height,(int)dpi,96);
-    int left=MulDiv((int)sprites->left.width,(int)dpi,96);
-    int right=MulDiv((int)sprites->right.width,(int)dpi,96);
+    int bottom=MulDiv((int)(sprites->border?sprites->border:sprites->bottom.height),(int)dpi,96);
+    int left=MulDiv((int)(sprites->border?sprites->border:sprites->left.width),(int)dpi,96);
+    int right=MulDiv((int)(sprites->border?sprites->border:sprites->right.width),(int)dpi,96);
     unsigned state=active?0u:1u;
     style_dib_strip_draw(dc,(RECT){0,caption.bottom,left,height-bottom},&sprites->left,state,dpi);
     style_dib_strip_draw(dc,(RECT){width-right,caption.bottom,width,height-bottom},&sprites->right,state,dpi);
@@ -797,6 +804,7 @@ static void dispose_frame(void *context)
     style_bitmap_dispose(&frame->caption_bitmap);
     style_menu_owner_stop(&frame->menu);
     if(frame->theme.sprite_resources)FreeLibrary(frame->theme.sprite_resources);
+    if(frame->theme.dispose_sprites)frame->theme.dispose_sprites(&frame->theme.sprites);
     free(frame);
 }
 BOOL style_observed_frame_attach(HWND window,const style_observed_frame_provider *provider)

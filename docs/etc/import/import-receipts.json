@@ -2,10 +2,19 @@
   "schema": 1,
   "files": [
     {
+      "path": "tests/lib-win32-style/appearance/msstyles/v4_frame.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "61d74d78d12bf447ffbf315bbd604588e131a5418bab2427ef6feaf71228790e",
+      "disposition": "authored",
+      "review": "T36 S3: verify published native Aero non-client frames.",
+      "notice": "Project-authored code, MIT."
+    },
+    {
       "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.h",
       "source": null,
       "source_blob": null,
-      "sha256": "b203215ed898697c770ae2c3c776c5ac67679e25c98d9a801f7b74716319a1a7",
+      "sha256": "5150292f00b487c7f1b0160a5050b4fa9ffeeed8c447ac9a381982ce75cadf0a",
       "disposition": "authored",
       "review": "T36 S3: decode original Aero atlases and verify native drawing.",
       "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
@@ -14,7 +23,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.c",
       "source": null,
       "source_blob": null,
-      "sha256": "6e99c3265136b4d43069e5affb60ffb9ec5a4da130f0b6146eb3a396426fc6dc",
+      "sha256": "e599a13684ed57796489419236c91addd529989c2df5aaa36131772474ba0ec7",
       "disposition": "authored",
       "review": "T36 S3: decode original Aero atlases and verify native drawing.",
       "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
@@ -1346,7 +1355,7 @@
       "path": "src/ntw16s-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "2d64408fbeb340797209138f9e03c7b60c18320c40a9cab1470c1499c8e756bd",
+      "sha256": "8469ee1506ac6b3e79240fdf6d9d327c227c86147c3f63a6d5b974c4c88c0a55",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T6 S2 restores original resource descriptions and embeds original provenance as RCDATA5; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL TEdit/TListBox wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored, repository MIT"
@@ -1490,7 +1499,7 @@
       "path": "src/run16s-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "af816863ad2db72a66776d79a6eb865f320c8744f6c993b7c9fb6380747d4770",
+      "sha256": "f9ac99fea25b50cffa88925d0f16a7be25949f9b1cdd32f933ac8d6f8d2be580",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored adaptation, repository MIT; no source service/RPC implementation imported"
@@ -1706,7 +1715,7 @@
       "path": "src/demo-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "ff7b136b25dc9d5dfc2a43ffa5a1434c60067611fe13f87f5692a2541a9bbf4f",
+      "sha256": "561d97c29c7333db00f5efa474b8112187d3c3cee3b69e7af6903af345f4407e",
       "disposition": "authored",
       "review": "T5 S1 native sample selection and removal of all style consumption; docs/history/M0-T5-S1-demo.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored source per frozen W16Style README; no third-party artwork"
@@ -5972,7 +5981,7 @@
       "path": "src/ntwshk-dll/observed.c",
       "source": null,
       "source_blob": null,
-      "sha256": "31e08a7e5e1a6572530eb5f08603736051bb4a84aa93b95c8a28fd9f47007aba",
+      "sha256": "5a3790e2e6a137a1e949314d286de269468b19c71d9a6f5132d084e947ca4e76",
       "disposition": "authored",
       "review": "M0 T29 S23 shared observation and control lifetime extracted from the standalone Windows 2000 assembly",
       "notice": "Project-authored C source; no imported Windows code or artwork"
@@ -6017,7 +6026,7 @@
       "path": "src/ntw2ks-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "f400a9f522c01c581e6584e510e6835123c04639b548d93969227110a5ffd301",
+      "sha256": "d0095c6e6f5e6f53b69be17700a028cf5a7d171d7fdd039db1f1d29c393f9129",
       "disposition": "authored",
       "review": "M0 T25 S1: experimental Windows 2000 integration and native probes; T27 product build version; T28 S1 Win2000 UWP exterior and verification; T28 S3 preview the Windows 2000 General print sheet",
       "notice": "Project-authored source; no imported Windows 2000 code or artwork"
@@ -6080,7 +6089,7 @@
       "path": "src/ntwshk-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "28c778935a6d5e43aef7192bc929cea48949f1159bd3c23caaebbc97870883ee",
+      "sha256": "158fc3bb997175b8c40655c53f181969565c752491e2d85caab677313ea1568c",
       "disposition": "authored",
       "review": "T25 S2 shared runtime and native verification; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored; no imported artwork"
@@ -6179,7 +6188,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "9e14d369e759228faff34c22b463a041b12baba24eda9b6ab414771f04410101",
+      "sha256": "b7f4118f5b9d7a3fe00d8646f38588186117184908d0e13d91b309ec9d38aa58",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S3 Win2000 frame; T25 S4 caption state and icon; T25 S4 original caption region and state; T25 S8 paired frame removal; T26 S1 shared frame change and client restore; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 reuse composed redraw and reserve caption space for the extended client",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -6188,7 +6197,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "bee545eba7d28f6feed4b29acc2fe21ea25176613420310b3e0bec48961ec3c1",
+      "sha256": "1bf47968213b3acccb43a69083c318c467442fd1b83fc6c8a606b5e3c08bae7c",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S8 paired frame removal; T26 S2 mechanical path/include relocation; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -10409,7 +10418,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/classic_theme.c",
       "source": null,
       "source_blob": null,
-      "sha256": "db279979baad6bb46eaa8e5b978d93b9851e91dc55bbae7923c6ff4b49680ae9",
+      "sha256": "1ccad58c48afaee20a456c85b5e8e67298dae6bd0d150b757e0046ee3a0113e7",
       "disposition": "authored",
       "review": "T29 S4 typed classic theme loading and renderer data witness",
       "notice": "Project-authored; no imported source or resources"
@@ -10418,7 +10427,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/classic_theme.h",
       "source": null,
       "source_blob": null,
-      "sha256": "5c965dda183ae6758f79b27257aec047114c8e2ac8ed9520ada5dff8eb53c43a",
+      "sha256": "a535dcf5ebda63dcb2a190907ef024befaf2cb0f62feabc2fdc10cbd412e91df",
       "disposition": "authored",
       "review": "T29 S4 typed classic theme loading and renderer data witness",
       "notice": "Project-authored; no imported source or resources"
@@ -10535,7 +10544,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.c",
       "source": null,
       "source_blob": null,
-      "sha256": "e4c29db4c404d9584a1c7e509bd7fe90f183cc8b0b33507b2ea738ff2d74e1de",
+      "sha256": "bed04baa2e0324699432c7bb1e68e06dfdb8913545941656e5c88e1058406e65",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"
@@ -10544,7 +10553,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.h",
       "source": null,
       "source_blob": null,
-      "sha256": "f4b5588b08924ef64e1505729174c3b10d89e2065ede654af410f24294a8ae23",
+      "sha256": "e1ecb6c3b39f90c3cfcf1613368697e5910d553ad4f85a1a23432e1fa48bdb2c",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"
@@ -10715,7 +10724,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/control_theme_style.h",
       "source": null,
       "source_blob": null,
-      "sha256": "33a4a7c0f3c983baa94ef1eb687fa1b6bceb9e2ca3d03e132c937240d46751ea",
+      "sha256": "749bf5603ca68c56ba4f8eed058317a6171c554db6a8dfa69e8b2e433bf4abe6",
       "disposition": "authored",
       "review": "T29 S23: separate native control execution from parsed theme and stylesheet mapping.",
       "notice": "Project-authored C data and projection; original resources and notices retained."

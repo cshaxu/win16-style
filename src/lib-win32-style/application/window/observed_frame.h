@@ -19,6 +19,7 @@ typedef struct style_observed_frame_theme {
     classic_caption_art art;
     style_frame_sprites sprites;
     HMODULE sprite_resources; /* Owns the bitmap views when present. */
+    void (*dispose_sprites)(style_frame_sprites *);
 } style_observed_frame_theme;
 
 typedef struct style_observed_frame_provider {

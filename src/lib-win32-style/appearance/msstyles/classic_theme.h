@@ -8,6 +8,7 @@
 #include "v4_font.h"
 #include "theme_file.h"
 #include "v3_theme.h"
+#include "v4_theme.h"
 #include "lib-win32-style/application/menu/menu_art.h"
 #include <windows.h>
 
@@ -119,6 +120,7 @@ typedef struct classic_theme_mapping {
     HMODULE resources;
     classic_theme model;
     msstyles_v3_theme v3;
+    msstyles_v4_theme v4;
     WCHAR display_name[MSSTYLES_THEME_TOKEN_CAPACITY];
     msstyles_host_options hosts;
     classic_theme_family family;

@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T35 S1 P1",
-  "stage": "published Luna caption glyph and geometry correction",
-  "version": "0.35.0.0",
-  "version_contract": "M0 T35",
+  "delivery": "M0 T36 S3 P2",
+  "stage": "published Vista and Windows 7 static Aero Win32 frame",
+  "version": "0.36.0.0",
+  "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T35 S1 P1 b861b475795e",
-  "source_snapshot_sha256": "b358970e5779a03d85e267a0476e2d1880f825f826ec510430c920b6bacb4ca8",
+  "source_snapshot_sha256": "6b3985882e1af8eb8be6b8c8376a34e4c987d7693f38215d00ba2b2de4ccf0ba",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
-      "version": "M0 T35",
-      "sha256": "34c3ddbd923ff98572a72cb6fdca380a5ed8ee7f7244f74d8141a63b3aefbdf1",
+      "version": "M0 T36",
+      "sha256": "08b9b8f57e9552f6caca357bc1b972332965ee192297ddbeca05166c89540051",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -26,8 +26,8 @@
     },
     "ntwshk32.dll": {
       "architecture": "x86",
-      "version": "M0 T35",
-      "sha256": "7553f1f2499c44fe09373e7b659ecc6fc8a2b7b2a0dba27bace0a838847213e4",
+      "version": "M0 T36",
+      "sha256": "bb9e4524db30c8d7069070d075a31d1d9951006ee88251689f1629b24c51fe54",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -55,8 +55,8 @@
     },
     "ntwshk64.dll": {
       "architecture": "x64",
-      "version": "M0 T35",
-      "sha256": "8a5774bbdb423232bbc03c6a807f57e8526088f9b459b0fc8b40c1187384a2b5",
+      "version": "M0 T36",
+      "sha256": "ee50456e4a95ddbc982814eab5be4545ff083e1719ef3542d7ed7e9256465de7",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,25 +124,22 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "luna_installed_windows": 24,
-      "original_schemes_and_sizes_read": 9,
-      "blue_right_inset_at_96_dpi": {
-        "xp": 6,
-        "t34": 4,
-        "t35": 6
-      },
-      "frame_fixture_sha256": "17ff1ae80aa0667db1d0df359f457e38f8bd4dc6b0efedce2c3632a9aeb4ace0"
+      "aero_window_runs": 16,
+      "luna_interaction_runs": 4,
+      "aero_atlas_runs": 8,
+      "reference_frame_comparisons": 4
     },
-    "manual_visual_acceptance": "passed-owner-confirmed",
+    "manual_visual_acceptance": "pending",
     "limitations": [
-      "Original XP visual reference measured at 96 DPI. Higher-DPI host checks cover the project build."
+      "Ordinary Win32 frames. Historical reference DPI inferred from unscaled screenshot geometry.",
+      "Live backdrop, blur and exact original colorization are outside S3."
     ]
   },
-  "evidence": "../history/M0-T35-S1-luna-glyphs.md",
+  "evidence": "../history/M0-T36-S3-aero-atlas.md",
   "build": {
-    "command": "Build-Package worker on scoped T35 clean snapshot",
+    "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, shared ccache",
-    "cache_hits": 2094,
-    "cache_misses": 4
+    "cache_hits": 2106,
+    "cache_misses": 2
   }
 }
