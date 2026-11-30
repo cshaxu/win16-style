@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P22",
-  "stage": "preserve sprite button text state after parent brush query",
+  "delivery": "M0 T36 S3 P24",
+  "stage": "fix v3 button backdrop and fixed caption inset",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T36 S3 P22 e8b9b0bf",
-  "source_snapshot_sha256": "08bb63c662a317cc0dfe60d1192e282eee70ee5a2b12e07a0885e1a1b905c03e",
+  "source_snapshot_sha256": "3a5fd0535182f6e81ec43b1113e5558c6f975022c6fae418995cfbcd9ba87273",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "72378d68d6d7c7c5e1116ba82ab84266e2fee363817e4c04cd75b70f6cb5ea7b",
+      "sha256": "427d667b1e45ef6a4751f10e573618102e7433dab42bf6cbd9b747fbdde1dc8e",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "26c7ac86b37aaf866a77db060a5e1a011a1c45b635e4da3e13c7e53ad88054c1",
+      "sha256": "6f39e88f9bbe816f40917714de99ba968fcb15d0f59244e6ea3b4caf1f35591e",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "82ddc341e5aabebd91f75e32a7acb4ae560365c3ebbeca57c8921b9161d160eb",
+      "sha256": "38dd35bfdb6edc0e8748581b6bf2d5de9929ed60f2d111fe05f804b932cfd856",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,11 +124,14 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "published_sprite_button_runs": 12,
-      "published_solitaire_about_runs": 2
+      "published_luna_modal_runs": 12,
+      "published_luna_regular_runs": 12,
+      "published_solitaire_about_runs": 2,
+      "fixed_window_candidate_dpi96_runs": 1
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
+      "Original XP SP3 reference uses 96 DPI. The real ShellAbout geometry was tested at 144 DPI.",
       "Static Aero frame; live glass remains S4."
     ]
   },
@@ -136,7 +139,7 @@
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1656,
-    "cache_misses": 456
+    "cache_hits": 1940,
+    "cache_misses": 172
   }
 }

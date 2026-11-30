@@ -13,6 +13,7 @@ static BOOL legible(HWND button)
     HDC dc=GetDC(button);
     if(!dc)return FALSE;
     int x=bounds.right/2,y=bounds.bottom/2;
+    COLORREF edge=GetPixel(dc,x,0);
     unsigned ink=0,blank=0;
     for(int row=y-5;row<=y+5;++row){
         for(int column=x-7;column<=x+7;++column){
@@ -23,8 +24,28 @@ static BOOL legible(HWND button)
         }
     }
     ReleaseDC(button,dc);
-    printf("BUTTON LABEL ink=%u background=%u\n",ink,blank);
-    return ink>=8 && blank>=30;
+    printf("BUTTON LABEL ink=%u background=%u top_edge=%06lx\n",ink,blank,edge);
+    return ink>=8 && blank>=30 && GetRValue(edge)>=100 && GetGValue(edge)>=100 &&
+        GetBValue(edge)>=100 && edge!=CLR_INVALID;
+}
+
+static BOOL close_geometry(HWND dialog)
+{
+    RECT outer;
+    TITLEBARINFOEX title={.cbSize=sizeof(title)};
+    SendMessageW(dialog,WM_GETTITLEBARINFOEX,0,(LPARAM)&title);
+    if(!GetWindowRect(dialog,&outer))return FALSE;
+    UINT dpi=GetDpiForWindow(dialog);
+    RECT close=title.rgrect[5];
+    int edge=MulDiv(3,(int)dpi,96),size=MulDiv(21,(int)dpi,96);
+    int top=close.top-outer.top,right=outer.right-close.right;
+    LRESULT hit=SendMessageW(dialog,WM_NCHITTEST,0,
+        MAKELPARAM((close.left+close.right)/2,(close.top+close.bottom)/2));
+    printf("DIALOG CLOSE dpi=%u top=%d right=%d size=%ld x %ld hit=%lld\n",dpi,top,right,
+        close.right-close.left,close.bottom-close.top,(long long)hit);
+    return top==edge+GetSystemMetricsForDpi(SM_CYEDGE,dpi) &&
+        right==edge+GetSystemMetricsForDpi(SM_CXEDGE,dpi) &&
+        close.right-close.left==size && close.bottom-close.top==size && hit==HTCLOSE;
 }
 
 static BOOL CALLBACK inspect_about(HWND dialog,LPARAM ignored)
@@ -34,7 +55,8 @@ static BOOL CALLBACK inspect_about(HWND dialog,LPARAM ignored)
     HWND button=GetDlgItem(dialog,IDOK);
     if(!button)return TRUE;
     RedrawWindow(button,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
-    result=legible(button)?0:1;
+    BOOL readable=legible(button);
+    result=close_geometry(dialog) && readable?0:1;
     PostMessageW(dialog,WM_COMMAND,IDOK,(LPARAM)button);
     return FALSE;
 }

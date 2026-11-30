@@ -209,8 +209,8 @@ static BOOL sprite_caption_buttons(HWND window,const style_frame_sprites *sprite
     RECT extent={max(outer.left,caption->left),outer.top,outer.right,min(caption->bottom,outer.bottom)};
     int edge_x=GetSystemMetricsForDpi(SM_CXEDGE,dpi);
     int edge_y=GetSystemMetricsForDpi(SM_CYEDGE,dpi);
-    /* XP uses a four-pixel resize frame at 96 DPI even when the frame bitmap is wider. */
-    int frame=MulDiv(4,(int)dpi,96);
+    /* The v3 caption inset uses the window frame, not the bitmap width. */
+    int frame=MulDiv((GetWindowLongPtrW(window,GWL_STYLE)&WS_THICKFRAME)?4:3,(int)dpi,96);
     BOOL measured=sprites->button_height!=0;
     BOOL maximized=measured && IsZoomed(window);
     LONG edge=maximized?min(outer.right,caption->right):outer.right;

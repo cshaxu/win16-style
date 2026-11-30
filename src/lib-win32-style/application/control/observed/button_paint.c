@@ -126,7 +126,7 @@ BOOL style_observed_button_paint(HWND window,style_instance *instance,HDC dc,con
     UINT state=(snapshot.state&BST_PUSHED)?DFCS_PUSHED:0;
     if(snapshot.style&BS_FLAT)state|=DFCS_FLAT|DFCS_MONO;
     if(push){
-        if(colors){
+        if(colors && !sprite){
             enum classic_push_state role=classic_push_state_from_button((snapshot.style&WS_DISABLED)!=0,
                 (state&DFCS_PUSHED) || snapshot.check!=BST_UNCHECKED,snapshot.role.type==BS_DEFPUSHBUTTON);
             classic_surface_colors surface=colors->state[role];
