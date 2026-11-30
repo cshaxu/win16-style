@@ -54,6 +54,31 @@ static COLORREF sample(HWND window,LONG x,LONG y)
     return pixel;
 }
 
+static BOOL clean_inner_frame(HWND window,LONG caption_bottom)
+{
+    RECT outer,client;
+    POINT origin={0};
+    if(!GetWindowRect(window,&outer) || !GetClientRect(window,&client) || !ClientToScreen(window,&origin))
+        return FALSE;
+    OffsetRect(&client,origin.x-outer.left,origin.y-outer.top);
+    LONG x=(client.left+client.right)/2,y=(client.top+client.bottom)/2;
+    const POINT edge[]={{x,caption_bottom-outer.top-1},{client.left-1,y},
+        {client.right,y},{x,client.bottom}};
+    const POINT step[]={{0,-1},{-1,0},{1,0},{0,1}};
+    int depth=max(1,MulDiv(2,(int)GetDpiForWindow(window),96));
+    for(unsigned i=0;i<ARRAYSIZE(edge);++i){
+        for(int j=0;j<depth;++j){
+            COLORREF pixel=sample(window,edge[i].x+j*step[i].x,edge[i].y+j*step[i].y);
+            if(pixel==CLR_INVALID || GetRValue(pixel)<160 || GetGValue(pixel)<185 || GetBValue(pixel)<205){
+                fprintf(stderr,"INNER FRAME FAIL band=%u offset=%d RGB=%02x%02x%02x\n",i,j,
+                    (unsigned)GetRValue(pixel),(unsigned)GetGValue(pixel),(unsigned)GetBValue(pixel));
+                return FALSE;
+            }
+        }
+    }
+    return TRUE;
+}
+
 static BOOL corners_clear(HWND window)
 {
     RECT outer={0};
@@ -132,6 +157,7 @@ int wmain(int argc,WCHAR **argv)
     CHECK(client.y-rect.top>title_height);
     CHECK(rect.right-right==MulDiv(6,dpi,96));
     CHECK(!!corners_clear(window)==expected->rounded);
+    if(expected->rounded)CHECK(clean_inner_frame(window,title.rcTitleBar.bottom));
     LONG seam=title.rcTitleBar.bottom-rect.top;
     LONG width=rect.right-rect.left;
     for(int i=0;i<MulDiv(8,dpi,96);++i){
@@ -198,6 +224,7 @@ int wmain(int argc,WCHAR **argv)
     SendMessageW(window,WM_NCACTIVATE,FALSE,0);
     COLORREF inactive=sample(window,250,12);
     CHECK(active!=CLR_INVALID && inactive!=CLR_INVALID && active!=inactive);
+    if(expected->rounded)CHECK(clean_inner_frame(window,title.rcTitleBar.bottom));
     SendMessageW(window,WM_NCACTIVATE,TRUE,0);
     if(argc==3)CHECK(save_frame(window,argv[2]));
     HWND dialog=CreateWindowExW(WS_EX_DLGMODALFRAME|WS_EX_TOPMOST,type.lpszClassName,L"About Solitaire",
@@ -208,6 +235,7 @@ int wmain(int argc,WCHAR **argv)
     CHECK(GetPropW(dialog,L"Win2kStyle.Frame"));
     TITLEBARINFOEX only_close={.cbSize=sizeof(only_close)};
     SendMessageW(dialog,WM_GETTITLEBARINFOEX,0,(LPARAM)&only_close);
+    if(expected->rounded)CHECK(clean_inner_frame(dialog,only_close.rcTitleBar.bottom));
     CHECK((only_close.rgstate[2]&STATE_SYSTEM_INVISIBLE) && (only_close.rgstate[3]&STATE_SYSTEM_INVISIBLE) &&
         !(only_close.rgstate[5]&STATE_SYSTEM_INVISIBLE));
     RECT close_button=only_close.rgrect[5];

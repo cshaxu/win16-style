@@ -5,7 +5,7 @@
       "path": "tests/lib-win32-style/appearance/msstyles/v4_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "99f1cc02b005f8a3fb34be8c289b6dd7888dfe6610f8f6be1727ea9507207837",
+      "sha256": "bd7add95269cbe022b8a01f5fe8c31b85c65faae94836a08b83a89f9ae522c75",
       "disposition": "authored",
       "review": "T36 S3: verify published native Aero non-client frames.",
       "notice": "Project-authored code, MIT."
@@ -23,7 +23,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.c",
       "source": null,
       "source_blob": null,
-      "sha256": "4aa49df04b120e73e4968b73ae55b5fe628c70530f8c24d3ecff8d0cdbcbbde4",
+      "sha256": "a6d5a3d826f661cfd30103cda6b347468cd14cadd4ca67350230ecc17b55fd26",
       "disposition": "authored",
       "review": "T36 S3: decode original Aero atlases and verify native drawing.",
       "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
