@@ -250,12 +250,12 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
     }
     const COLORREF *colors=model->button_colors;
     COLORREF separator=presentation->separator==STYLE_CAPTION_SEPARATOR_AFTER?colors[0]:colors[3];
-    RECT band=caption_band(dc,model->band,model->text.right,model->start,model->end,
+    RECT band=model->backdrop?model->band:caption_band(dc,model->band,model->text.right,model->start,model->end,
         model->gradient,presentation->separator,model->unit,separator);
     if(model->sprites){
         const style_dib_strip *caption=model->maximized?&model->sprites->maximized:&model->sprites->caption;
         RECT image=IsRectEmpty(&model->sprite_band)?model->band:model->sprite_band;
-        if(model->sprites->border)style_caption_fill(dc,image,model->start,model->start,FALSE);
+        if(model->sprites->border && !model->backdrop)style_caption_fill(dc,image,model->start,model->start,FALSE);
         (void)style_dib_strip_draw(dc,image,caption,model->active?0u:1u,model->dpi);
     }
     RECT text=model->text;

@@ -2,6 +2,33 @@
   "schema": 1,
   "files": [
     {
+      "path": "src/lib-win32-style/application/window/glass_source.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "7de8cb930117ab8b48a76d0edbd90c0028bc19b067f8b391a6d13e5bc04b470b",
+      "disposition": "authored",
+      "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
+      "path": "src/lib-win32-style/application/window/glass_source.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "49472f2b708af47f7ee44ffacf90d555b9a3a06f84134f372d41d44bd9280b41",
+      "disposition": "authored",
+      "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
+      "path": "tests/lib-win32-style/application/window/glass_frame.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "751f7785f5f6055428f20042a00e5b790102231efbfdf131b593793f863f09e8",
+      "disposition": "authored",
+      "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
       "path": "tests/lib-win32-style/application/control/observed/sprite_button.c",
       "source": null,
       "source_blob": null,
@@ -41,7 +68,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.c",
       "source": null,
       "source_blob": null,
-      "sha256": "5ff132f77de9b74279eceddc532d4eb79ce4b5e77b5e3184972ad2a5aeb73ebc",
+      "sha256": "00d4c018ad2dba071b51ed66e10aa60a4152cd1a13e5a0bbdd6c779a4da9263c",
       "disposition": "authored",
       "review": "T36 S3: decode original Aero atlases and verify native drawing.",
       "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
@@ -5999,7 +6026,7 @@
       "path": "src/ntwshk-dll/observed.c",
       "source": null,
       "source_blob": null,
-      "sha256": "5454b8a3bb700fec1c4184963f3c0da2a3db080137b8a7e7d1abe6e23857f336",
+      "sha256": "5f8f24d47c7a413a873da4d600b90ddb0f4c65a41112d8e35cc8e52dac0a425e",
       "disposition": "authored",
       "review": "M0 T29 S23 shared observation and control lifetime extracted from the standalone Windows 2000 assembly",
       "notice": "Project-authored C source; no imported Windows code or artwork"
@@ -6170,7 +6197,7 @@
       "path": "src/lib-win32-style/application/window/native_caption.c",
       "source": null,
       "source_blob": null,
-      "sha256": "9b3a5c9e35ea26cc515064cb971321d38ecae67ca28cbaf9ac41dd545ee46c09",
+      "sha256": "b9a9e979832205ac553ce931b1796d7358b2cfc5b45a0ad5227eccf2515dfbd8",
       "disposition": "authored",
       "review": "T25 S3 caption drawing primitive and test; T26 S2 mechanical path/include relocation; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 shared buttons rasterized at final dimensions using the original Win32 path",
       "notice": "Project-authored implementation; historical source observed only"
@@ -6206,7 +6233,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "6f015b63417612903673e0ddfcbf54efaad71dd7ba396ccdf25257b717e1f877",
+      "sha256": "11e9fc848710dcd16586b071cbf4d8b273ae48d3ef2fe71706a35426082977af",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S3 Win2000 frame; T25 S4 caption state and icon; T25 S4 original caption region and state; T25 S8 paired frame removal; T26 S1 shared frame change and client restore; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 reuse composed redraw and reserve caption space for the extended client",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -6215,7 +6242,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "795e69b7621cb2a3d3a5a183030859a7ee106830a6bdc3a33811aa22223b8568",
+      "sha256": "156ae208f7bb9571d2d8388c5aa2480698a43c3506f5de6a6370498f8dcd21b0",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S8 paired frame removal; T26 S2 mechanical path/include relocation; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -10373,7 +10400,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/theme_file.c",
       "source": null,
       "source_blob": null,
-      "sha256": "f5f6f0c6f0902b662bb8de2aa72698c76193a61fa51759ac19aad33d5338d431",
+      "sha256": "bc086622dda2492e064c981dcc7e110ede709b5a075faf6fae985379d9bb5d14",
       "disposition": "authored",
       "review": "T29 S3 companion theme description and native INI checks",
       "notice": "Project-authored; no imported source or resources"
@@ -10382,7 +10409,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/theme_file.h",
       "source": null,
       "source_blob": null,
-      "sha256": "ba838dd1f9dd63655b51e310bde277867ff2d570cf8d928916d2a4dc60f5c21a",
+      "sha256": "26b8e210a1524c511ceffc0ea53000d4160f3e4ccb50ecbca3b6ca6fb56cb0dc",
       "disposition": "authored",
       "review": "T29 S3 companion theme description and native INI checks",
       "notice": "Project-authored; no imported source or resources"
@@ -10436,7 +10463,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/classic_theme.c",
       "source": null,
       "source_blob": null,
-      "sha256": "1ccad58c48afaee20a456c85b5e8e67298dae6bd0d150b757e0046ee3a0113e7",
+      "sha256": "d0fe34418c874b52e2d608a30fb309a826f8b00d30ed5949e3218eddf936228b",
       "disposition": "authored",
       "review": "T29 S4 typed classic theme loading and renderer data witness",
       "notice": "Project-authored; no imported source or resources"
@@ -10445,7 +10472,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/classic_theme.h",
       "source": null,
       "source_blob": null,
-      "sha256": "a535dcf5ebda63dcb2a190907ef024befaf2cb0f62feabc2fdc10cbd412e91df",
+      "sha256": "67883a2b2b388a6a4d705781701a2f9411e12b6429fd141d810242a4c541adb9",
       "disposition": "authored",
       "review": "T29 S4 typed classic theme loading and renderer data witness",
       "notice": "Project-authored; no imported source or resources"
@@ -10562,7 +10589,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.c",
       "source": null,
       "source_blob": null,
-      "sha256": "b63adddc0e2f56f267ce915b7118797870bc1516f577f8b3b9b10955a788a1b9",
+      "sha256": "d25832a0e7581c5a604d3fab838ba3b2ec677cb4d894b59f7b97524ab292d3d0",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"
@@ -10571,7 +10598,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.h",
       "source": null,
       "source_blob": null,
-      "sha256": "f440817186e4052425a2b7c91d9eb14097eb0946a91e17047a91f76a16c1031a",
+      "sha256": "4417171cc628d25711216659842d9bc1ecfcbd301eb0f62c6afe19c35bfac351",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"
@@ -10643,7 +10670,7 @@
       "path": "src/lib-win32-style/application/window/native_caption.h",
       "source": null,
       "source_blob": null,
-      "sha256": "c5a8d26fb8c8f88da683286b19bf348cc8ecf3b4b4d415a66bf2ea856c8669c9",
+      "sha256": "8da89323cbe7e2de48e055143714a99e3360059118da4c6afc99f941d2e3192b",
       "disposition": "authored",
       "review": "T29 S23 shared native caption renderer and separate theme projection",
       "notice": "Project-authored C; no external source or artwork copied"

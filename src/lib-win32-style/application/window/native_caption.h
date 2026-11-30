@@ -19,7 +19,7 @@ typedef struct style_native_caption_layout {
     UINT system_flags,left_buttons;
     BOOL system_on_right;
     const style_frame_sprites *sprites;
-    BOOL active;
+    BOOL active, backdrop;
     RECT sprite_band;
 } style_native_caption_layout;
 

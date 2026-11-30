@@ -1,4 +1,5 @@
 #include "observed_frame.h"
+#include "glass_source.h"
 #include "lib-win32-style/application/menu/native_system_menu.h"
 #include "lib-win32-style/application/lifecycle/instance.h"
 #include <stdlib.h>
@@ -31,6 +32,10 @@ typedef struct frame_window {
     style_native_scroll scroll;
     style_uwp_repaint composed_repaint;
     style_bitmap caption_bitmap;
+    style_glass_source glass;
+    UINT_PTR glass_timer;
+    ULONGLONG glass_sample;
+    BOOL glass_ready;
     HWND caption_surface;
     HRGN frame_region;
     RECT region_bounds;
@@ -352,7 +357,48 @@ static void update_sprite_region(HWND window,frame_window *frame,RECT outer,UINT
     update_frame_region(window,frame,bounds,corner);
 }
 
-static void paint_frame(HWND window,unsigned button_mask)
+static BOOL glass_frame(HWND window,frame_window *frame,RECT outer,int caption_bottom,int border,
+    RECT bands[STYLE_GLASS_BANDS],BOOL refresh,BOOL *changed)
+{
+    int width=outer.right-outer.left,height=outer.bottom-outer.top;
+    if(caption_bottom>=height-border || width<=2*border)return FALSE;
+    bands[0]=(RECT){0,0,width,caption_bottom};
+    bands[1]=(RECT){0,height-border,width,height};
+    bands[2]=(RECT){0,border,border,height-border};
+    bands[3]=(RECT){width-border,border,width,height-border};
+    RECT screen[STYLE_GLASS_BANDS];
+    for(unsigned i=0;i<STYLE_GLASS_BANDS;++i){
+        screen[i]=bands[i];
+        OffsetRect(&screen[i],outer.left,outer.top);
+        POINT corners[]={{screen[i].left,screen[i].top},{screen[i].right,screen[i].bottom}};
+        if(!LogicalToPhysicalPointForPerMonitorDPI(window,&corners[0]) ||
+           !LogicalToPhysicalPointForPerMonitorDPI(window,&corners[1]))return FALSE;
+        screen[i]=(RECT){corners[0].x,corners[0].y,corners[1].x,corners[1].y};
+    }
+    ULONGLONG now=GetTickCount64();
+    if(refresh && now-frame->glass_sample>=65){
+        frame->glass_sample=now;
+        frame->glass_ready=style_glass_source_update(&frame->glass,window,screen,changed);
+    }
+    if(!frame->glass_ready)return FALSE;
+    for(unsigned i=0;i<STYLE_GLASS_BANDS;++i)
+        if(!EqualRect(&frame->glass.tiles[i].screen,&screen[i]))return FALSE;
+    return TRUE;
+}
+
+static BOOL paint_glass_tile(frame_window *frame,HDC dc,RECT rect,unsigned band)
+{
+    DWORD argb=frame->theme.glass_color;
+    COLORREF tint=RGB(argb>>16,argb>>8,argb);
+    BYTE alpha=(BYTE)(argb>>24);
+    if(!frame->native.active)alpha/=2;
+    int stretch=SetStretchBltMode(dc,HALFTONE);
+    BOOL painted=style_glass_source_paint(&frame->glass,dc,rect,band,tint,alpha);
+    if(stretch)SetStretchBltMode(dc,stretch);
+    return painted;
+}
+
+static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
 {
     frame_window *frame=frame_state(window);if(!frame || frame->painting)return;
     style_instance_retain(&frame->instance);
@@ -397,6 +443,23 @@ static void paint_frame(HWND window,unsigned button_mask)
         window_sprites.border=(unsigned)style_frame_border_width(geometry,frame_kind(style,extended),96,96);
         sprites=&window_sprites;
     }
+    RECT bands[STYLE_GLASS_BANDS];
+    BOOL glass=FALSE,glass_changed=FALSE;
+    BOOL was_ready=frame->glass_ready;
+    if(sprites && sprites->border && frame->theme.glass_enabled && !maximized && !composed &&
+       !(extended&(WS_EX_LAYERED|WS_EX_LAYOUTRTL|WS_EX_NOREDIRECTIONBITMAP)) && IsWindowVisible(window)){
+        if(!frame->glass_timer)
+            frame->glass_timer=SetTimer(window,(UINT_PTR)&frame->glass,75,NULL);
+        glass=glass_frame(window,frame,outer,caption.bottom,MulDiv((int)sprites->border,(int)dpi,96),bands,!button_mask,&glass_changed);
+        if(glass){
+            window_sprites=*sprites;
+            window_sprites.caption=sprites->glass[0];window_sprites.bottom=sprites->glass[1];
+            window_sprites.left=sprites->glass[2];window_sprites.right=sprites->glass[3];
+            sprites=&window_sprites;
+        }
+    }
+    if(glass_tick && !glass_changed && glass==was_ready)goto done;
+    if(frame->instance.detached)goto done;
     HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
     RECT inner={0};
     COLORREF inner_edge=CLR_INVALID;
@@ -427,6 +490,10 @@ static void paint_frame(HWND window,unsigned button_mask)
             if(saved)RestoreDC(dc,saved);
         }
         if(border_ready && sprites){
+            if(glass){
+                for(unsigned band=1;band<STYLE_GLASS_BANDS;++band)
+                    (void)paint_glass_tile(frame,dc,bands[band],band);
+            }
             paint_frame_sprites(dc,caption,width,height,dpi,sprites,frame->native.active);
             if(sprites->border && !composed){
                 inner_edge=sprites->inner_edge[frame->native.active?0:1];
@@ -441,7 +508,7 @@ static void paint_frame(HWND window,unsigned button_mask)
     if(!frame->instance.detached){
         style_native_caption_layout layout={.band=caption,.icon=has_icon?icon:(RECT){0},
             .left_buttons=theme?style_native_caption_left_buttons(&theme->title_buttons):0,
-            .sprites=sprites,.active=frame->native.active};
+            .sprites=sprites,.active=frame->native.active,.backdrop=glass};
         if(layout.sprites && !maximized && !composed)
             layout.sprite_band=(RECT){0,0,width,caption.bottom};
         if(synthetic){
@@ -485,6 +552,15 @@ static void paint_frame(HWND window,unsigned button_mask)
                SetViewportOrgEx(frame->caption_bitmap.dc,-caption.left,-caption.top,&origin))
                 target=frame->caption_bitmap.dc;
         }
+        if(glass && target && (!button_mask || buffered)){
+            int saved=SaveDC(target);
+            if(saved){
+                ExcludeClipRect(target,bands[2].left,bands[2].top,bands[2].right,bands[2].bottom);
+                ExcludeClipRect(target,bands[3].left,bands[3].top,bands[3].right,bands[3].bottom);
+                (void)paint_glass_tile(frame,target,bands[0],0);
+                RestoreDC(target,saved);
+            }
+        }
         if(target && (!button_mask || buffered) && !frame->instance.detached)
             style_native_caption_render(target,&layout,button_mask?NULL:title,image,font?font:GetStockObject(DEFAULT_GUI_FONT),
                 dpi,colors,frame_colors,frame->theme.present?&frame->theme.caption_presentation:NULL,maximized,flags,&frame->theme.art);
@@ -523,14 +599,14 @@ done:
 }
 
 static void paint(HWND window)
-{paint_frame(window,0);}
+{paint_frame(window,0,FALSE);}
 
 static void paint_buttons(HWND window,const frame_window *frame,unsigned mask)
 {
     if(!mask)return;
     if(frame->theme.sprites.border && !(mask&(1u<<CLASSIC_BUTTON_SYSTEM)) &&
        !(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP))
-        paint_frame(window,mask);
+        paint_frame(window,mask,FALSE);
     else paint(window);
 }
 
@@ -699,6 +775,11 @@ static void refresh_frame(HWND window,frame_window *frame)
 static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_instance *instance)
 {
     DWORD incoming=GetLastError();frame_window *frame=(frame_window *)instance;
+    if(message==WM_TIMER && frame->glass_timer && wp==frame->glass_timer){
+        if(IsWindowVisible(window) && !IsIconic(window) && !IsZoomed(window))paint_frame(window,0,TRUE);
+        SetLastError(incoming);
+        return 0;
+    }
     BOOL rounded=frame->native.resize_theme && frame->theme.sprites.corner_diameter;
     BOOL suspend_shape=rounded && message==WM_SIZING && frame->native.resizing && !frame->native.sizing_chrome;
     BOOL restore_shape=rounded && message==WM_EXITSIZEMOVE && frame->native.sizing_chrome;
@@ -962,6 +1043,7 @@ static void dispose_frame(void *context)
     if(frame->frame_region)DeleteObject(frame->frame_region);
     if(frame->caption_surface)DestroyWindow(frame->caption_surface);
     style_bitmap_dispose(&frame->caption_bitmap);
+    style_glass_source_close(&frame->glass);
     style_menu_owner_stop(&frame->menu);
     if(frame->theme.sprite_resources)FreeLibrary(frame->theme.sprite_resources);
     if(frame->theme.dispose_sprites)frame->theme.dispose_sprites(&frame->theme.sprites);
@@ -1021,6 +1103,7 @@ BOOL style_observed_frame_remove(HWND window)
     style_instance_retain(instance);
     if(!style_instance_detach(instance)){style_instance_release(instance);return FALSE;}
 
+    if(frame->glass_timer)KillTimer(window,frame->glass_timer);
     RemovePropW(window,frame->provider->attachment_property);
     if(frame->native.resize_theme)frame->native.resize_theme->resume(window,&frame->native);
     update_frame_region(window,frame,(RECT){0},0);

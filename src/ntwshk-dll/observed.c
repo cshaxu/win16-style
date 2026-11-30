@@ -47,6 +47,8 @@ static DWORD load_frame(style_observed_frame_theme *frame,style_native_scroll *s
     }else if(source.v4.module){
         HRESULT status=msstyles_v4_frame_sprites(&source.v4,&frame->sprites);
         if(FAILED(status)){classic_theme_close(&source);return HRESULT_CODE(status);}
+        frame->glass_enabled=source.glass.has_colorization && !source.glass.opaque;
+        frame->glass_color=source.glass.colorization;
         frame->dispose_sprites=msstyles_v4_frame_dispose;
         frame->sprite_resources=source.resources;
 #ifdef NTWSHK_UNIFIED

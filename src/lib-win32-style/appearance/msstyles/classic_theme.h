@@ -123,6 +123,7 @@ typedef struct classic_theme_mapping {
     msstyles_v4_theme v4;
     WCHAR display_name[MSSTYLES_THEME_TOKEN_CAPACITY];
     msstyles_host_options hosts;
+    msstyles_glass_options glass;
     classic_theme_family family;
     WCHAR compatibility_folder[MSSTYLES_THEME_TOKEN_CAPACITY];
 } classic_theme_mapping;

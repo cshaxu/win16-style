@@ -14,6 +14,11 @@ typedef struct msstyles_host_options {
     bool declared;
 } msstyles_host_options;
 
+typedef struct msstyles_glass_options {
+    uint32_t colorization;
+    bool has_colorization, opaque;
+} msstyles_glass_options;
+
 /* Writes a companion descriptor to a binary stream. The style file is a
  * sibling of the descriptor; stem is its file name without the extension.
  * This authoring profile uses ASCII labels and identifier tokens.
@@ -29,6 +34,7 @@ typedef struct msstyles_theme_descriptor {
     char color[MSSTYLES_THEME_TOKEN_CAPACITY];
     char display_name[MSSTYLES_THEME_TOKEN_CAPACITY];
     msstyles_host_options hosts;
+    msstyles_glass_options glass;
     char compatibility_folder[MSSTYLES_THEME_TOKEN_CAPACITY];
 } msstyles_theme_descriptor;
 

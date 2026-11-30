@@ -713,6 +713,7 @@ static HRESULT open_descriptor(PCWSTR descriptor,PCWSTR chosen_color,classic_the
     HRESULT result=map_theme(path,size,chosen_color?chosen_color:color,source);
     if(SUCCEEDED(result)){
         source->hosts=parsed.hosts;
+        source->glass=parsed.glass;
         if(parsed.compatibility_folder[0])
             MultiByteToWideChar(CP_UTF8,0,parsed.compatibility_folder,-1,source->compatibility_folder,
                 ARRAYSIZE(source->compatibility_folder));

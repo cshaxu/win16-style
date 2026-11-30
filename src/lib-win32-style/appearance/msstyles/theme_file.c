@@ -110,6 +110,22 @@ static bool read_host_option(char *line,unsigned *seen,msstyles_host_options *ho
     return true;
 }
 
+static bool read_colorization(const char *value,uint32_t *color)
+{
+    if(strlen(value)!=10 || value[0]!='0' || (value[1]!='x' && value[1]!='X'))return false;
+    uint32_t result=0;
+    for(const char *p=value+2;*p;++p){
+        unsigned digit;
+        if(*p>='0' && *p<='9')digit=(unsigned)(*p-'0');
+        else if(*p>='A' && *p<='F')digit=(unsigned)(*p-'A'+10);
+        else if(*p>='a' && *p<='f')digit=(unsigned)(*p-'a'+10);
+        else return false;
+        result=(result<<4)|digit;
+    }
+    *color=result;
+    return true;
+}
+
 bool msstyles_theme_file_read(FILE *input,msstyles_theme_descriptor *descriptor)
 {
     if(!input || !descriptor)return false;
@@ -148,6 +164,9 @@ bool msstyles_theme_file_read(FILE *input,msstyles_theme_descriptor *descriptor)
                 if(!strcmp(line,"Path") && !read_style_path(parsed.file,value))return false;
                 if(!strcmp(line,"Size") && !copy_token(parsed.size,value,""))return false;
                 if(!strcmp(line,"ColorStyle") && !copy_token(parsed.color,value,""))return false;
+                if(!strcmp(line,"ColorizationColor"))
+                    parsed.glass.has_colorization=read_colorization(value,&parsed.glass.colorization);
+                if(!strcmp(line,"Transparency"))parsed.glass.opaque=!strcmp(value,"0");
             }
         }
         line=next;

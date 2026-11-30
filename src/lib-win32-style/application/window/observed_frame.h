@@ -22,6 +22,8 @@ typedef struct style_observed_frame_theme {
     HMODULE sprite_resources; /* Owns the bitmap views when present. */
     void (*dispose_sprites)(style_frame_sprites *);
     const style_resize_theme_ops *resize_theme;
+    DWORD glass_color;
+    BOOL glass_enabled;
 } style_observed_frame_theme;
 
 typedef struct style_observed_frame_provider {

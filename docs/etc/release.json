@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P24",
-  "stage": "fix v3 button backdrop and fixed caption inset",
+  "delivery": "M0 T36 S4 P3",
+  "stage": "live Aero frame glass via offscreen DWM thumbnails",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T36 S3 P24 d7f3ad1b",
-  "source_snapshot_sha256": "3a5fd0535182f6e81ec43b1113e5558c6f975022c6fae418995cfbcd9ba87273",
+  "source_snapshot_sha256": "24aa567893cd35128a6fba8c68297ebb1c2d42d7ecc327daabd27dd0904cddc2",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "427d667b1e45ef6a4751f10e573618102e7433dab42bf6cbd9b747fbdde1dc8e",
+      "sha256": "220741da52c20fb5b80b211f41f95cfd8c60a49a58fb3a5d8a35b114c774bcca",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "6f39e88f9bbe816f40917714de99ba968fcb15d0f59244e6ea3b4caf1f35591e",
+      "sha256": "0b690eaf470b7b0acb93d4ba278a648237625529f2da476c6c893ec6c4574869",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "38dd35bfdb6edc0e8748581b6bf2d5de9929ed60f2d111fe05f804b932cfd856",
+      "sha256": "880d1bf3c77cb40092284d7f3ca4362a91246eb8ec5ba3b79002249472ea1a42",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,22 +124,23 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "published_luna_modal_runs": 12,
-      "published_luna_regular_runs": 12,
-      "published_solitaire_about_runs": 2,
-      "fixed_window_candidate_dpi96_runs": 1
+      "published_live_aero_runs": 8,
+      "explicit_opaque_runs": 2,
+      "synthetic_activation_runs": 4
     },
-    "manual_visual_acceptance": "accepted",
+    "manual_visual_acceptance": "pending",
     "limitations": [
-      "Original XP SP3 reference uses 96 DPI. The real ShellAbout geometry was tested at 144 DPI.",
-      "Static Aero frame; live glass remains S4."
+      "Software glass uses DWM thumbnails and an approximately 75 ms refresh on visible normal Win32 frames.",
+      "Maximized, layered, RTL and no-redirection target windows use the existing static frame.",
+      "Modern hosts, cross-monitor dragging and original Vista/Win7 compositor pixel equality are not part of this evidence."
     ]
   },
-  "evidence": "../history/M0-T36-S3-aero-atlas.md",
+  "evidence": "../history/M0-T36-S4-aero-glass.md",
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1940,
-    "cache_misses": 172
+    "cache_hits": 3430,
+    "cache_misses": 168,
+    "cache_scope": "Shared counter interval includes an overlapping earlier candidate."
   }
 }

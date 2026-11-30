@@ -172,6 +172,7 @@ void msstyles_v4_frame_dispose(style_frame_sprites *sprites)
     dispose_strip(&sprites->left);
     dispose_strip(&sprites->right);
     dispose_strip(&sprites->bottom);
+    for(unsigned i=0;i<ARRAYSIZE(sprites->glass);++i)dispose_strip(&sprites->glass[i]);
     dispose_strip(&sprites->close_alone);
     dispose_strip(&sprites->inactive_close_alone);
     for(unsigned i=0;i<ARRAYSIZE(sprites->buttons);++i)dispose_button(&sprites->buttons[i]);
@@ -214,9 +215,13 @@ static BYTE blend_channel(BYTE ink,BYTE paper,unsigned alpha)
     return (BYTE)((ink*alpha+paper*(255-alpha)+127u)/255u);
 }
 
-static HRESULT flatten_frame(style_dib_strip *strip,RECT outer,COLORREF *inner_edge)
+static HRESULT flatten_frame(style_dib_strip *strip,RECT outer,COLORREF *inner_edge,style_dib_strip *glass)
 {
     if(!trim_strip(strip,outer))return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    BYTE *transparent=malloc((size_t)strip->height*strip->count*strip->stride);
+    if(!transparent)return E_OUTOFMEMORY;
+    *glass=*strip;
+    glass->bits=transparent;
     for(unsigned state=0;state<strip->count;++state){
         COLORREF backing=frame_backing(!state);
         const BYTE under[]={GetBValue(backing),GetGValue(backing),GetRValue(backing)};
@@ -240,8 +245,12 @@ static HRESULT flatten_frame(style_dib_strip *strip,RECT outer,COLORREF *inner_e
                     alpha=(alpha+2)/4;
                 else if(inner && is_inner_ink(pixel))
                     alpha=0;
-                for(unsigned i=0;i<ARRAYSIZE(under);++i)
+                BYTE *sample=transparent+(pixel-strip->bits);
+                for(unsigned i=0;i<ARRAYSIZE(under);++i){
+                    sample[i]=pixel[i];
                     pixel[i]=blend_channel(pixel[i],under[i],alpha);
+                }
+                sample[3]=(BYTE)alpha;
                 pixel[3]=255;
             }
         }
@@ -273,14 +282,14 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
     style_frame_sprites sprites={.border=parts.border,.right_inset=parts.border>2?parts.border-2:0,.button_top=1,
         .text_offset={-3,-5},.icon_offset={-2,-4}};
     struct { unsigned part; style_dib_strip *strip; RECT outer; } frames[]={
-        {parts.top,&sprites.caption,{1,1,1,0}},{parts.left,&sprites.left,{1,0,0,0}},
-        {parts.right,&sprites.right,{0,0,1,0}},{1,&sprites.bottom,{1,0,1,1}}
+        {parts.top,&sprites.caption,{1,1,1,0}},{1,&sprites.bottom,{1,0,1,1}},
+        {parts.left,&sprites.left,{1,0,0,0}},{parts.right,&sprites.right,{0,0,1,0}}
     };
     for(unsigned i=0;i<ARRAYSIZE(frames) && SUCCEEDED(result);++i){
         result=msstyles_v4_atlas_strip(&atlas,frames[i].part,frames[i].strip);
         if(SUCCEEDED(result) && i==0)sprites.corner_diameter=corner_diameter(frames[i].strip,sprites.border);
         if(SUCCEEDED(result))result=flatten_frame(frames[i].strip,frames[i].outer,
-            frames[i].strip==&sprites.left?sprites.inner_edge:NULL);
+            frames[i].strip==&sprites.left?sprites.inner_edge:NULL,&sprites.glass[i]);
     }
     /* Stretch the middle column and keep the original corner samples. */
     if(!sprites.caption.margins.left && !sprites.caption.margins.right)
@@ -288,6 +297,8 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
     sprites.caption.margins.top=3;
     if(!sprites.bottom.margins.left && !sprites.bottom.margins.right)
         sprites.bottom.margins.left=sprites.bottom.margins.right=(LONG)(sprites.bottom.width-1)/2;
+    sprites.glass[0].margins=sprites.caption.margins;
+    sprites.glass[1].margins=sprites.bottom.margins;
     const struct { unsigned face,glyph,role; style_frame_sprite_button *button; } buttons[]={
         {3,parts.min_glyph,CLASSIC_BUTTON_MINIMIZE,&sprites.buttons[CLASSIC_BUTTON_MINIMIZE]},
         {3,parts.max_glyph,CLASSIC_BUTTON_MAXIMIZE,&sprites.buttons[CLASSIC_BUTTON_MAXIMIZE]},
