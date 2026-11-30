@@ -2,6 +2,15 @@
   "schema": 1,
   "files": [
     {
+      "path": "tests/lib-win32-style/application/control/observed/sprite_button.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "ec66c51131656c36d41af943cc49e4401ba27234da87803c71ac36c387383557",
+      "disposition": "authored",
+      "review": "T36 S3: verify Luna sprite button labels after querying the parent brush.",
+      "notice": "Project-authored code, MIT."
+    },
+    {
       "path": "tests/lib-win32-style/application/window/resize.c",
       "source": null,
       "source_blob": null,
@@ -9746,7 +9755,7 @@
       "disposition": "authored",
       "review": "T27 S2 independently authored Win2000 behavior/actual-consumer validation; source and original-image identities from T27 S1, no imported artwork; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T27 S14 VB、VCL 与复合控件",
       "notice": "Project-authored implementation/test; original Win2000 reference is read-only, no code/font/bitmap package dependency",
-      "sha256": "7d031041eb3299c5b571367f7ee573b78bcb2deae9ccbeb08aa495a888ca41b3"
+      "sha256": "8a7a7f6f85a08792a8c862108c09af79f92df68adae87df5cf337b2b3298f428"
     },
     {
       "path": "src/lib-win32-style/application/control/observed/button_paint.h",

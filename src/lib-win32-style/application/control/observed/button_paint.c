@@ -143,8 +143,10 @@ BOOL style_observed_button_paint(HWND window,style_instance *instance,HDC dc,con
         if(snapshot.style&WS_DISABLED)state|=DFCS_INACTIVE;
         int unit=max(1,MulDiv(1,(int)GetDpiForWindow(window),96));
         if(sprite){
+            int background_dc=SaveDC(dc);if(!background_dc)goto done;
             HBRUSH background=style_observed_control_brush(window,instance,dc,p);
-            if(!background || instance->detached || !FillRect(dc,&bounds,background))goto done;
+            BOOL filled=background && !instance->detached && FillRect(dc,&bounds,background);
+            if(!RestoreDC(dc,background_dc) || !filled)goto done;
             UINT dpi=GetDpiForWindow(window);
             if(!dpi)dpi=96;
             unsigned index=(state&DFCS_INACTIVE)?3u:(state&DFCS_PUSHED)?2u:
