@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P16",
-  "stage": "close the static Aero inner frame below the caption",
+  "delivery": "M0 T36 S3 P18",
+  "stage": "preserve client-area pixels during live resizing",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
-  "last_verified_remote_delivery": "M0 T36 S3 P14 06a3133f",
-  "source_snapshot_sha256": "e6acfe072b1636fd097c5f581eeae54e8796d72f0e7ff4d4dad2ce50ac415919",
+  "last_verified_remote_delivery": "M0 T36 S3 P16 cc176112",
+  "source_snapshot_sha256": "89e9ac348e6545ed2021150ad22c72f896d62823de2f1ff90b019c28de73ff6a",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "0336b8659dad1a6b26d13d4c3059f78835982fb21fb21b705e9d74829a8fb5d2",
+      "sha256": "685d6f93fc034f04bdcfb7af1978874b5840e9cfdea3d5d849ba2c93dbdfb7e9",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "45523a4168368eab06df22e1376a7cacc62e20dbda02058dfa745d2873d5da44",
+      "sha256": "34f9fb1be973cec0057e0f8384b43a39cc925b1d33ca95df3e239f127716ece2",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "1e93ae045193d1a6752987b27e41979eebf3b4cf4ebdcb9d1e8486835d478ca2",
+      "sha256": "6c661ab02426ba2eac0c9a7d1d134ba446ed67ff8e2a26296e33671f4bd511fe",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,20 +124,23 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "published_original_aero_frame_runs": 16,
-      "solitaire_closed_outline_runs": 2
+      "published_resize_runs": 20,
+      "native_resize_controls": 2,
+      "resize_steps_per_run": 24,
+      "aero_frame_runs": 8
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Static frame; live glass remains S4.",
-      "Synthetic caption interaction; physical pointer not retested."
+      "Physical drag skipped because the test window could not obtain the foreground.",
+      "Resize pairs use real Win32 windows and SetWindowPos bracketed by synthetic sizing notifications.",
+      "Static Aero frame; live glass remains S4."
     ]
   },
   "evidence": "../history/M0-T36-S3-aero-atlas.md",
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1870,
-    "cache_misses": 238
+    "cache_hits": 1909,
+    "cache_misses": 201
   }
 }

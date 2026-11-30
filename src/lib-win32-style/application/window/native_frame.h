@@ -9,6 +9,7 @@ typedef struct style_native_frame {
     DWORD policy;
     BOOL saved, pending, keep_outer;
     BOOL active;
+    BOOL resizing, erase_pending, painting_client;
     WPARAM hover;
     UINT refresh_message;
     BOOL refresh_pending;

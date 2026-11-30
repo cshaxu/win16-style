@@ -699,6 +699,8 @@ static void refresh_frame(HWND window,frame_window *frame)
 static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_instance *instance)
 {
     DWORD incoming=GetLastError();frame_window *frame=(frame_window *)instance;
+    LRESULT resize_result;
+    if(style_frame_resize_message(window,&frame->native,message,wp,lp,&resize_result))return resize_result;
     if(frame->composed_icon_update &&
        (message==WM_STYLECHANGING || message==WM_STYLECHANGED || message==WM_NCPAINT || message==WM_NCCALCSIZE))
         return DefSubclassProc(window,message,wp,lp);

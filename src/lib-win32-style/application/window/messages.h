@@ -19,4 +19,5 @@ typedef struct style_frame_message_ops {
  * post-native adjustments can use style_frame_set_client directly instead. */
 BOOL style_frame_message(style_instance *,style_native_frame *,UINT,WPARAM,LPARAM,
     const style_frame_message_ops *,LRESULT *);
+BOOL style_frame_resize_message(HWND,style_native_frame *,UINT,WPARAM,LPARAM,LRESULT *);
 #endif

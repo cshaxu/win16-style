@@ -3,6 +3,53 @@
 #include "lib-win32-style/application/window/frame.h"
 #include <commctrl.h>
 
+BOOL style_frame_resize_message(HWND window,style_native_frame *state,UINT message,
+    WPARAM wp,LPARAM lp,LRESULT *result)
+{
+    DWORD error;
+    switch(message){
+    case WM_ENTERSIZEMOVE:
+        error=GetLastError();
+        state->resizing=!style_frame_xaml_bridge(window,FALSE);
+        SetLastError(error);
+        return FALSE;
+    case WM_EXITSIZEMOVE:
+        state->resizing=FALSE;
+        return FALSE;
+    case WM_ERASEBKGND:
+        if(!state->resizing || state->painting_client)return FALSE;
+        error=GetLastError();
+        if(WindowFromDC((HDC)wp)==window && GetUpdateRect(window,NULL,FALSE)){
+            state->erase_pending=TRUE;
+            *result=0;
+            SetLastError(error);
+            return TRUE;
+        }
+        SetLastError(error);
+        return FALSE;
+    case WM_PAINT:
+        if(!state->erase_pending || state->painting_client)return FALSE;
+        error=GetLastError();
+        state->erase_pending=FALSE;
+        state->painting_client=TRUE;
+        /* USER can clear the erase flag after an early erase message. Mark
+         * just the pending client region so BeginPaint can erase and paint it
+         * together in the application's own WM_PAINT. */
+        HRGN update=CreateRectRgn(0,0,0,0);
+        if(update){
+            if(GetUpdateRgn(window,update,FALSE)>NULLREGION)
+                RedrawWindow(window,NULL,update,RDW_INVALIDATE|RDW_ERASE|RDW_NOCHILDREN);
+            DeleteObject(update);
+        }
+        SetLastError(error);
+        *result=DefSubclassProc(window,message,wp,lp);
+        state->painting_client=FALSE;
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 BOOL style_frame_message(style_instance *instance,style_native_frame *state,UINT msg,WPARAM wp,LPARAM lp,const style_frame_message_ops *v,LRESULT *result)
 {
     HWND w=instance->window;

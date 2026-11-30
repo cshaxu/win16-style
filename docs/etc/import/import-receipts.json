@@ -2,6 +2,15 @@
   "schema": 1,
   "files": [
     {
+      "path": "tests/lib-win32-style/application/window/resize.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "05c537259d08621c9a301cf28ea10e9368b84d8c647e624462866a523688dafb",
+      "disposition": "authored",
+      "review": "T36 S3: reproduce and verify client erasure during live resize.",
+      "notice": "Project-authored code, MIT."
+    },
+    {
       "path": "tests/lib-win32-style/appearance/msstyles/v4_frame.c",
       "source": null,
       "source_blob": null,
@@ -4541,7 +4550,7 @@
       "path": "src/lib-win32-style/application/window/messages.c",
       "source": null,
       "source_blob": null,
-      "sha256": "3e22486f4fd204381e21f1725c68240bfa7b19f6bbfc4d1443dea7cc16978697",
+      "sha256": "407d530313ac4c3ba1c6a2e45494f1470ee78e9e04d04d23203a868524485dd6",
       "disposition": "authored",
       "review": "T21 S24 extract nonclient frame presentation message handling; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S13 complete-instance present/print contract and direct renderer consumer; original fallback/order preserved",
       "notice": "Project-authored C implementation; original notices preserved"
@@ -4550,7 +4559,7 @@
       "path": "src/lib-win32-style/application/window/messages.h",
       "source": null,
       "source_blob": null,
-      "sha256": "301ad434931ffc3fb97904101ce4fe2ac1116470426f9b85eb2dba7094b96ac3",
+      "sha256": "30ff173f6be93dca2c15b0d232f57b03ed8f8a68a3dee8e6a659194f7b0a910d",
       "disposition": "authored",
       "review": "T21 S24 extract nonclient frame presentation message handling; T26 S2 mechanical path/include relocation; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained",
       "notice": "Project-authored C implementation; original notices preserved"
@@ -4739,7 +4748,7 @@
       "path": "src/lib-win32-style/application/window/client_frame_dispatch.c",
       "source": null,
       "source_blob": null,
-      "sha256": "a984ddd1aa34f71de82314e1ed3b671bccb56ce357e51840ebbc2ea54ff47cd6",
+      "sha256": "9ba1713ee8d6a4e43947884070d6c6d4786a941937dbd2bc3a2841b32625f0b8",
       "disposition": "authored",
       "review": "T21 S24 extracted frame message dispatch from project-authored src/ntw16s-dll/win16_style.c; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed",
       "notice": "Project-authored source; existing resource and provenance notices retained"
@@ -6188,7 +6197,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "f3073f243ffc531932cb29d250639316f4ec290f69f1dc235da987884f89e35a",
+      "sha256": "d2049683f23b73c9e97ba9b4af3f7cb778cd619fc65fad4b5c3ea5d2a5de9cab",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S3 Win2000 frame; T25 S4 caption state and icon; T25 S4 original caption region and state; T25 S8 paired frame removal; T26 S1 shared frame change and client restore; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 reuse composed redraw and reserve caption space for the extended client",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -8024,7 +8033,7 @@
       "path": "src/lib-win32-style/application/window/native_frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "64d3ddda0106260530b4609501deef45dab20e321dbaf480979df4d16ab1ed7f",
+      "sha256": "4f3c9c46591a7975d7556030982afc2ba4e2eb21b919790ca62ec6bfd9c2e107",
       "disposition": "authored",
       "review": "T26 S7 shared native frame state and independent public contract verification; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T28 S2 restore application-owned composed frame",
       "notice": "Project-authored C; no imported artwork"
