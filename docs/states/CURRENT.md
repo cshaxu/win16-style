@@ -229,7 +229,7 @@ Win7 和双位宽，已验证背景变化、移动缩放、客户区不透光、
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T36 S3 P24 `d7f3ad1b`，两处发布、七件远端和 2,272 项快照输入的摘要已复核。
+- Last verified remote delivery: M0 T36 S4 P3 `4f59621c`，两处发布、七件远端和 2,276 项快照输入的摘要已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
