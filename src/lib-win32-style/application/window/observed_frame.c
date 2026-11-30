@@ -89,6 +89,12 @@ static BOOL compact_enabled(HWND window)
     return !IsIconic(window) && !(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_LAYOUTRTL) && compact_menu(window);
 }
 
+static enum style_frame_border_kind frame_kind(DWORD style,DWORD extended)
+{
+    if(style&WS_THICKFRAME)return STYLE_FRAME_SIZEABLE;
+    return extended&WS_EX_DLGMODALFRAME?STYLE_FRAME_DIALOG:STYLE_FRAME_FIXED;
+}
+
 static int frame_shift(HWND window,BOOL horizontal)
 {
     LONG_PTR style=GetWindowLongPtrW(window,GWL_STYLE);
@@ -97,8 +103,7 @@ static int frame_shift(HWND window,BOOL horizontal)
     const frame_window *frame=frame_state(window);
     const style_frame_geometry *geometry=frame && frame->theme.present?&frame->theme.border_presentation.geometry:NULL;
     if(!geometry || !geometry->scale)return 0;
-    enum style_frame_border_kind kind=(style&WS_THICKFRAME)?STYLE_FRAME_SIZEABLE:
-        (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)?STYLE_FRAME_DIALOG:STYLE_FRAME_FIXED;
+    enum style_frame_border_kind kind=frame_kind((DWORD)style,(DWORD)GetWindowLongPtrW(window,GWL_EXSTYLE));
     int target=style_frame_window_border_width(window,geometry,kind,horizontal,dpi);
     int difference=style_frame_native_border_width(kind,horizontal,dpi)-target;
     return frame->theme.sprites.border?difference:max(0,difference);
@@ -384,6 +389,14 @@ static void paint_frame(HWND window,unsigned button_mask)
     BOOL composed=(extended&WS_EX_NOREDIRECTIONBITMAP) && IsWindowVisible(window) &&
         style_frame_xaml_bridge(window,FALSE);
     const style_frame_colors *frame_colors=theme?&theme->colors:NULL;
+    style_frame_sprites window_sprites;
+    const style_frame_sprites *sprites=theme && theme->sprite_resources?&theme->sprites:NULL;
+    if(sprites && sprites->border && !(style&WS_THICKFRAME)){
+        const style_frame_geometry *geometry=&theme->border_presentation.geometry;
+        window_sprites=*sprites;
+        window_sprites.border=(unsigned)style_frame_border_width(geometry,frame_kind(style,extended),96,96);
+        sprites=&window_sprites;
+    }
     HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
     if(!button_mask && dc && !maximized){
         int border_saved=SaveDC(dc);MENUBARINFO system={.cbSize=sizeof(system)};
@@ -409,8 +422,8 @@ static void paint_frame(HWND window,unsigned button_mask)
                     (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)!=0);
             if(saved)RestoreDC(dc,saved);
         }
-        if(border_ready && theme && theme->sprite_resources)
-            paint_frame_sprites(dc,caption,width,height,dpi,&theme->sprites,frame->native.active);
+        if(border_ready && sprites)
+            paint_frame_sprites(dc,caption,width,height,dpi,sprites,frame->native.active);
         if(border_saved)RestoreDC(dc,border_saved);
     }
     if(dc && !button_mask)paint_menu(window,dc,&outer);
@@ -419,7 +432,7 @@ static void paint_frame(HWND window,unsigned button_mask)
     if(!frame->instance.detached){
         style_native_caption_layout layout={.band=caption,.icon=has_icon?icon:(RECT){0},
             .left_buttons=theme?style_native_caption_left_buttons(&theme->title_buttons):0,
-            .sprites=theme && theme->sprite_resources?&theme->sprites:NULL,.active=frame->native.active};
+            .sprites=sprites,.active=frame->native.active};
         if(layout.sprites && !maximized && !composed)
             layout.sprite_band=(RECT){0,0,width,caption.bottom};
         if(synthetic){

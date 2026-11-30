@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P12",
-  "stage": "remove baked inner shadow from static Aero frame",
+  "delivery": "M0 T36 S3 P14",
+  "stage": "match original Aero dialog frame width and narrow inner edge",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
-  "last_verified_remote_delivery": "M0 T35 S1 P1 b861b475795e",
-  "source_snapshot_sha256": "894c34a205571aa29383a1f4f25d8cdfe454ac9e03f8ba85c7563f1e0ff815df",
+  "last_verified_remote_delivery": "M0 T36 S3 P12 f80b4287",
+  "source_snapshot_sha256": "79bc34ec5bb904c5fcbbce6892b74233b37fcf15bd5f83efde7887046627a326",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "00989f6ab43ff6c9e8203a3ffec11fb5add01f2c7258abd2990594814bafa9bd",
+      "sha256": "0a32c362671787b3f65e1a44b8959cdbf6fce2db1d1748def4fac4fc7f369fc6",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "4b724808325590f7b2dc3eae41cfcd923031da5933550f4bc26275ba747963ad",
+      "sha256": "b7566fdb16740cf8b5cfe11bc089e269dc49300df784b4b1fd0d6ac69bb737af",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "12cd0814bb892761e4499d17946f8ff99757870c8e4e2c108d1e8e4a61b1bdbe",
+      "sha256": "4aebbd7669f098146f07708f304da593759275665813334d32d295cadd888c65",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,20 +124,21 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "v4_title_window_runs": 24,
-      "about_solitaire_inner_edge_runs": 4,
-      "about_solitaire_samples_without_gray": 48
+      "published_original_aero_frame_runs": 16,
+      "local_v4_fixture_runs": 8,
+      "about_solitaire_size_and_edge_runs": 2
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Static frame; live glass remains S4."
+      "Static frame; live glass remains S4.",
+      "96 DPI RTM reference inferred from screenshot dimensions; installed-product views measured at 144 DPI."
     ]
   },
   "evidence": "../history/M0-T36-S3-aero-atlas.md",
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1956,
-    "cache_misses": 152
+    "cache_hits": 2055,
+    "cache_misses": 53
   }
 }

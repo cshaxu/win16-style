@@ -118,7 +118,9 @@ HRESULT msstyles_v4_frame_model(const msstyles_v4_theme *theme,classic_theme *ou
             .color=CLASSIC_STOCK_NATIVE,.font=CLASSIC_STOCK_NATIVE,.find=CLASSIC_STOCK_NATIVE},
         .caption_presentation={.text_mode=STYLE_CAPTION_TEXT_LEFT_ELLIPSIS,.icon_mode=STYLE_CAPTION_ICON_NATIVE},
         .border_presentation={.fill=STYLE_BORDER_CLIPPED,
-            .geometry={.scale=STYLE_FRAME_LOGICAL,.sizeable=parts.border,.fixed=parts.border,.dialog=parts.border}},
+            /* Fixed frames have one less pixel of base frame at 96 DPI. */
+            .geometry={.scale=STYLE_FRAME_LOGICAL,.sizeable=parts.border,
+                .fixed=max(1u,parts.border-1),.dialog=max(1u,parts.border-1)}},
         .caption_metrics={.height=(int)parts.caption_height,.tool_height=18},
         .caption_font={.points=9,.logical={.lfWeight=FW_NORMAL}},
     };
@@ -212,15 +214,14 @@ static HRESULT flatten_frame(style_dib_strip *strip,RECT outer)
             BYTE *pixel=(BYTE *)strip->bits+((size_t)state*strip->height+y)*strip->stride;
             for(unsigned x=0;x<strip->width;++x,pixel+=4){
                 unsigned alpha=pixel[3];
-                /* The opaque presentation keeps a light outer rim, but the
-                 * atlas's translucent inner shadow would create a second
-                 * outline against the client. Leave solid and colored art. */
-                BOOL inner=outer.top?y+2>=strip->height:outer.bottom?y<2:
-                    outer.left?x+2>=strip->width:x<2;
+                /* Keep the atlas's innermost keyline. On a solid backing,
+                 * the adjacent translucent shadow makes that line look double. */
+                BOOL inner_shadow=outer.top?y+2==strip->height:outer.bottom?y==1:
+                    outer.left?x+2==strip->width:x==1;
                 if((outer.left && !x) || (outer.right && x+1==strip->width) ||
                    (outer.top && !y) || (outer.bottom && y+1==strip->height))
                     alpha=(alpha+2)/4;
-                else if(inner && alpha<255 && pixel[0]<=32 && pixel[0]==pixel[1] && pixel[1]==pixel[2])
+                else if(inner_shadow && alpha<255 && pixel[0]<=32 && pixel[0]==pixel[1] && pixel[1]==pixel[2])
                     alpha=0;
                 for(unsigned i=0;i<ARRAYSIZE(under);++i)
                     pixel[i]=(BYTE)((pixel[i]*alpha+under[i]*(255-alpha)+127u)/255u);
