@@ -234,7 +234,8 @@ P12 已发布两处，24 次实窗、四次 About 的 48 点像素对照和 13 �
 
 P14 对照 Vista 和 Win7 的 RTM About 原图，将 v4 固定对话框设为 7 DIP，保留图集
 单像素内线并去掉相邻阴影。两处的原版主题实窗 16 次、本机 v4 样本 8 次通过。
-正式版 Solitaire About 在 144 DPI 的三边由 12 缩到 11 个屏幕像素，待用户视觉复验。
+正式版 Solitaire About 在 144 DPI 的三边由 12 缩到 11 个屏幕像素。13 项同包聚焦
+回归通过，待用户视觉复验。
 
 ## Identifier State
 
@@ -247,7 +248,7 @@ P14 对照 Vista 和 Win7 的 RTM About 原图，将 v4 固定对话框设为 7 
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T36 S3 P12 `f80b4287`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
+- Last verified remote delivery: M0 T36 S3 P14 `06a3133f`，两处发布、七件远端和 2,270 项快照输入的摘要已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
