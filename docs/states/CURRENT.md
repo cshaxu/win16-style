@@ -243,7 +243,7 @@ P12 已发布两处，24 次实窗、四次 About 的 48 点像素对照和 13 �
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T36 S3 P10 `e2c37c80`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
+- Last verified remote delivery: M0 T36 S3 P12 `f80b4287`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
