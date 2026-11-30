@@ -232,7 +232,7 @@ P6 已发布两处，16 次实窗、四次 Solitaire 和 13 项同包聚焦回�
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T36 S3 P4 `f3aed572`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
+- Last verified remote delivery: M0 T36 S3 P6 `e002c6fe`，两处发布、七件远端和 1,291 项构建输入的摘要已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
