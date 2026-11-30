@@ -88,10 +88,12 @@ const style_dib_strip *style_caption_glyph(const style_frame_sprite_button *butt
 typedef struct style_frame_sprites {
     style_dib_strip caption,maximized,left,right,bottom;
     style_frame_sprite_button buttons[CLASSIC_BUTTON_CLOSE+1],restore;
-    unsigned border,right_inset,button_top,button_height;
+    unsigned border,corner_diameter,right_inset,button_top,button_height;
     unsigned button_width[CLASSIC_BUTTON_CLOSE+1];
     POINT text_offset,icon_offset;
 } style_frame_sprites;
+
+void style_frame_sprite_sides(HDC dc,RECT bounds,const style_frame_sprites *sprites,UINT dpi,BOOL active);
 
 typedef struct style_caption_render_model {
     RECT band,text,icon_bounds;

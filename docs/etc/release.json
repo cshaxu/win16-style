@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P4",
-  "stage": "corrected static Aero rim, buttons and nonclient repaint",
+  "delivery": "M0 T36 S3 P6",
+  "stage": "continuous Aero title joints and transparent window corners",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T35 S1 P1 b861b475795e",
-  "source_snapshot_sha256": "41286de80d1d6a6ea8f6093b259aa0fa58d64b76a96d98834aed084f00bd38f2",
+  "source_snapshot_sha256": "97580df7d73d17f9d5544112247d37e91d476b0c9fc69ba6f807a5e18f54c8e9",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "d8b2a0e57f26551df1b2b1cb550c68a0a3c2b1fce3bfbcf01fd9d08232c55b28",
+      "sha256": "aff6b23a6f43f4b3ec6d863420a3ac5c817b1fb419d4d3534282e28d6f463318",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "e2b9b96e4f975bd874040bca7c48d1535b4874592e19406a2ba0fabc456d048b",
+      "sha256": "c2e203d7e73733998dc13b986501fca0f695b2276b53ef7b834e9342bf1a9d1e",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "2f95aa52e4b04b33ac161d0e3976e97bf3004c9fcf9894e820c22c114053453e",
+      "sha256": "0f7aa1fb4662630ff529da87138b2611b3034622ec9c65ad54c847312e1c9dcb",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -125,14 +125,11 @@
     "skipped": [],
     "supplemental_native": {
       "aero_window_runs": 16,
-      "aero_atlas_runs": 8,
-      "button_reference_comparisons": 24,
-      "solitaire_instances": 4
+      "solitaire_corner_checks": 4
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Historical screenshot DPI inferred from unscaled pixels.",
-      "Native message and pixel checks; physical cursor not verified.",
+      "Static observations: original Aero sprites, native window region and sampled seam pixels.",
       "Live glass remains S4."
     ]
   },
@@ -140,7 +137,7 @@
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1595,
-    "cache_misses": 513
+    "cache_hits": 1958,
+    "cache_misses": 150
   }
 }

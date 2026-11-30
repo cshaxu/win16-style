@@ -42,7 +42,7 @@ HRESULT msstyles_v4_atlas_open(const msstyles_v4_theme *theme,IWICImagingFactory
 }
 
 typedef struct aero_frame_profile {
-    unsigned top,caption_height,button_height,right_inset,minimize,maximize,close;
+    unsigned top,caption_height,button_height,right_inset,minimize,maximize,close,corner_diameter;
 } aero_frame_profile;
 
 static COLORREF frame_backing(BOOL active)
@@ -61,8 +61,9 @@ static HRESULT frame_profile(const msstyles_v4_theme *theme,aero_frame_profile *
     status=msstyles_v4_theme_png(theme,L"STREAM",atlas.short_value,&png,&size);
     if(FAILED(status))return status;
     /* The two supported DWM schemas use different part numbers and frame metrics. */
-    if(size.cx==1199 && size.cy==774)*out=(aero_frame_profile){57,20,18,7,26,25,43};
-    else if(size.cx==1357 && size.cy==780)*out=(aero_frame_profile){56,22,20,6,28,27,49};
+    /* Match the outer curve of the retained 96-DPI highlight after trimming bleed. */
+    if(size.cx==1199 && size.cy==774)*out=(aero_frame_profile){57,20,18,7,26,25,43,10};
+    else if(size.cx==1357 && size.cy==780)*out=(aero_frame_profile){56,22,20,6,28,27,49,12};
     else return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
     return S_OK;
 }
@@ -194,15 +195,16 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
         &IID_IWICImagingFactory,(void **)&factory);
     msstyles_v4_atlas atlas={0};
     if(SUCCEEDED(result))result=msstyles_v4_atlas_open(theme,factory,L"DWMWindow",&atlas);
-    style_frame_sprites sprites={.border=8,.right_inset=profile.right_inset,.button_top=1,.button_height=profile.button_height,
+    style_frame_sprites sprites={.border=8,.corner_diameter=profile.corner_diameter,
+        .right_inset=profile.right_inset,.button_top=1,.button_height=profile.button_height,
         .text_offset={-3,-5},.icon_offset={-2,-4}};
     sprites.button_width[CLASSIC_BUTTON_MINIMIZE]=profile.minimize;
     sprites.button_width[CLASSIC_BUTTON_MAXIMIZE]=profile.maximize;
     sprites.button_width[CLASSIC_BUTTON_HELP]=profile.maximize;
     sprites.button_width[CLASSIC_BUTTON_CLOSE]=profile.close;
     struct { unsigned part; style_dib_strip *strip; RECT outer; } frames[]={
-        {profile.top,&sprites.caption,{0,1,0,0}},{33,&sprites.left,{1,0,0,0}},
-        {41,&sprites.right,{0,0,1,0}},{1,&sprites.bottom,{0,0,0,1}}
+        {profile.top,&sprites.caption,{1,1,1,0}},{33,&sprites.left,{1,0,0,0}},
+        {41,&sprites.right,{0,0,1,0}},{1,&sprites.bottom,{1,0,1,1}}
     };
     for(unsigned i=0;i<ARRAYSIZE(frames) && SUCCEEDED(result);++i){
         result=msstyles_v4_atlas_strip(&atlas,frames[i].part,frames[i].strip);

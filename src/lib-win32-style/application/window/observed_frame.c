@@ -32,7 +32,10 @@ typedef struct frame_window {
     style_uwp_repaint composed_repaint;
     style_bitmap caption_bitmap;
     HWND caption_surface;
-    BOOL painting;
+    HRGN frame_region;
+    RECT region_bounds;
+    int region_corner;
+    BOOL painting,updating_region;
     BOOL composed_icon_update,system_slot,system_on_right,system_popup;
     style_observed_frame_theme theme;
     const style_observed_frame_provider *provider;
@@ -143,12 +146,16 @@ static void paint_menu(HWND window,HDC dc,const RECT *outer)
     if(!menu || !compact_enabled(window) || !GetMenuBarInfo(window,OBJID_MENU,0,&bar))return;
     RECT area=bar.rcBar;offset_menu(window,&area);OffsetRect(&area,-outer->left,-outer->top);
     POINT client={0,0};RECT client_rect;
+    frame_window *frame=frame_state(window);
+    BOOL framed=frame && frame->theme.sprites.corner_diameter;
     if(ClientToScreen(window,&client) && client.y-outer->top>area.bottom)area.bottom=client.y-outer->top;
     if(GetClientRect(window,&client_rect)){
         POINT right={client_rect.right,0};
-        if(ClientToScreen(window,&right))area.right=max(area.right,right.x-outer->left);
+        if(ClientToScreen(window,&right)){
+            if(framed){area.left=max(area.left,right.x-outer->left-client_rect.right);area.right=right.x-outer->left;}
+            else area.right=max(area.right,right.x-outer->left);
+        }
     }
-    frame_window *frame=frame_state(window);
     const classic_menu_colors colors=style_menu_system_colors(frame && frame->theme.present?&frame->theme.menu_bar:NULL);
     HBRUSH face=CreateSolidBrush(colors.background);if(!face)return;
     FillRect(dc,&area,face);DeleteObject(face);
@@ -157,6 +164,7 @@ static void paint_menu(HWND window,HDC dc,const RECT *outer)
     unsigned text_flags=frame && frame->theme.present?frame->theme.menu_text_flags:0;
     BOOL centered=!text_flags || (text_flags&STYLE_MENU_TEXT_CENTER_BAR);
     int saved=SaveDC(dc);if(saved){
+        if(framed)IntersectClipRect(dc,area.left,area.top,area.right,area.bottom);
         if(font)SelectObject(dc,font);
         SetBkMode(dc,TRANSPARENT);
         style_menu_bar_snapshot snapshot;
@@ -274,12 +282,68 @@ static void paint_frame_sprites(HDC dc,RECT caption,int width,int height,UINT dp
     const style_frame_sprites *sprites,BOOL active)
 {
     int bottom=MulDiv((int)(sprites->border?sprites->border:sprites->bottom.height),(int)dpi,96);
-    int left=MulDiv((int)(sprites->border?sprites->border:sprites->left.width),(int)dpi,96);
-    int right=MulDiv((int)(sprites->border?sprites->border:sprites->right.width),(int)dpi,96);
     unsigned state=active?0u:1u;
-    style_dib_strip_draw(dc,(RECT){0,caption.bottom,left,height-bottom},&sprites->left,state,dpi);
-    style_dib_strip_draw(dc,(RECT){width-right,caption.bottom,width,height-bottom},&sprites->right,state,dpi);
+    style_frame_sprite_sides(dc,(RECT){0,caption.bottom,width,height-bottom},sprites,dpi,active);
     style_dib_strip_draw(dc,(RECT){0,height-bottom,width,height},&sprites->bottom,state,dpi);
+}
+
+/* USER takes the submitted region. Our private copy is used to recognize our
+ * own shape on resize and removal, including when the app has set its own. */
+static void update_frame_region(HWND window,frame_window *frame,RECT bounds,int corner)
+{
+    HRGN previous=frame->frame_region;
+    BOOL clear=IsRectEmpty(&bounds);
+    if(frame->updating_region || (!previous && (clear || !corner)) ||
+       (previous && EqualRect(&bounds,&frame->region_bounds) && corner==frame->region_corner))return;
+    HRGN current=CreateRectRgn(0,0,0,0);
+    if(!current)return;
+    int kind=GetWindowRgn(window,current);
+    BOOL ours=previous && kind!=ERROR && EqualRgn(current,previous);
+    if(previous && !ours){
+        DeleteObject(previous);
+        frame->frame_region=NULL;
+    }
+    if(!ours && (kind!=ERROR || clear || !corner)){DeleteObject(current);return;}
+    /* GDI's rounded-rectangle region drops the rightmost and bottommost pixel. */
+    HRGN next=clear?NULL:corner?
+        CreateRoundRectRgn(bounds.left,bounds.top,bounds.right+1,bounds.bottom+1,corner,corner):
+        CreateRectRgnIndirect(&bounds);
+    if(!clear && (!next || CombineRgn(current,next,NULL,RGN_COPY)==ERROR)){
+        if(next)DeleteObject(next);
+        DeleteObject(current);return;
+    }
+    frame->updating_region=TRUE;
+    BOOL installed=SetWindowRgn(window,next,IsWindowVisible(window))!=0;
+    frame->updating_region=FALSE;
+    if(installed){
+        if(ours)DeleteObject(previous);
+        frame->frame_region=clear?NULL:current;
+        frame->region_bounds=bounds;
+        frame->region_corner=corner;
+    }else if(next)DeleteObject(next);
+    if(!installed || clear)DeleteObject(current);
+}
+
+static void update_sprite_region(HWND window,frame_window *frame,RECT outer,UINT dpi,BOOL maximized)
+{
+    unsigned diameter=frame->theme.sprites.corner_diameter;
+    if(!diameter)return;
+    if((GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP) ||
+       (!IsIconic(window) && !compact_enabled(window))){
+        update_frame_region(window,frame,(RECT){0},0);
+        return;
+    }
+    RECT bounds=outer;
+    int corner=0;
+    if(maximized){
+        MONITORINFO monitor={.cbSize=sizeof(monitor)};
+        if(GetMonitorInfoW(MonitorFromWindow(window,MONITOR_DEFAULTTONEAREST),&monitor))
+            IntersectRect(&bounds,&outer,&monitor.rcWork);
+    }else if(!IsIconic(window)){
+        corner=min(MulDiv((int)diameter,(int)dpi,96),min(outer.right-outer.left,outer.bottom-outer.top));
+    }
+    OffsetRect(&bounds,-outer.left,-outer.top);
+    update_frame_region(window,frame,bounds,corner);
 }
 
 static void paint(HWND window)
@@ -289,8 +353,15 @@ static void paint(HWND window)
     frame->painting=TRUE;
     BOOL presented=FALSE;
     RECT outer;TITLEBARINFOEX info={0};WCHAR title[1024];
-    if(IsIconic(window) || (frame->caption_surface && !IsWindowVisible(window)) ||
+    if((frame->caption_surface && !IsWindowVisible(window)) ||
        !GetWindowRect(window,&outer))goto done;
+    int width=outer.right-outer.left,height=outer.bottom-outer.top;
+    DWORD extended=(DWORD)GetWindowLongPtrW(window,GWL_EXSTYLE);
+    const style_observed_frame_theme *theme=frame->theme.present?&frame->theme:NULL;
+    BOOL maximized=IsZoomed(window);
+    UINT dpi=GetDpiForWindow(window);if(!dpi)dpi=96;
+    update_sprite_region(window,frame,outer,dpi,maximized);
+    if(frame->instance.detached || IsIconic(window))goto done;
     info.cbSize=sizeof(info);
     SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&info);
     if(frame->instance.detached)goto done;
@@ -301,22 +372,18 @@ static void paint(HWND window)
     BOOL synthetic=frame->system_slot && (GetWindowLongPtrW(window,GWL_STYLE)&WS_SYSMENU) &&
         !(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_LAYOUTRTL) &&
         !(info.rgstate[CLASSIC_BUTTON_SYSTEM]&STATE_SYSTEM_INVISIBLE) && !IsRectEmpty(&system);
-    DWORD style=(DWORD)GetWindowLongPtrW(window,GWL_STYLE),extended=(DWORD)GetWindowLongPtrW(window,GWL_EXSTYLE);
+    DWORD style=(DWORD)GetWindowLongPtrW(window,GWL_STYLE);
     RECT icon={0};
     BOOL icon_region=!synthetic && (style&WS_SYSMENU) && !(extended&WS_EX_TOOLWINDOW) &&
         caption_icon_rect(window,&outer,&icon);
     BOOL has_icon=icon_region && style_caption_icon_visible(frame->theme.caption_presentation.icon_mode,
         synthetic,style,extended);
     if(icon_region && icon.left<caption.left)caption.left=icon.left;
-    int width=outer.right-outer.left,height=outer.bottom-outer.top;
     if(caption.left<0 || caption.top<0 || caption.right>width || caption.bottom>height)goto done;
     BOOL composed=(extended&WS_EX_NOREDIRECTIONBITMAP) && IsWindowVisible(window) &&
         style_frame_xaml_bridge(window,FALSE);
-    HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
-    const style_observed_frame_theme *theme=frame->theme.present?&frame->theme:NULL;
     const style_frame_colors *frame_colors=theme?&theme->colors:NULL;
-    BOOL maximized=IsZoomed(window);
-    UINT dpi=GetDpiForWindow(window);if(!dpi)dpi=96;
+    HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
     if(dc && !maximized){
         int border_saved=SaveDC(dc);MENUBARINFO system={.cbSize=sizeof(system)};
         if(border_saved && !synthetic && GetMenuBarInfo(window,OBJID_SYSMENU,0,&system)){
@@ -817,6 +884,7 @@ static void rollback_frame(HWND window,void *context)
 static void dispose_frame(void *context)
 {
     frame_window *frame=context;
+    if(frame->frame_region)DeleteObject(frame->frame_region);
     if(frame->caption_surface)DestroyWindow(frame->caption_surface);
     style_bitmap_dispose(&frame->caption_bitmap);
     style_menu_owner_stop(&frame->menu);
@@ -868,8 +936,9 @@ BOOL style_observed_frame_remove(HWND window)
     style_instance *instance=style_instance_lookup(window,frame_proc);
     if(!instance)return FALSE;
     style_menu_tracking *tracking=style_menu_tracking_current();
+    frame_window *frame=(frame_window *)instance;
     if((tracking && tracking->window==window) || ((frame_window *)instance)->button.pressed ||
-       ((frame_window *)instance)->system_popup){
+       frame->system_popup || frame->updating_region){
         SetLastError(ERROR_BUSY);return FALSE;
     }
     RECT client;BOOL normal=!IsIconic(window) && !IsZoomed(window);
@@ -877,8 +946,8 @@ BOOL style_observed_frame_remove(HWND window)
     style_instance_retain(instance);
     if(!style_instance_detach(instance)){style_instance_release(instance);return FALSE;}
 
-    frame_window *frame=(frame_window *)instance;
     RemovePropW(window,frame->provider->attachment_property);
+    update_frame_region(window,frame,(RECT){0},0);
     style_uwp_repaint_cancel(&frame->composed_repaint);
     style_native_scroll_retire(window,&frame->scroll,TRUE);
     if(frame->menu.bar.keyboard){const style_menu_bar_target menu=menu_target(window,frame);style_menu_bar_finish(&menu,TRUE);}

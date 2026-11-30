@@ -53,6 +53,30 @@ static COLORREF sample(HWND window,LONG x,LONG y)
     return pixel;
 }
 
+static BOOL corners_clear(HWND window)
+{
+    RECT outer={0};
+    HRGN shape=CreateRectRgn(0,0,0,0);
+    if(!shape)return FALSE;
+    int kind=GetWindowRgn(window,shape);
+    BOOL ok=GetWindowRect(window,&outer) && kind==COMPLEXREGION;
+    if(ok){
+        int x=outer.right-outer.left-1,y=outer.bottom-outer.top-1;
+        ok=!PtInRegion(shape,0,0) && !PtInRegion(shape,x,0) &&
+            !PtInRegion(shape,0,y) && !PtInRegion(shape,x,y) &&
+            PtInRegion(shape,x/2,0) && PtInRegion(shape,0,y/2) &&
+            PtInRegion(shape,x,y/2) && PtInRegion(shape,x/2,y);
+    }
+    if(!ok){
+        RECT bounds;
+        GetRgnBox(shape,&bounds);
+        fprintf(stderr,"corners kind=%d bounds=%ld,%ld outer=%ld,%ld dpi=%u\n",
+            kind,bounds.right,bounds.bottom,outer.right-outer.left,outer.bottom-outer.top,GetDpiForWindow(window));
+    }
+    DeleteObject(shape);
+    return ok;
+}
+
 int wmain(int argc,WCHAR **argv)
 {
     CHECK(argc>=2 && argc<=3);
@@ -99,6 +123,17 @@ int wmain(int argc,WCHAR **argv)
     int title_height=MulDiv(8,dpi,96)+MulDiv(vista?20:22,dpi,96);
     CHECK(client.y-rect.top>title_height);
     CHECK(rect.right-right==MulDiv(vista?7:6,dpi,96));
+    CHECK(corners_clear(window));
+    LONG seam=title.rcTitleBar.bottom-rect.top;
+    LONG width=rect.right-rect.left;
+    for(int i=0;i<MulDiv(8,dpi,96);++i){
+        LONG columns[]={i,width-i-1};
+        for(unsigned j=0;j<ARRAYSIZE(columns);++j){
+            COLORREF edge=sample(window,columns[j],seam+4);
+            CHECK(edge!=CLR_INVALID && sample(window,columns[j],seam-1)==edge &&
+                sample(window,columns[j],seam)==edge);
+        }
+    }
     POINT cursor={rect.left+120,rect.top+MulDiv(10,dpi,96)};
     LPARAM position=MAKELPARAM(cursor.x,cursor.y);
     unsigned moves=native_mouse_moves;
@@ -138,11 +173,39 @@ int wmain(int argc,WCHAR **argv)
     CHECK(active!=CLR_INVALID && inactive!=CLR_INVALID && active!=inactive);
     SendMessageW(window,WM_NCACTIVATE,TRUE,0);
     if(argc==3)CHECK(save_frame(window,argv[2]));
+    CHECK(SetWindowPos(window,NULL,0,0,width-40,rect.bottom-rect.top-30,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE));
+    CHECK(corners_clear(window));
+    HRGN shape=CreateRectRgn(0,0,0,0);
+    CHECK(shape);
+    ShowWindow(window,SW_MAXIMIZE);
+    RECT maximized;
+    CHECK(IsZoomed(window) && GetWindowRect(window,&maximized));
+    int kind=GetWindowRgn(window,shape);
+    RECT region_bounds;
+    GetRgnBox(shape,&region_bounds);
+    CHECK(kind==ERROR ||
+        (kind==SIMPLEREGION && region_bounds.right-region_bounds.left>=work.right-work.left &&
+         region_bounds.bottom-region_bounds.top>=work.bottom-work.top));
+    ShowWindow(window,SW_RESTORE);
+    CHECK(!IsZoomed(window) && corners_clear(window));
     HMODULE runtime=GetModuleHandleW(sizeof(void *)==8?L"ntwshk64.dll":L"ntwshk32.dll");
     CHECK(runtime);
     typedef BOOL (__cdecl *remove_frame)(HWND);
     remove_frame remove=(remove_frame)(uintptr_t)GetProcAddress(runtime,"Ntw2ksWindowRemove");
+    HRGN owned=CreateRectRgn(0,0,0,0);
+    CHECK(owned && GetWindowRgn(window,owned)==COMPLEXREGION);
     CHECK(remove && remove(window) && !GetPropW(window,L"Win2kStyle.Frame"));
+    CHECK(GetWindowRgn(window,shape)==ERROR || !EqualRgn(shape,owned));
+    DeleteObject(owned);
+    HRGN app_shape=CreateRectRgn(2,2,300,200),saved=CreateRectRgn(2,2,300,200);
+    CHECK(app_shape && saved && SetWindowRgn(window,app_shape,TRUE));
+    remove_frame attach=(remove_frame)(uintptr_t)GetProcAddress(runtime,"Ntw2ksWindowAttach");
+    CHECK(attach && attach(window));
+    RedrawWindow(window,NULL,NULL,RDW_FRAME|RDW_INVALIDATE|RDW_UPDATENOW);
+    CHECK(GetWindowRgn(window,shape)==SIMPLEREGION && EqualRgn(shape,saved));
+    CHECK(remove(window) && GetWindowRgn(window,shape)==SIMPLEREGION && EqualRgn(shape,saved));
+    DeleteObject(saved);
+    DeleteObject(shape);
     CHECK(DestroyWindow(window));
     printf("AERO FRAME PASS %s bits=%u dpi=%u left=%ld top=%ld buttons_left=%ld right=%ld\n",
         vista?"Vista":"Win7",(unsigned)(sizeof(void *)*8),dpi,client.x-rect.left,client.y-rect.top,
