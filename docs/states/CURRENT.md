@@ -186,74 +186,29 @@ M0 T36 S1 的 XP Luna v3 基线已完成。用户验收三配色标题栏，双�
 M0 T36 S2 已完成 Vista 和 Win7 原版 Aero 样本提取及双宽 v4 读回。
 见 [S2 证据](../history/M0-T36-S2-aero-v4-readback.md)。
 
-## M0 T36 S3 Packet
+M0 T36 S3 已通过用户验收并收口。正式静态外框、缩放和 Luna 对话框的
+双位宽实际验证、发布及远端复核见 [S3 交付记录](../history/M0-T36-S3-aero-atlas.md)。
+
+## M0 T36 S4 Packet
 
 | Field | Required record |
 | --- | --- |
 | Identifier Mode | Continuation |
-| Admission And Approval | 用户要求 S2 完成后继续实现 Win32 静态外框，以同 DPI 原版截图验收。 |
-| Objective | 从两代原版 Aero 资源构建并应用静态 Win32 外框。 |
-| Non-goals | 实时玻璃留在 S4，内部控件和现代应用宿主独立验证。 |
-| Reference Baseline | T35 正式七件、S1 Luna 回归及 S2 双宽 v4 读回。 |
+| Admission And Approval | 用户确认 S3 验收并要求继续做 Vista 和 Win7 的 Aero 实时玻璃。 |
+| Objective | 让既有 Win32 Aero 外框在可用的合成宿主上实时显示、模糊和着色后方内容。 |
+| Non-goals | 内部控件、现代宿主和 S5 的其他 v4 兼容性矩阵。 |
+| Reference Baseline | S2 原版主题和 S3 已验收静态外框。 |
 | Candidate Proposal | [T36 实施顺序](../proposals/msstyles-v3-v4.md)。 |
-| Files And ABI Surface | 复用公共 v4 读取、窗口布局和绘制，不新增发行文件。 |
-| Applicable Rules | M0 固定，按双位宽验证，保留原版样本摘要和正式七件契约。 |
-| Verification | 原版同 DPI 核对外框几何、按钮、状态，并走双宽正式路径及回归。 |
-| Expected Markers | 两代原始素材读取与双宽静态窗口通过记录。 |
-| Asset Needs | S2 固定的 Vista 和 Win7 原版主题与同 DPI 外框截图。 |
-| Reporting Requirements | 区分素材、静态外框、真实窗口行为和未验证项。 |
-| Stop Conditions | 样本身份或截图 DPI 未知时不判断几何验收通过。 |
-| Exit Criteria | 两代原版外框由正式入口应用，双宽验证及同 DPI 截图对照通过。 |
-| Original Owner Request | 跑通双位宽 v4 读取后完成 Win32 静态外框，实时玻璃放到 S4。 |
-| Similar-Issue Sweep | 核对 DWMWindow 部件及状态、原生命中与窗口恢复路径。 |
-
-S3 正式 Win32 静态外框已发布，Vista 和 Win7 各通过 x86/x64 的 96 与 144 DPI 实窗。
-两代 96 DPI 窗口截图都已与原尺寸参考对照，参考 DPI 由原始像素尺寸推定。
-同包聚焦回归复跑 13/13，当前待用户验收。实时玻璃留在 S4。
-见 [S3 验证](../history/M0-T36-S3-aero-atlas.md)。
-
-P2 用户验收发现外缘黑线、三个标题按钮位置偏差及鼠标移入移出闪烁。
-修正验证增加标准菜单的双宽实窗、不透明边缘四面采样、三个字形逐一对照，
-以及反复进出标题栏时的原生非客户区绘制和悬停状态检查。
-P4 修正版已发布两处，16 次实窗和 13 项同包聚焦验证通过，待用户重新验收。
-用户复验指出顶框和侧框的接缝以及四角仍有黑色。P6 验证带菜单窗口的接缝像素、
-实际窗口区域、缩放和撤除，并以 Solitaire 复核两代主题的透明四角。
-P6 已发布两处，16 次实窗、四次 Solitaire 和 13 项同包聚焦回归通过，
-待用户复验。
-P8 用户要求取消按主题身份特判，覆盖其他 v4 样本。改用图集部件记录和主题度量，
-以原版两套、本机 Aero/AeroLite、第三方 Vista 风格及圆角、直角样本验证。
-P8 已发布两处，36 次实窗与 13 项同包聚焦回归通过，待用户复验。
-P10 用户发现跨标题按钮悬停时整条闪烁，并补充 Solitaire 的 About 对话框。
-覆盖按钮区局部提交、全框重绘时保留标题内容、独立关闭按钮素材及实际 About。
-P10 已发布两处，24 次实窗、四次 About、两套主题各 24 次实际指针移动和
-13 项同包聚焦回归通过，待用户视觉复验。
-用户确认 P10 闪烁已消失。P12 修复实色合成中的灰色内沿，验证同一窗口四边、
-活动与非活动状态，并对照实际 About Solitaire 的像素。
-P12 已发布两处，24 次实窗、四次 About 的 48 点像素对照和 13 项同包聚焦回归
-通过，待用户视觉复验。
-
-P14 对照 Vista 和 Win7 的 RTM About 原图，将 v4 固定对话框设为 7 DIP，保留图集
-单像素内线并去掉相邻阴影。两处的原版主题实窗 16 次、本机 v4 样本 8 次通过。
-正式版 Solitaire About 在 144 DPI 的三边由 12 缩到 11 个屏幕像素。13 项同包聚焦
-回归通过，待用户视觉复验。
-
-P16 修复侧框细线伸入 Aero 标题栏。真实 Solitaire 的内线在两套主题下均逐像素
-闭合，16 次发布版双宽实窗验证覆盖普通窗口、固定对话框和标题栏上方的残线。
-同包聚焦回归 13/13，待用户视觉复验。
-
-P18 修复共用的 Win32 缩放擦除时序。五套主题、双位宽与两处实际安装共 20 轮，
-每轮 24 次程序化缩放均保留绘制前的客户区内容。真实鼠标拖动待视觉复验。
-同包聚焦回归 13/13。
-
-P20 移除 Win16、Luna 及两套 Aero 在拖动尺寸变化时的重复布局。Win2000 保持现有
-路径。新版两处发布后通过 20 轮双宽五主题缩放和 8 轮 Aero 外框回归。
-同包聚焦回归 13/13，用户手拖 Solitaire 确认闪烁已消除。
-
-P22 隔离图像按钮请求父窗口背景刷时的设备上下文状态。两处发布包经双位宽及
-Luna 三种配色检查，Solitaire 的 About 确认按钮在两处均恢复文字。待用户视觉验收。
-
-P24 修正同一对话框的默认按钮合成底色和固定边框关闭钮位置。XP SP3 原图及 96 DPI
-固定窗口对照均为顶距、右距各 5 像素。证据见 S3 历史记录。
+| Files And ABI Surface | 复用 v4 主题和共享窗口绘制层，按宿主能力接入合成。 |
+| Applicable Rules | M0 固定，双位宽，七件交付，原版主题摘要不变。 |
+| Verification | 原生独立窗口先验证背景变化、模糊和客户区不透光，再覆盖两代主题、移动、缩放、激活、撤除和静态回退。 |
+| Expected Markers | 基于屏幕像素的背景变化与模糊证据、两宽实际发行包回归。 |
+| Asset Needs | S2 固定的 Vista 和 Win7 原版主题，自有确定性背景窗口。 |
+| Reporting Requirements | 记录合成宿主、重绘和恢复结果，以及条件不足的范围。 |
+| Stop Conditions | 无可用合成或输入桌面时保留静态外框，并记录实际跳过原因。 |
+| Exit Criteria | 两代主题通过 Win32 正式入口使用实时玻璃，双宽发行复核并完成视觉验收。 |
+| Original Owner Request | 收口 S3，继续 S4，实现 Vista 和 Win7 的 Aero 实时玻璃。 |
+| Similar-Issue Sweep | 核对 DWM 策略所有权、透明角、v4 位图 alpha、标题按钮重绘及缩放。 |
 
 ## Identifier State
 
@@ -276,8 +231,8 @@ P24 修正同一对话框的默认按钮合成底色和固定边框关闭钮位�
 - Last allocated T33 S: 1
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
-- Last allocated T36 S: 3
-- Open task: M0 T36 S3，Vista 与 Win7 的 Win32 静态外框。
+- Last allocated T36 S: 4
+- Open task: M0 T36 S4，Vista 与 Win7 的 Win32 Aero 实时玻璃。
 
 ## Technical Baseline
 
