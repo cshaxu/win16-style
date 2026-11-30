@@ -398,6 +398,9 @@ static void paint_frame(HWND window,unsigned button_mask)
         sprites=&window_sprites;
     }
     HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
+    RECT inner={0};
+    COLORREF inner_edge=CLR_INVALID;
+    int unit=max(1,MulDiv(1,(int)dpi,96));
     if(!button_mask && dc && !maximized){
         int border_saved=SaveDC(dc);MENUBARINFO system={.cbSize=sizeof(system)};
         if(border_saved && !synthetic && GetMenuBarInfo(window,OBJID_SYSMENU,0,&system)){
@@ -405,8 +408,9 @@ static void paint_frame(HWND window,unsigned button_mask)
             ExcludeClipRect(dc,icon.left,icon.top,icon.right,icon.bottom);
         }
         BOOL border_ready=TRUE;
+        RECT client={0};
         if(theme && (theme->sprite_resources || theme->border_presentation.fill==STYLE_BORDER_CLIPPED)){
-            RECT client;POINT origin={0};
+            POINT origin={0};
             border_ready=border_saved && GetClientRect(window,&client) && ClientToScreen(window,&origin);
             if(border_ready){
                 OffsetRect(&client,origin.x-outer.left,origin.y-outer.top);
@@ -422,8 +426,13 @@ static void paint_frame(HWND window,unsigned button_mask)
                     (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)!=0);
             if(saved)RestoreDC(dc,saved);
         }
-        if(border_ready && sprites)
+        if(border_ready && sprites){
             paint_frame_sprites(dc,caption,width,height,dpi,sprites,frame->native.active);
+            if(sprites->border && !composed){
+                inner_edge=sprites->inner_edge[frame->native.active?0:1];
+                inner=(RECT){client.left-unit,caption.bottom-unit,client.right+unit,client.bottom+unit};
+            }
+        }
         if(border_saved)RestoreDC(dc,border_saved);
     }
     if(dc && !button_mask)paint_menu(window,dc,&outer);
@@ -502,7 +511,11 @@ static void paint_frame(HWND window,unsigned button_mask)
         }
         if(font)DeleteObject(font);
     }
-    if(dc)ReleaseDC(window,dc);
+    if(dc){
+        if(inner_edge!=CLR_INVALID && !IsRectEmpty(&inner) && !frame->instance.detached)
+            style_frame_solid_outline(dc,inner,unit,inner_edge);
+        ReleaseDC(window,dc);
+    }
 done:
     if(frame->caption_surface && !presented)ShowWindow(frame->caption_surface,SW_HIDE);
     frame->painting=FALSE;

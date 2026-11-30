@@ -92,6 +92,7 @@ typedef struct style_frame_sprites {
     unsigned border,corner_diameter,right_inset,button_top,button_height;
     unsigned button_width[CLASSIC_BUTTON_CLOSE+1];
     POINT text_offset,icon_offset;
+    COLORREF inner_edge[2]; /* Active and inactive, CLR_INVALID if absent. */
 } style_frame_sprites;
 
 void style_frame_sprite_sides(HDC dc,RECT bounds,const style_frame_sprites *sprites,UINT dpi,BOOL active);

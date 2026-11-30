@@ -237,6 +237,10 @@ P14 对照 Vista 和 Win7 的 RTM About 原图，将 v4 固定对话框设为 7 
 正式版 Solitaire About 在 144 DPI 的三边由 12 缩到 11 个屏幕像素。13 项同包聚焦
 回归通过，待用户视觉复验。
 
+P16 修复侧框细线伸入 Aero 标题栏。真实 Solitaire 的内线在两套主题下均逐像素
+闭合，16 次发布版双宽实窗验证覆盖普通窗口、固定对话框和标题栏上方的残线。
+同包聚焦回归 13/13，待用户视觉复验。
+
 ## Identifier State
 
 - Milestone: M0 (fixed)

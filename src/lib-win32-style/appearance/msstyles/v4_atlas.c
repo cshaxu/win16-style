@@ -204,27 +204,44 @@ static HRESULT atlas_button(const msstyles_v4_atlas *atlas,unsigned face,unsigne
     return result;
 }
 
-static HRESULT flatten_frame(style_dib_strip *strip,RECT outer)
+static BOOL is_inner_ink(const BYTE *pixel)
+{
+    return pixel[3]<255 && pixel[0]<=32 && pixel[0]==pixel[1] && pixel[1]==pixel[2];
+}
+
+static BYTE blend_channel(BYTE ink,BYTE paper,unsigned alpha)
+{
+    return (BYTE)((ink*alpha+paper*(255-alpha)+127u)/255u);
+}
+
+static HRESULT flatten_frame(style_dib_strip *strip,RECT outer,COLORREF *inner_edge)
 {
     if(!trim_strip(strip,outer))return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
     for(unsigned state=0;state<strip->count;++state){
         COLORREF backing=frame_backing(!state);
         const BYTE under[]={GetBValue(backing),GetGValue(backing),GetRValue(backing)};
+        if(inner_edge){
+            const BYTE *ink=strip->bits+((size_t)state*strip->height+strip->height/2)*strip->stride+
+                (strip->width-1)*4u;
+            unsigned alpha=ink[3];
+            inner_edge[state]=alpha && is_inner_ink(ink)?
+                RGB(blend_channel(ink[2],under[2],alpha),blend_channel(ink[1],under[1],alpha),
+                    blend_channel(ink[0],under[0],alpha)):CLR_INVALID;
+        }
         for(unsigned y=0;y<strip->height;++y){
             BYTE *pixel=(BYTE *)strip->bits+((size_t)state*strip->height+y)*strip->stride;
             for(unsigned x=0;x<strip->width;++x,pixel+=4){
                 unsigned alpha=pixel[3];
-                /* Keep the atlas's innermost keyline. On a solid backing,
-                 * the adjacent translucent shadow makes that line look double. */
-                BOOL inner_shadow=outer.top?y+2==strip->height:outer.bottom?y==1:
-                    outer.left?x+2==strip->width:x==1;
+                /* The window paints the inner outline around the caption's content. */
+                BOOL inner=outer.top?y+2>=strip->height:outer.bottom?y<2:
+                    outer.left?x+2>=strip->width:x<2;
                 if((outer.left && !x) || (outer.right && x+1==strip->width) ||
                    (outer.top && !y) || (outer.bottom && y+1==strip->height))
                     alpha=(alpha+2)/4;
-                else if(inner_shadow && alpha<255 && pixel[0]<=32 && pixel[0]==pixel[1] && pixel[1]==pixel[2])
+                else if(inner && is_inner_ink(pixel))
                     alpha=0;
                 for(unsigned i=0;i<ARRAYSIZE(under);++i)
-                    pixel[i]=(BYTE)((pixel[i]*alpha+under[i]*(255-alpha)+127u)/255u);
+                    pixel[i]=blend_channel(pixel[i],under[i],alpha);
                 pixel[3]=255;
             }
         }
@@ -262,7 +279,8 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
     for(unsigned i=0;i<ARRAYSIZE(frames) && SUCCEEDED(result);++i){
         result=msstyles_v4_atlas_strip(&atlas,frames[i].part,frames[i].strip);
         if(SUCCEEDED(result) && i==0)sprites.corner_diameter=corner_diameter(frames[i].strip,sprites.border);
-        if(SUCCEEDED(result))result=flatten_frame(frames[i].strip,frames[i].outer);
+        if(SUCCEEDED(result))result=flatten_frame(frames[i].strip,frames[i].outer,
+            frames[i].strip==&sprites.left?sprites.inner_edge:NULL);
     }
     /* Stretch the middle column and keep the original corner samples. */
     if(!sprites.caption.margins.left && !sprites.caption.margins.right)

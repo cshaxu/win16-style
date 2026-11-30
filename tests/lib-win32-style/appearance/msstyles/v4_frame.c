@@ -67,6 +67,14 @@ static BOOL thin_inner_frame(HWND window,LONG caption_bottom)
     const POINT step[]={{0,-1},{-1,0},{1,0},{0,1}};
     int dpi=(int)GetDpiForWindow(window);
     int keyline=max(1,MulDiv(1,dpi,96)),depth=MulDiv(2,dpi,96);
+    LONG top=edge[0].y,left=edge[1].x,right=edge[2].x,bottom=edge[3].y;
+    COLORREF ink=sample(window,x,top);
+    if(sample(window,left,top)!=ink || sample(window,right,top)!=ink ||
+       sample(window,left,bottom)!=ink || sample(window,right,bottom)!=ink ||
+       sample(window,left,top-keyline)==ink || sample(window,right,top-keyline)==ink){
+        fprintf(stderr,"INNER FRAME FAIL outline corners or caption intrusion\n");
+        return FALSE;
+    }
     for(unsigned i=0;i<ARRAYSIZE(edge);++i){
         for(int j=0;j<depth;++j){
             COLORREF pixel=sample(window,edge[i].x+j*step[i].x,edge[i].y+j*step[i].y);
