@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P6",
-  "stage": "continuous Aero title joints and transparent window corners",
+  "delivery": "M0 T36 S3 P8",
+  "stage": "uniform v4 static frame from DWM part records",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T35 S1 P1 b861b475795e",
-  "source_snapshot_sha256": "97580df7d73d17f9d5544112247d37e91d476b0c9fc69ba6f807a5e18f54c8e9",
+  "source_snapshot_sha256": "60405193d46a118ee1788d9caab84b6d7a05fa2de9c52b04405e80480540fb4c",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "aff6b23a6f43f4b3ec6d863420a3ac5c817b1fb419d4d3534282e28d6f463318",
+      "sha256": "0838e0e3c6f8db6dd765d6c041f2b2287a43da115c01c4f68c4861844ece064a",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "c2e203d7e73733998dc13b986501fca0f695b2276b53ef7b834e9342bf1a9d1e",
+      "sha256": "d1bb9d7ac523c803d4aae033b8c65c3658691cb70f02aa497b8fdcc223e6bc32",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "0f7aa1fb4662630ff529da87138b2611b3034622ec9c65ad54c847312e1c9dcb",
+      "sha256": "6886f436b22e9be11913e398e7796b289bf037c0f36a7ebf5e66eac5880ae3e7",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,13 +124,14 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "aero_window_runs": 16,
-      "solitaire_corner_checks": 4
+      "v4_theme_samples": 7,
+      "v4_sample_window_runs": 28,
+      "original_installed_window_runs": 8
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Static observations: original Aero sprites, native window region and sampled seam pixels.",
-      "Live glass remains S4."
+      "Two verified DWMWindow numeric part schemas.",
+      "Ordinary Win32 static frame; live glass remains S4."
     ]
   },
   "evidence": "../history/M0-T36-S3-aero-atlas.md",

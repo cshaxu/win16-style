@@ -237,6 +237,12 @@ void style_frame_sprite_sides(HDC dc,RECT bounds,const style_frame_sprites *spri
 void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_render_model *model,
     const style_caption_presentation *presentation,const classic_caption_art *art)
 {
+    if(model->sprites && model->sprites->border && !IsRectEmpty(&model->sprite_band)){
+        RECT image=model->sprite_band;
+        int border=MulDiv((int)model->sprites->border,(int)model->dpi,96);
+        ExcludeClipRect(dc,image.left,image.top+border,image.left+border,image.bottom);
+        ExcludeClipRect(dc,image.right-border,image.top+border,image.right,image.bottom);
+    }
     const COLORREF *colors=model->button_colors;
     COLORREF separator=presentation->separator==STYLE_CAPTION_SEPARATOR_AFTER?colors[0]:colors[3];
     RECT band=caption_band(dc,model->band,model->text.right,model->start,model->end,
@@ -246,10 +252,6 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
         RECT image=IsRectEmpty(&model->sprite_band)?model->band:model->sprite_band;
         if(model->sprites->border)style_caption_fill(dc,image,model->start,model->start,FALSE);
         (void)style_dib_strip_draw(dc,image,caption,model->active?0u:1u,model->dpi);
-        if(model->sprites->corner_diameter && !IsRectEmpty(&model->sprite_band)){
-            image.top+=MulDiv((int)model->sprites->border,(int)model->dpi,96);
-            style_frame_sprite_sides(dc,image,model->sprites,model->dpi,model->active);
-        }
     }
     RECT text=model->text;
     const int inset=presentation->text_inset_plus_one?presentation->text_inset_plus_one-1:

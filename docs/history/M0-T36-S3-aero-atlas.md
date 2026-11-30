@@ -104,3 +104,33 @@ Solitaire 四组通过，同包聚焦回归 13/13 无跳过。Ninja 双宽干净
 既有实窗测试增加 63 行。用户视觉复验待完成。
 重新读取远端 `main` 的 P6 提交 `e002c6fe`，逐项核对 1,291 个构建输入和七件正式产物。
 清理本轮临时构建、快照、测试输出和发布备份。
+
+## P8 统一 v4 外框路线
+
+搜索 `rg -n '1199|1357|frame_profile|DWMWindow' src/lib-win32-style/appearance/msstyles`，
+把根据整张图集宽高选择 Vista 或 Win7 布局的两条路径移除。现按部件角色记录识别
+数字部件表，再读取 `ATLASRECT`、`IMAGECOUNT`、`CONTENTMARGINS` 和系统度量。
+新版表优先消费普通顶框，缺少足够高度的普通素材时读取完整合成顶框。
+数字角色索引核对自[部件表的原始实现](https://github.com/nptr/msstyleEditor/blob/master/libmsstyle/VisualStylePartMap.cs)。
+未识别的部件表不尝试按名称或图集尺寸猜测。
+
+外框裁剪从顶框外沿的 alpha 轮廓取得，同一张 827×2460 图集布局的圆角和直角变体
+由各自素材决定。侧框沿窗口全高连续映射，标题缓冲和菜单不覆盖侧框，避免侧框含
+纵向渐变时在接缝处分段拉伸。标题与边框度量来自主题，按钮的静态矩形取素材和
+内容边距。实窗 96 DPI 原版 Vista 的按钮组左界从 407 到 410，Win7 从 530 到 531。
+
+额外样本包括本机 Aero（590×800，SHA-256
+`35bc6c6d267e55eeeff4b53d8c38efb08859409651f425547046f8baba40abcd`）、
+AeroLite（442×792，SHA-256
+`bab37c55ffd24cc04af530b770d57241e8f955ac000a5ca06f9f302019782aff`），
+及 [Aero7-theme-for-win11 固定快照](https://github.com/edwinyzh/Aero7-theme-for-win11/tree/841b9ff4522d0a2486176032511628c0f878f843)
+的 Vista-11 round、Aero7-11 round、Aero7-11 square，Git blob 分别为
+`6c4451c2444ce0a5a8ebe8262e5a53bd123ed62e`、`66cedec9224e79afd38b8b3a138a965de4c6af4b`、
+`f330af0b90facf1a5351f8b14ea73f91e8061669`。外部样本只在任务目录以数据资源读取，
+不进入仓库和正式包。本次验证普通 Win32 静态外框，不计作任意 v4 部件表或实时玻璃已支持。
+
+双宽干净构建使用 Ninja 和 ccache，命中 1,958 次、未命中 150 次。七件先部署
+至两处，再以同摘要运行文件进行七主题 x86/x64、96/144 DPI 的 28 组实窗验证，
+并以 `O:/winnt` 的原版主题目录额外实跑八组。接缝、圆角/直角、标题按钮命中与状态、
+缩放、最大化、恢复及撤除检查全部通过，同包聚焦回归 13/13。生产源码三文件
+增加 112 行、删除 48 行，测试增加 34 行、删除 24 行。

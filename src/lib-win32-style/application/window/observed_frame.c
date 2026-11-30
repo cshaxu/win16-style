@@ -147,7 +147,7 @@ static void paint_menu(HWND window,HDC dc,const RECT *outer)
     RECT area=bar.rcBar;offset_menu(window,&area);OffsetRect(&area,-outer->left,-outer->top);
     POINT client={0,0};RECT client_rect;
     frame_window *frame=frame_state(window);
-    BOOL framed=frame && frame->theme.sprites.corner_diameter;
+    BOOL framed=frame && frame->theme.sprites.border;
     if(ClientToScreen(window,&client) && client.y-outer->top>area.bottom)area.bottom=client.y-outer->top;
     if(GetClientRect(window,&client_rect)){
         POINT right={client_rect.right,0};
@@ -283,7 +283,8 @@ static void paint_frame_sprites(HDC dc,RECT caption,int width,int height,UINT dp
 {
     int bottom=MulDiv((int)(sprites->border?sprites->border:sprites->bottom.height),(int)dpi,96);
     unsigned state=active?0u:1u;
-    style_frame_sprite_sides(dc,(RECT){0,caption.bottom,width,height-bottom},sprites,dpi,active);
+    int top=sprites->border?bottom:caption.bottom;
+    style_frame_sprite_sides(dc,(RECT){0,top,width,height-bottom},sprites,dpi,active);
     style_dib_strip_draw(dc,(RECT){0,height-bottom,width,height},&sprites->bottom,state,dpi);
 }
 

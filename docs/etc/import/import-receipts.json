@@ -5,7 +5,7 @@
       "path": "tests/lib-win32-style/appearance/msstyles/v4_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "cbc79cfa6609b1aacd598503436d46c07ee3a045c427a8fe5041fd7d33332a82",
+      "sha256": "d6ba411366e10f6e4e8942642ae7c3d0bafd5b5e8de375561b7f96a411adc771",
       "disposition": "authored",
       "review": "T36 S3: verify published native Aero non-client frames.",
       "notice": "Project-authored code, MIT."
@@ -23,7 +23,7 @@
       "path": "src/lib-win32-style/appearance/msstyles/v4_atlas.c",
       "source": null,
       "source_blob": null,
-      "sha256": "58d4c8d76d36520d9388ceac2ad7f54efc9f22e0b235a957f49042ecd91ffbe4",
+      "sha256": "dc1619caf8c2000af166114ed97f0fd7bbdbe402e01a612a19e106d6c0ef496c",
       "disposition": "authored",
       "review": "T36 S3: decode original Aero atlases and verify native drawing.",
       "notice": "Project-authored code, MIT. Original Microsoft theme samples are external test inputs."
@@ -6188,7 +6188,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "147cfd67959926851a9801aedd23c109abdedea8b8ef1cd00d584dcb75399b81",
+      "sha256": "4a787245a1ba8fa66a5525f3e2327bf2f90e2c3d6b39db48799530de81567dcf",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S3 Win2000 frame; T25 S4 caption state and icon; T25 S4 original caption region and state; T25 S8 paired frame removal; T26 S1 shared frame change and client restore; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 reuse composed redraw and reserve caption space for the extended client",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -10544,7 +10544,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.c",
       "source": null,
       "source_blob": null,
-      "sha256": "dd8a446fcc15b6ba01dbf82be694022f1d875ce4ecb320999bdeddf42e0c5e25",
+      "sha256": "acb3c9e004bafe7c1de709ee19be3ba809a588083601ee80290ca6e4682db204",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"

@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #define CHECK(x) do { if(!(x)){fprintf(stderr,"AERO FRAME FAIL line=%d error=%lu\n",__LINE__,GetLastError());return 1;} } while(0)
 
@@ -67,12 +68,6 @@ static BOOL corners_clear(HWND window)
             PtInRegion(shape,x/2,0) && PtInRegion(shape,0,y/2) &&
             PtInRegion(shape,x,y/2) && PtInRegion(shape,x/2,y);
     }
-    if(!ok){
-        RECT bounds;
-        GetRgnBox(shape,&bounds);
-        fprintf(stderr,"corners kind=%d bounds=%ld,%ld outer=%ld,%ld dpi=%u\n",
-            kind,bounds.right,bounds.bottom,outer.right-outer.left,outer.bottom-outer.top,GetDpiForWindow(window));
-    }
     DeleteObject(shape);
     return ok;
 }
@@ -80,8 +75,22 @@ static BOOL corners_clear(HWND window)
 int wmain(int argc,WCHAR **argv)
 {
     CHECK(argc>=2 && argc<=3);
-    BOOL vista=!lstrcmpW(argv[1],L"vista");
-    CHECK(vista || !lstrcmpW(argv[1],L"win7"));
+    static const struct expectation {
+        PCWSTR name;
+        int caption,button,widths[3];
+        BOOL rounded;
+    } cases[]={
+        {L"vista",20,18,{25,24,43},TRUE},
+        {L"win7",22,20,{28,27,48},TRUE},
+        {L"modern",23,20,{48,47,48},FALSE},
+        {L"light",23,20,{40,39,44},FALSE},
+        {L"round",23,20,{28,27,48},TRUE},
+        {L"square",23,20,{28,27,48},FALSE}
+    };
+    const struct expectation *expected=NULL;
+    for(unsigned i=0;i<ARRAYSIZE(cases);++i)if(!lstrcmpW(argv[1],cases[i].name))expected=&cases[i];
+    CHECK(expected);
+    BOOL vista=expected==&cases[0];
     if(argc==3)SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_UNAWARE);
     else SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     WNDCLASSW type={.lpfnWndProc=window_proc,.hInstance=GetModuleHandleW(NULL),
@@ -114,24 +123,24 @@ int wmain(int argc,WCHAR **argv)
     SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&title);
     unsigned slots[]={2,3,5};
     int hits[]={HTMINBUTTON,HTMAXBUTTON,HTCLOSE};
-    int widths[]={vista?26:28,vista?25:27,vista?43:49};
     LONG first=title.rgrect[slots[0]].left;
     LONG right=title.rgrect[5].right;
     CHECK(client.x-rect.left==MulDiv(8,dpi,96));
     CHECK(rect.right-client.x-client_rect.right==MulDiv(8,dpi,96));
     CHECK(rect.bottom-client.y-client_rect.bottom==MulDiv(8,dpi,96));
-    int title_height=MulDiv(8,dpi,96)+MulDiv(vista?20:22,dpi,96);
+    int title_height=MulDiv(8,dpi,96)+MulDiv(expected->caption,dpi,96);
     CHECK(client.y-rect.top>title_height);
-    CHECK(rect.right-right==MulDiv(vista?7:6,dpi,96));
-    CHECK(corners_clear(window));
+    CHECK(rect.right-right==MulDiv(6,dpi,96));
+    CHECK(!!corners_clear(window)==expected->rounded);
     LONG seam=title.rcTitleBar.bottom-rect.top;
     LONG width=rect.right-rect.left;
     for(int i=0;i<MulDiv(8,dpi,96);++i){
         LONG columns[]={i,width-i-1};
         for(unsigned j=0;j<ARRAYSIZE(columns);++j){
-            COLORREF edge=sample(window,columns[j],seam+4);
-            CHECK(edge!=CLR_INVALID && sample(window,columns[j],seam-1)==edge &&
-                sample(window,columns[j],seam)==edge);
+            COLORREF before=sample(window,columns[j],seam-1),after=sample(window,columns[j],seam);
+            CHECK(before!=CLR_INVALID && after!=CLR_INVALID);
+            CHECK(abs(GetRValue(before)-GetRValue(after))<=3 &&
+                abs(GetGValue(before)-GetGValue(after))<=3 && abs(GetBValue(before)-GetBValue(after))<=3);
         }
     }
     POINT cursor={rect.left+120,rect.top+MulDiv(10,dpi,96)};
@@ -148,12 +157,13 @@ int wmain(int argc,WCHAR **argv)
     const POINT rim[]={{250,0},{0,125},{rect.right-rect.left-1,125},{250,rect.bottom-rect.top-1}};
     for(unsigned i=0;i<ARRAYSIZE(rim);++i){
         COLORREF edge=sample(window,rim[i].x,rim[i].y);
-        CHECK(edge!=CLR_INVALID && GetRValue(edge)>=125 && GetGValue(edge)>=145 && GetBValue(edge)>=160);
+        CHECK(edge!=CLR_INVALID);
+        if(expected->rounded)CHECK(GetRValue(edge)>=125 && GetGValue(edge)>=145 && GetBValue(edge)>=160);
     }
     for(unsigned i=0;i<ARRAYSIZE(slots);++i){
         RECT box=title.rgrect[slots[i]];
-        CHECK(box.top-rect.top==MulDiv(1,dpi,96) && box.right-box.left==MulDiv(widths[i],dpi,96));
-        CHECK(box.bottom-box.top==MulDiv(vista?18:20,dpi,96));
+        CHECK(box.top-rect.top==MulDiv(1,dpi,96) && box.right-box.left==MulDiv(expected->widths[i],dpi,96));
+        CHECK(box.bottom-box.top==MulDiv(expected->button,dpi,96));
         POINT point={(box.left+box.right)/2,(box.top+box.bottom)/2};
         LPARAM position=MAKELPARAM(point.x,point.y);
         CHECK(SendMessageW(window,WM_NCHITTEST,0,position)==hits[i]);
@@ -174,7 +184,7 @@ int wmain(int argc,WCHAR **argv)
     SendMessageW(window,WM_NCACTIVATE,TRUE,0);
     if(argc==3)CHECK(save_frame(window,argv[2]));
     CHECK(SetWindowPos(window,NULL,0,0,width-40,rect.bottom-rect.top-30,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE));
-    CHECK(corners_clear(window));
+    CHECK(!!corners_clear(window)==expected->rounded);
     HRGN shape=CreateRectRgn(0,0,0,0);
     CHECK(shape);
     ShowWindow(window,SW_MAXIMIZE);
@@ -187,15 +197,15 @@ int wmain(int argc,WCHAR **argv)
         (kind==SIMPLEREGION && region_bounds.right-region_bounds.left>=work.right-work.left &&
          region_bounds.bottom-region_bounds.top>=work.bottom-work.top));
     ShowWindow(window,SW_RESTORE);
-    CHECK(!IsZoomed(window) && corners_clear(window));
+    CHECK(!IsZoomed(window) && !!corners_clear(window)==expected->rounded);
     HMODULE runtime=GetModuleHandleW(sizeof(void *)==8?L"ntwshk64.dll":L"ntwshk32.dll");
     CHECK(runtime);
     typedef BOOL (__cdecl *remove_frame)(HWND);
     remove_frame remove=(remove_frame)(uintptr_t)GetProcAddress(runtime,"Ntw2ksWindowRemove");
     HRGN owned=CreateRectRgn(0,0,0,0);
-    CHECK(owned && GetWindowRgn(window,owned)==COMPLEXREGION);
+    CHECK(owned && (!expected->rounded || GetWindowRgn(window,owned)==COMPLEXREGION));
     CHECK(remove && remove(window) && !GetPropW(window,L"Win2kStyle.Frame"));
-    CHECK(GetWindowRgn(window,shape)==ERROR || !EqualRgn(shape,owned));
+    CHECK(!expected->rounded || GetWindowRgn(window,shape)==ERROR || !EqualRgn(shape,owned));
     DeleteObject(owned);
     HRGN app_shape=CreateRectRgn(2,2,300,200),saved=CreateRectRgn(2,2,300,200);
     CHECK(app_shape && saved && SetWindowRgn(window,app_shape,TRUE));
@@ -207,8 +217,8 @@ int wmain(int argc,WCHAR **argv)
     DeleteObject(saved);
     DeleteObject(shape);
     CHECK(DestroyWindow(window));
-    printf("AERO FRAME PASS %s bits=%u dpi=%u left=%ld top=%ld buttons_left=%ld right=%ld\n",
-        vista?"Vista":"Win7",(unsigned)(sizeof(void *)*8),dpi,client.x-rect.left,client.y-rect.top,
+    printf("AERO FRAME PASS %ls bits=%u dpi=%u left=%ld top=%ld buttons_left=%ld right=%ld\n",
+        expected->name,(unsigned)(sizeof(void *)*8),dpi,client.x-rect.left,client.y-rect.top,
         first-rect.left,rect.right-right);
     return 0;
 }
