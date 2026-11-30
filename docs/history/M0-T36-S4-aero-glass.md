@@ -88,3 +88,9 @@ Vista 和 Win7 各验证 x86 与 x64，共 8 次实窗。另从正式包复制�
 
 [微软 Windows 7 Aero 说明](https://download.microsoft.com/download/8/6/2/862977E5-8D21-4A1C-8DC9-C2289244C14C/Creating%20Next-Generation%20User%20Experience%20with%20Windows%20Aero%2C%20WPF%20and%20Silverlight%20on%20Windows%20Embedded%20Standard%207.pdf)
 和 [.theme 属性说明](https://learn.microsoft.com/en-us/windows/win32/Controls/themesfileformat-overview)。
+
+## P6 远端复核与清理
+
+实际远端 P5 `6358a11f` 的七件与两处发布一致。核对 2,279 项清单记录，
+发布文档和实窗夹具修订按提交内容核对，其余输入与干净快照一致。
+临时干净构建、发布备份和测试目录已清理。
