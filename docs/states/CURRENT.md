@@ -210,6 +210,10 @@ M0 T36 S3 已通过用户验收并收口。正式静态外框、缩放和 Luna �
 | Original Owner Request | 收口 S3，继续 S4，实现 Vista 和 Win7 的 Aero 实时玻璃。 |
 | Similar-Issue Sweep | 核对 DWM 策略所有权、透明角、v4 位图 alpha、标题按钮重绘及缩放。 |
 
+S4 P2 已在本机普通桌面验证原生合成候选。直接透景对照能跟随背景变化，
+Desktop Acrylic、宿主背景笔刷和旧模糊策略均未同时表现实时透景与模糊。
+暂沿用 S3 发行版。S4 保持开放，验证细节见 [S4 合成探测](../history/M0-T36-S4-aero-glass.md)。
+
 ## Identifier State
 
 - Milestone: M0 (fixed)

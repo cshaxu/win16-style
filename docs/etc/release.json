@@ -129,7 +129,7 @@
       "published_solitaire_about_runs": 2,
       "fixed_window_candidate_dpi96_runs": 1
     },
-    "manual_visual_acceptance": "pending",
+    "manual_visual_acceptance": "accepted",
     "limitations": [
       "Original XP SP3 reference uses 96 DPI. The real ShellAbout geometry was tested at 144 DPI.",
       "Static Aero frame; live glass remains S4."
