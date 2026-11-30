@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P8",
-  "stage": "uniform v4 static frame from DWM part records",
+  "delivery": "M0 T36 S3 P10",
+  "stage": "scoped Aero caption hover and close-only artwork",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T35 S1 P1 b861b475795e",
-  "source_snapshot_sha256": "60405193d46a118ee1788d9caab84b6d7a05fa2de9c52b04405e80480540fb4c",
+  "source_snapshot_sha256": "3a2fb5238adb02c064cd3a4f5e66934409f2786637ffcee102f91e2ab6c25218",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "0838e0e3c6f8db6dd765d6c041f2b2287a43da115c01c4f68c4861844ece064a",
+      "sha256": "9b5d01734759c7ae8eff72614b952fa2e0b87ac9c4b2eaa5a8e20aae1625c9d7",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "d1bb9d7ac523c803d4aae033b8c65c3658691cb70f02aa497b8fdcc223e6bc32",
+      "sha256": "23d4623b05eeee1f171835b3e62ee2da1c1760d8c88598626b8e14e4690e98ce",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "6886f436b22e9be11913e398e7796b289bf037c0f36a7ebf5e66eac5880ae3e7",
+      "sha256": "89a663f76d6a8e351911942e9f51f7456d30f79e4f4c37b90173f3db6a3ea7c0",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,14 +124,14 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "v4_theme_samples": 7,
-      "v4_sample_window_runs": 28,
-      "original_installed_window_runs": 8
+      "v4_title_window_runs": 24,
+      "about_solitaire_runs": 4,
+      "solitaire_physical_hover_moves": 48
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Two verified DWMWindow numeric part schemas.",
-      "Ordinary Win32 static frame; live glass remains S4."
+      "Static frame; live glass remains S4.",
+      "Physical runs require the owned test window to have actual foreground."
     ]
   },
   "evidence": "../history/M0-T36-S3-aero-atlas.md",

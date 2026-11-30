@@ -170,29 +170,35 @@ void msstyles_v4_frame_dispose(style_frame_sprites *sprites)
     dispose_strip(&sprites->left);
     dispose_strip(&sprites->right);
     dispose_strip(&sprites->bottom);
+    dispose_strip(&sprites->close_alone);
+    dispose_strip(&sprites->inactive_close_alone);
     for(unsigned i=0;i<ARRAYSIZE(sprites->buttons);++i)dispose_button(&sprites->buttons[i]);
     dispose_button(&sprites->restore);
     *sprites=(style_frame_sprites){0};
 }
 
+static HRESULT atlas_button_faces(const msstyles_v4_atlas *atlas,unsigned part,
+    style_dib_strip *active,style_dib_strip *inactive)
+{
+    HRESULT result=msstyles_v4_atlas_strip(atlas,part,active);
+    if(SUCCEEDED(result))result=msstyles_v4_atlas_strip(atlas,part+1,inactive);
+    if(SUCCEEDED(result) && (!trim_strip(active,(RECT){0,1,0,1}) ||
+       !trim_strip(inactive,(RECT){0,1,0,1})))return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
+    return result;
+}
+
 static HRESULT atlas_button(const msstyles_v4_atlas *atlas,unsigned face,unsigned glyph,
     style_frame_sprite_button *button,BOOL minimize)
 {
-    HRESULT result=msstyles_v4_atlas_strip(atlas,face,&button->face);
-    if(SUCCEEDED(result))result=msstyles_v4_atlas_strip(atlas,face+1,&button->inactive_face);
+    HRESULT result=atlas_button_faces(atlas,face,&button->face,&button->inactive_face);
     button->selection=STYLE_GLYPH_DPI;
     const int dpi[]={96,120,144,192};
     for(unsigned i=0;i<ARRAYSIZE(dpi) && SUCCEEDED(result);++i){
         result=msstyles_v4_atlas_strip(atlas,glyph+i,&button->variants[i].image);
         button->variants[i].minimum_dpi=dpi[i];
     }
-    if(SUCCEEDED(result)){
-        RECT crop={0,1,0,1};
-        if(!trim_strip(&button->face,crop) || !trim_strip(&button->inactive_face,crop))
-            return HRESULT_FROM_WIN32(ERROR_INVALID_DATA);
-        button->content.bottom=2;
-        if(minimize)button->content.left=2;
-    }
+    button->content.bottom=2;
+    if(minimize)button->content.left=2;
     return result;
 }
 
@@ -281,6 +287,8 @@ HRESULT msstyles_v4_frame_sprites(const msstyles_v4_theme *theme,style_frame_spr
             sprites.button_width[role]=width-inset;
         }
     }
+    if(SUCCEEDED(result) && part_height(theme,atlas.cls,9,4) && part_height(theme,atlas.cls,10,4))
+        result=atlas_button_faces(&atlas,9,&sprites.close_alone,&sprites.inactive_close_alone);
     msstyles_v4_atlas_close(&atlas);
     if(factory)IWICImagingFactory_Release(factory);
     if(SUCCEEDED(apartment))CoUninitialize();

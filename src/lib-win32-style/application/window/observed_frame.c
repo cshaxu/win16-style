@@ -347,7 +347,7 @@ static void update_sprite_region(HWND window,frame_window *frame,RECT outer,UINT
     update_frame_region(window,frame,bounds,corner);
 }
 
-static void paint(HWND window)
+static void paint_frame(HWND window,unsigned button_mask)
 {
     frame_window *frame=frame_state(window);if(!frame || frame->painting)return;
     style_instance_retain(&frame->instance);
@@ -361,7 +361,7 @@ static void paint(HWND window)
     const style_observed_frame_theme *theme=frame->theme.present?&frame->theme:NULL;
     BOOL maximized=IsZoomed(window);
     UINT dpi=GetDpiForWindow(window);if(!dpi)dpi=96;
-    update_sprite_region(window,frame,outer,dpi,maximized);
+    if(!button_mask)update_sprite_region(window,frame,outer,dpi,maximized);
     if(frame->instance.detached || IsIconic(window))goto done;
     info.cbSize=sizeof(info);
     SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&info);
@@ -385,7 +385,7 @@ static void paint(HWND window)
         style_frame_xaml_bridge(window,FALSE);
     const style_frame_colors *frame_colors=theme?&theme->colors:NULL;
     HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
-    if(dc && !maximized){
+    if(!button_mask && dc && !maximized){
         int border_saved=SaveDC(dc);MENUBARINFO system={.cbSize=sizeof(system)};
         if(border_saved && !synthetic && GetMenuBarInfo(window,OBJID_SYSMENU,0,&system)){
             RECT icon=system.rcBar;OffsetRect(&icon,-outer.left-frame_shift(window,TRUE),-outer.top-frame_shift(window,FALSE));
@@ -400,16 +400,22 @@ static void paint(HWND window)
                 border_ready=ExcludeClipRect(dc,client.left,client.top,client.right,client.bottom)!=ERROR;
             }
         }
-        if(border_ready && theme)style_native_frame_border_paint(dc,(RECT){0,0,width,height},caption.top,
-            &theme->border_presentation,frame_colors,frame->native.active?theme->active.left:theme->inactive.left,
-            (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)!=0);
+        if(border_ready && theme){
+            int saved=theme->sprites.border?SaveDC(dc):0;
+            if(saved)ExcludeClipRect(dc,0,0,width,caption.bottom);
+            if(saved || !theme->sprites.border)
+                style_native_frame_border_paint(dc,(RECT){0,0,width,height},caption.top,
+                    &theme->border_presentation,frame_colors,frame->native.active?theme->active.left:theme->inactive.left,
+                    (GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_DLGMODALFRAME)!=0);
+            if(saved)RestoreDC(dc,saved);
+        }
         if(border_ready && theme && theme->sprite_resources)
             paint_frame_sprites(dc,caption,width,height,dpi,&theme->sprites,frame->native.active);
         if(border_saved)RestoreDC(dc,border_saved);
     }
-    if(dc)paint_menu(window,dc,&outer);
-    GetWindowTextW(window,title,ARRAYSIZE(title));
-    HICON image=has_icon && !frame->instance.detached?style_window_caption_icon(window):NULL;
+    if(dc && !button_mask)paint_menu(window,dc,&outer);
+    if(!button_mask)GetWindowTextW(window,title,ARRAYSIZE(title));
+    HICON image=!button_mask && has_icon && !frame->instance.detached?style_window_caption_icon(window):NULL;
     if(!frame->instance.detached){
         style_native_caption_layout layout={.band=caption,.icon=has_icon?icon:(RECT){0},
             .left_buttons=theme?style_native_caption_left_buttons(&theme->title_buttons):0,
@@ -437,7 +443,7 @@ static void paint(HWND window)
         BOOL tool=(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_TOOLWINDOW)!=0;
         const style_font_descriptor *defined=frame->theme.present?
             (tool?&frame->theme.small_caption_font:&frame->theme.caption_font):NULL;
-        HFONT font=frame->provider->caption_font(defined,dpi,tool);
+        HFONT font=!button_mask?frame->provider->caption_font(defined,dpi,tool):NULL;
         const style_native_caption_colors colors=theme?(frame->native.active?theme->active:theme->inactive):
             style_native_caption_palette(frame->native.active);
         HDC target=dc;
@@ -457,12 +463,24 @@ static void paint(HWND window)
                SetViewportOrgEx(frame->caption_bitmap.dc,-caption.left,-caption.top,&origin))
                 target=frame->caption_bitmap.dc;
         }
-        if(target && !frame->instance.detached)
-            style_native_caption_render(target,&layout,title,image,font?font:GetStockObject(DEFAULT_GUI_FONT),
+        if(target && (!button_mask || buffered) && !frame->instance.detached)
+            style_native_caption_render(target,&layout,button_mask?NULL:title,image,font?font:GetStockObject(DEFAULT_GUI_FONT),
                 dpi,colors,frame_colors,frame->theme.present?&frame->theme.caption_presentation:NULL,maximized,flags,&frame->theme.art);
         if(buffered){
             SetViewportOrgEx(target,origin.x,origin.y,NULL);
-            BitBlt(dc,surface.left,surface.top,size.cx,size.cy,target,0,0,SRCCOPY);
+            RECT dirty=surface;
+            if(button_mask){
+                SetRectEmpty(&dirty);
+                for(unsigned i=0;i<ARRAYSIZE(layout.buttons);++i){
+                    RECT affected;
+                    if((button_mask&(1u<<(CLASSIC_BUTTON_MINIMIZE+i))) &&
+                       IntersectRect(&affected,&layout.buttons[i],&surface))
+                        UnionRect(&dirty,&dirty,&affected);
+                }
+            }
+            if(!IsRectEmpty(&dirty))
+                BitBlt(dc,dirty.left,dirty.top,dirty.right-dirty.left,dirty.bottom-dirty.top,
+                    target,dirty.left-surface.left,dirty.top-surface.top,SRCCOPY);
         }else if(target && target!=dc){
             SetViewportOrgEx(target,origin.x,origin.y,NULL);
             RECT bounds=caption,hole={0};OffsetRect(&bounds,outer.left,outer.top);
@@ -476,6 +494,18 @@ done:
     if(frame->caption_surface && !presented)ShowWindow(frame->caption_surface,SW_HIDE);
     frame->painting=FALSE;
     style_instance_release(&frame->instance);
+}
+
+static void paint(HWND window)
+{paint_frame(window,0);}
+
+static void paint_buttons(HWND window,const frame_window *frame,unsigned mask)
+{
+    if(!mask)return;
+    if(frame->theme.sprites.border && !(mask&(1u<<CLASSIC_BUTTON_SYSTEM)) &&
+       !(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP))
+        paint_frame(window,mask);
+    else paint(window);
 }
 
 static void paint_message(HWND window,void *context,HDC target)
@@ -542,7 +572,7 @@ static BOOL button_input(HWND window,frame_window *frame,UINT message,WPARAM wp,
         SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&info);
         if(info.rgstate[index]&(STATE_SYSTEM_INVISIBLE|STATE_SYSTEM_UNAVAILABLE))return FALSE;
         if(!style_caption_button_begin(window,tracked,(int)index,TRUE))return FALSE;
-        paint(window);return TRUE;
+        paint_buttons(window,frame,1u<<index);return TRUE;
     }
     if(!tracked->pressed)return FALSE;
     if(message==WM_MOUSEMOVE || message==WM_LBUTTONUP){
@@ -552,7 +582,7 @@ static BOOL button_input(HWND window,frame_window *frame,UINT message,WPARAM wp,
         BOOL inside=PtInRect(&info.rgrect[index],point);
         if(message==WM_LBUTTONUP){
             (void)style_caption_button_move(window,tracked,inside,TRUE,FALSE);
-            if(IsWindow(window))paint(window);
+            if(IsWindow(window))paint_buttons(window,frame,1u<<index);
             if(inside && IsWindow(window)){
                 UINT command=style_caption_command((enum classic_button_role)index,IsZoomed(window));
                 HMENU system=GetSystemMenu(window,FALSE);
@@ -562,13 +592,14 @@ static BOOL button_input(HWND window,frame_window *frame,UINT message,WPARAM wp,
                     SendMessageW(window,WM_SYSCOMMAND,command,MAKELPARAM(point.x,point.y));
             }
         }else if(inside!=tracked->hot){
-            (void)style_caption_button_move(window,tracked,inside,FALSE,FALSE);paint(window);
+            (void)style_caption_button_move(window,tracked,inside,FALSE,FALSE);
+            paint_buttons(window,frame,1u<<index);
         }
         return TRUE;
     }
     if(message==WM_CAPTURECHANGED || message==WM_CANCELMODE || message==WM_NCDESTROY){
-        (void)style_caption_button_cancel(window,tracked,message);
-        if(message!=WM_NCDESTROY && IsWindow(window))paint(window);
+        int index=style_caption_button_cancel(window,tracked,message);
+        if(index && message!=WM_NCDESTROY && IsWindow(window))paint_buttons(window,frame,1u<<index);
     }
     return FALSE;
 }
@@ -580,12 +611,14 @@ static BOOL sprite_caption_hover(HWND window,frame_window *frame,UINT message,WP
     if(frame->theme.sprites.border){
         WPARAM hover=message==WM_NCMOUSEMOVE && style_caption_role((int)hit)>=CLASSIC_BUTTON_MINIMIZE?hit+1:0;
         if(hover==frame->native.hover)return TRUE;
+        enum classic_button_role old=frame->native.hover?style_caption_role((int)(frame->native.hover-1)):0;
         frame->native.hover=hover;
         if(hover){
             TRACKMOUSEEVENT track={.cbSize=sizeof(track),.dwFlags=TME_LEAVE|TME_NONCLIENT,.hwndTrack=window};
             TrackMouseEvent(&track);
         }
-        paint(window);
+        enum classic_button_role next=hover?style_caption_role((int)hit):0;
+        paint_buttons(window,frame,(old?1u<<old:0)|(next?1u<<next:0));
         return TRUE;
     }
     if(message==WM_NCMOUSEMOVE &&

@@ -208,6 +208,11 @@ static BOOL paint_sprite_button(HDC dc,const style_caption_render_model *model,e
     const style_dib_strip *face=&item->face;
     if(!model->active && item->inactive_face.bits)face=&item->inactive_face;
     else if(!model->active && face->count>=8)state+=4;
+    if(role==CLASSIC_BUTTON_CLOSE && IsRectEmpty(&model->buttons[CLASSIC_BUTTON_MINIMIZE]) &&
+       IsRectEmpty(&model->buttons[CLASSIC_BUTTON_MAXIMIZE]) && IsRectEmpty(&model->buttons[CLASSIC_BUTTON_HELP])){
+        const style_dib_strip *alone=model->active?&model->sprites->close_alone:&model->sprites->inactive_close_alone;
+        if(alone->bits)face=alone;
+    }
     RECT bounds=model->buttons[role];
     if(!style_dib_strip_draw(dc,bounds,face,state,model->dpi))return FALSE;
     int dpi=(int)model->dpi;

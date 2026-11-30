@@ -154,6 +154,23 @@ int wmain(int argc,WCHAR **argv)
         CHECK(still==sample(window,120,MulDiv(10,dpi,96)));
     }
     CHECK(native_mouse_moves==moves);
+    /* An untouched caption pixel must survive cross-button hover changes.
+     * The old full repaint erased it even when before/after RGB matched. */
+    HDC caption_dc=GetWindowDC(window);
+    CHECK(caption_dc && SetPixelV(caption_dc,120,12,RGB(37,211,89)));
+    ReleaseDC(window,caption_dc);
+    for(unsigned step=0;step<24;++step){
+        unsigned index=step%ARRAYSIZE(slots);
+        RECT button=title.rgrect[slots[index]];
+        LPARAM point=MAKELPARAM((button.left+button.right)/2,(button.top+button.bottom)/2);
+        CHECK(SendMessageW(window,WM_NCHITTEST,0,point)==hits[index]);
+        SendMessageW(window,WM_NCMOUSEMOVE,hits[index],point);
+        CHECK(sample(window,120,12)==RGB(37,211,89));
+    }
+    SendMessageW(window,WM_NCMOUSELEAVE,0,0);
+    CHECK(sample(window,120,12)==RGB(37,211,89));
+    RedrawWindow(window,NULL,NULL,RDW_FRAME|RDW_INVALIDATE|RDW_UPDATENOW);
+    CHECK(sample(window,120,12)!=RGB(37,211,89));
     const POINT rim[]={{250,0},{0,125},{rect.right-rect.left-1,125},{250,rect.bottom-rect.top-1}};
     for(unsigned i=0;i<ARRAYSIZE(rim);++i){
         COLORREF edge=sample(window,rim[i].x,rim[i].y);
@@ -183,6 +200,22 @@ int wmain(int argc,WCHAR **argv)
     CHECK(active!=CLR_INVALID && inactive!=CLR_INVALID && active!=inactive);
     SendMessageW(window,WM_NCACTIVATE,TRUE,0);
     if(argc==3)CHECK(save_frame(window,argv[2]));
+    HWND dialog=CreateWindowExW(WS_EX_DLGMODALFRAME|WS_EX_TOPMOST,type.lpszClassName,L"About Solitaire",
+        WS_CAPTION|WS_SYSMENU,work.left+20,work.top+20,400,240,window,NULL,type.hInstance,NULL);
+    CHECK(dialog);
+    ShowWindow(dialog,SW_SHOWNORMAL);
+    while(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)){TranslateMessage(&msg);DispatchMessageW(&msg);}
+    CHECK(GetPropW(dialog,L"Win2kStyle.Frame"));
+    TITLEBARINFOEX only_close={.cbSize=sizeof(only_close)};
+    SendMessageW(dialog,WM_GETTITLEBARINFOEX,0,(LPARAM)&only_close);
+    CHECK((only_close.rgstate[2]&STATE_SYSTEM_INVISIBLE) && (only_close.rgstate[3]&STATE_SYSTEM_INVISIBLE) &&
+        !(only_close.rgstate[5]&STATE_SYSTEM_INVISIBLE));
+    RECT close_button=only_close.rgrect[5];
+    LPARAM close_point=MAKELPARAM((close_button.left+close_button.right)/2,(close_button.top+close_button.bottom)/2);
+    CHECK(SendMessageW(dialog,WM_NCHITTEST,0,close_point)==HTCLOSE);
+    SendMessageW(dialog,WM_NCMOUSEMOVE,HTCLOSE,close_point);
+    SendMessageW(dialog,WM_NCMOUSELEAVE,0,0);
+    CHECK(DestroyWindow(dialog));
     CHECK(SetWindowPos(window,NULL,0,0,width-40,rect.bottom-rect.top-30,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE));
     CHECK(!!corners_clear(window)==expected->rounded);
     HRGN shape=CreateRectRgn(0,0,0,0);
