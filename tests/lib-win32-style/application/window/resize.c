@@ -6,7 +6,7 @@
 
 static const COLORREF content=RGB(17,117,213),background=RGB(239,25,40);
 static BOOL tracking,painting;
-static unsigned early_erases,paint_erases,paints;
+static unsigned early_erases,paint_erases,paints,layouts;
 
 static void fill(HDC dc,const RECT *rect,COLORREF color)
 {
@@ -16,6 +16,7 @@ static void fill(HDC dc,const RECT *rect,COLORREF color)
 
 static LRESULT CALLBACK window_proc(HWND window,UINT message,WPARAM wp,LPARAM lp)
 {
+    if(tracking && message==WM_NCCALCSIZE && wp)++layouts;
     if(message==WM_ERASEBKGND){
         RECT client;
         HDC dc=(HDC)wp;
@@ -52,6 +53,7 @@ static COLORREF center(HWND window)
 int wmain(int argc,WCHAR **argv)
 {
     BOOL native=argc==2 && !wcscmp(argv[1],L"native");
+    BOOL aero=argc==2 && !wcscmp(argv[1],L"aero");
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     WNDCLASSW type={.lpfnWndProc=window_proc,.hInstance=GetModuleHandleW(NULL),
         .lpszClassName=L"Run16s.ResizeTarget",.style=CS_HREDRAW|CS_VREDRAW};
@@ -73,14 +75,21 @@ int wmain(int argc,WCHAR **argv)
     CHECK(center(window)==content);
     RECT outer;
     CHECK(GetWindowRect(window,&outer));
+    HRGN region=CreateRectRgn(0,0,0,0);
+    CHECK(region && (!aero || GetWindowRgn(window,region)==COMPLEXREGION));
     int width=outer.right-outer.left,height=outer.bottom-outer.top;
     tracking=TRUE;
     SendMessageW(window,WM_ENTERSIZEMOVE,0,0);
+    RECT proposed=outer;
+    SendMessageW(window,WM_SIZING,WMSZ_BOTTOMRIGHT,(LPARAM)&proposed);
+    CHECK(!aero || GetWindowRgn(window,region)==ERROR);
     unsigned exposed=0;
     for(int i=0;i<24;++i){
         int delta=i%3==0?20:i%3==1?-10:0;
         int offset=i%2?delta:0;
+        unsigned previous=layouts;
         CHECK(SetWindowPos(window,NULL,outer.left-offset,outer.top-offset,width+delta,height+delta,SWP_NOZORDER|SWP_NOACTIVATE));
+        CHECK(layouts==previous+1);
         COLORREF before=center(window);
         CHECK(before==content || before==background);
         exposed+=before==background;
@@ -88,6 +97,8 @@ int wmain(int argc,WCHAR **argv)
         UpdateWindow(window);
         CHECK(center(window)==content);
     }
+    CHECK(!aero || GetWindowRgn(window,region)==COMPLEXREGION);
+    DeleteObject(region);
     printf("RESIZE %ls bits=%zu dpi=%u exposed=%u early=%u merged=%u paint=%u\n",
         native?L"native":L"styled",sizeof(void *)*8,GetDpiForWindow(window),exposed,early_erases,paint_erases,paints);
     CHECK(paints==24);

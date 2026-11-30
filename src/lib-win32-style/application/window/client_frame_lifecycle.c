@@ -96,6 +96,7 @@ BOOL style_client_frame_remove(HWND w,const style_client_frame_lifecycle_service
     if(!menu_only){normal=!IsIconic(w)&&!IsZoomed(w);style_client_screen(w,&client);}
     style_instance_retain(&s->instance);
     if(!style_instance_detach(&s->instance)){style_instance_release(&s->instance);return FALSE;}
+    if(s->native.resize_theme)s->native.resize_theme->resume(w,&s->native);
     if(!menu_only)style_uwp_repaint_cancel(&s->xaml);
     if(!menu_only)v->control_remove(w,s);
     style_menu_owner_stop(&s->menu);

@@ -144,6 +144,21 @@ BOOL style_theme_retained(HWND w)
 {theme_state *s=state(w);return s && s->active;}
 BOOL style_theme_owned(HWND w,const void *owner)
 {theme_state *s=state(w);return owner && s && s->active && s->owner==owner;}
+void style_theme_suspend(HWND w,const void *owner,style_native_theme_fn native_theme)
+{
+    if(!style_theme_retained(w) && style_theme_capture(w))
+        (void)style_theme_suppress(w,owner,native_theme);
+}
+void style_theme_resume(HWND w,const void *owner,style_native_theme_fn native_theme)
+{
+    theme_state *s=state(w);
+    if(!s || !s->active || s->owner!=owner)return;
+    s->active=FALSE;
+    s->owner=NULL;
+    /* Keep the saved request for future drags. style_theme_set makes a
+     * private copy before entering the application's message handlers. */
+    (void)style_theme_set(w,s->application,s->ids,native_theme);
+}
 static void release_theme(void *context){release(context);}
 PROCESS_HOOK_UNWIND_FUNCTION void style_theme_remove(HWND w,const void *owner,style_native_theme_fn native_theme)
 {

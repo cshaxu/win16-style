@@ -2,6 +2,11 @@
 #define STYLE_WINDOW_NATIVE_FRAME_H
 #include "dwm.h"
 #include "frame.h"
+typedef struct style_resize_theme_ops {
+    BOOL (*capture)(HWND);
+    void (*suspend)(HWND,const void *);
+    void (*resume)(HWND,const void *);
+} style_resize_theme_ops;
 
 /* GUI-thread state borrowed by the owning style_instance. DWM exposes the
  * effective rendering state, never the original set-only policy. */
@@ -10,6 +15,8 @@ typedef struct style_native_frame {
     BOOL saved, pending, keep_outer;
     BOOL active;
     BOOL resizing, erase_pending, painting_client;
+    BOOL sizing_chrome;
+    const style_resize_theme_ops *resize_theme;
     WPARAM hover;
     UINT refresh_message;
     BOOL refresh_pending;

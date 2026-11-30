@@ -333,7 +333,7 @@ static void update_frame_region(HWND window,frame_window *frame,RECT bounds,int 
 static void update_sprite_region(HWND window,frame_window *frame,RECT outer,UINT dpi,BOOL maximized)
 {
     unsigned diameter=frame->theme.sprites.corner_diameter;
-    if(!diameter)return;
+    if(!diameter || frame->native.sizing_chrome)return;
     if((GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP) ||
        (!IsIconic(window) && !compact_enabled(window))){
         update_frame_region(window,frame,(RECT){0},0);
@@ -699,8 +699,19 @@ static void refresh_frame(HWND window,frame_window *frame)
 static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_instance *instance)
 {
     DWORD incoming=GetLastError();frame_window *frame=(frame_window *)instance;
+    BOOL rounded=frame->native.resize_theme && frame->theme.sprites.corner_diameter;
+    BOOL suspend_shape=rounded && message==WM_SIZING && frame->native.resizing && !frame->native.sizing_chrome;
+    BOOL restore_shape=rounded && message==WM_EXITSIZEMOVE && frame->native.sizing_chrome;
     LRESULT resize_result;
     if(style_frame_resize_message(window,&frame->native,message,wp,lp,&resize_result))return resize_result;
+    if(instance->detached)return 0;
+    if(suspend_shape){
+        /* The window otherwise starts a nested size transaction from each
+         * resize paint. Suspend our region until the final size is known. */
+        frame->native.sizing_chrome=TRUE;
+        update_frame_region(window,frame,(RECT){0},0);
+        if(instance->detached)return 0;
+    }
     if(frame->composed_icon_update &&
        (message==WM_STYLECHANGING || message==WM_STYLECHANGED || message==WM_NCPAINT || message==WM_NCCALCSIZE))
         return DefSubclassProc(window,message,wp,lp);
@@ -887,7 +898,7 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
     }
     if(message==WM_NCPAINT || message==WM_NCACTIVATE || message==WM_SETTEXT || message==WM_SIZE ||
        message==WM_NCLBUTTONDOWN || message==WM_NCLBUTTONUP || message==WM_SETICON ||
-       message==WM_STYLECHANGED || message==WM_THEMECHANGED || message==WM_DPICHANGED || repaint ||
+       message==WM_STYLECHANGED || message==WM_THEMECHANGED || message==WM_DPICHANGED || repaint || restore_shape ||
        (frame->caption_surface && (message==WM_WINDOWPOSCHANGED || message==WM_SHOWWINDOW)))
         if(IsWindow(window))paint(window);
     if(message==WM_NCPAINT || message==WM_NCACTIVATE || message==WM_SIZE ||
@@ -932,6 +943,8 @@ static BOOL setup_frame(HWND window,void *context)
     /* Keep the existing externally observed attachment marker, not state. */
     if(!SetPropW(window,frame->provider->attachment_property,(HANDLE)1))return FALSE;
     frame->native.active=GetActiveWindow()==window;
+    if(frame->theme.resize_theme && frame->theme.resize_theme->capture(window))
+        frame->native.resize_theme=frame->theme.resize_theme;
     style_native_frame_capture(&frame->native,window,DwmGetWindowAttribute,TRUE);
     enum DWMNCRENDERINGPOLICY policy=DWMNCRP_DISABLED;
     HRESULT status=style_dwm_policy(window,DwmSetWindowAttribute,policy);
@@ -1009,6 +1022,7 @@ BOOL style_observed_frame_remove(HWND window)
     if(!style_instance_detach(instance)){style_instance_release(instance);return FALSE;}
 
     RemovePropW(window,frame->provider->attachment_property);
+    if(frame->native.resize_theme)frame->native.resize_theme->resume(window,&frame->native);
     update_frame_region(window,frame,(RECT){0},0);
     style_uwp_repaint_cancel(&frame->composed_repaint);
     style_native_scroll_retire(window,&frame->scroll,TRUE);

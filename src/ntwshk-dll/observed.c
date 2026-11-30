@@ -13,6 +13,14 @@
 
 extern IMAGE_DOS_HEADER __ImageBase;
 
+#ifdef NTWSHK_UNIFIED
+static void suspend_resize_theme(HWND w,const void *owner)
+{style_theme_suspend(w,owner,ntwshk_observed_native_theme);}
+static void resume_resize_theme(HWND w,const void *owner)
+{style_theme_resume(w,owner,ntwshk_observed_native_theme);}
+static const style_resize_theme_ops resize_theme={style_theme_capture,suspend_resize_theme,resume_resize_theme};
+#endif
+
 static DWORD load_frame(style_observed_frame_theme *frame,style_native_scroll *scroll)
 {
     classic_theme_mapping source={0};
@@ -32,12 +40,18 @@ static DWORD load_frame(style_observed_frame_theme *frame,style_native_scroll *s
     if(source.v3.resources){
         if(!msstyles_v3_frame_images(&source.v3,&frame->sprites)){classic_theme_close(&source);return ERROR_INVALID_DATA;}
         frame->sprite_resources=source.resources;
+#ifdef NTWSHK_UNIFIED
+        frame->resize_theme=&resize_theme;
+#endif
         source.resources=NULL;
     }else if(source.v4.module){
         HRESULT status=msstyles_v4_frame_sprites(&source.v4,&frame->sprites);
         if(FAILED(status)){classic_theme_close(&source);return HRESULT_CODE(status);}
         frame->dispose_sprites=msstyles_v4_frame_dispose;
         frame->sprite_resources=source.resources;
+#ifdef NTWSHK_UNIFIED
+        if(frame->sprites.corner_diameter)frame->resize_theme=&resize_theme;
+#endif
         source.resources=NULL;
     }
     classic_theme_close(&source);

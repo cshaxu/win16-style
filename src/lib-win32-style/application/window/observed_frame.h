@@ -3,6 +3,7 @@
 #include "native_caption.h"
 #include "lib-win32-style/application/control/native_scroll.h"
 #include "lib-win32-style/application/menu/native_system_menu.h"
+#include "native_frame.h"
 
 typedef struct style_observed_frame_theme {
     BOOL present;
@@ -20,6 +21,7 @@ typedef struct style_observed_frame_theme {
     style_frame_sprites sprites;
     HMODULE sprite_resources; /* Owns the bitmap views when present. */
     void (*dispose_sprites)(style_frame_sprites *);
+    const style_resize_theme_ops *resize_theme;
 } style_observed_frame_theme;
 
 typedef struct style_observed_frame_provider {

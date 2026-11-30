@@ -40,6 +40,7 @@ LRESULT style_client_frame_dispatch(HWND w,style_client_frame *s,UINT msg,WPARAM
     }
     if(s->native.pending && msg!=WM_SHOWWINDOW && msg!=WM_NCDESTROY)goto forward;
     if(style_frame_resize_message(w,&s->native,msg,wp,lp,&result))goto done;
+    if(s->instance.detached)goto done;
     if(msg==WM_SHOWWINDOW && s->native.pending){
         if(s->xaml.waiting){if(!wp)style_uwp_repaint_cancel(&s->xaml);goto forward;}
         if(wp && style_frame_xaml_bridge(w,FALSE)){

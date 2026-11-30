@@ -60,6 +60,16 @@ int main(void)
         style_theme_suppress(w,&owner,routed_empty) && style_theme_owned(w,&owner) && !style_theme_owned(w,&other);
     style_theme_remove(w,&owner,observe);
     ok=ok && !lstrcmpW(app_seen,L"") && !lstrcmpW(ids_seen,L"") && !style_theme_owned(w,&owner);
+    ok=ok && style_theme_capture(w) && SUCCEEDED(style_theme_set(w,L"Saved",L"Ids",observe));
+    style_theme_suspend(w,&owner,observe);
+    style_theme_resume(w,&other,observe);
+    ok=ok && style_theme_owned(w,&owner) && !lstrcmpW(app_seen,L"");
+    style_theme_resume(w,&owner,observe);
+    ok=ok && !style_theme_retained(w) && !lstrcmpW(app_seen,L"Saved") && !lstrcmpW(ids_seen,L"Ids");
+    style_theme_suspend(w,&owner,observe);
+    ok=ok && SUCCEEDED(style_theme_set(w,L"Replacement",NULL,observe)) && !lstrcmpW(app_seen,L"");
+    style_theme_resume(w,&owner,observe);
+    ok=ok && !style_theme_retained(w) && !lstrcmpW(app_seen,L"Replacement") && !lstrcmpW(ids_seen,L"<null>");
     DestroyWindow(w);
     if(!ok)return 2;
     puts("STYLE THEME PASS stage=1 suppress=1 latest_restore=1 ownership=1 cancel=1 routed=1 nested=1 empty=1");return 0;

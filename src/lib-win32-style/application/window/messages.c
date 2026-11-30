@@ -13,7 +13,22 @@ BOOL style_frame_resize_message(HWND window,style_native_frame *state,UINT messa
         state->resizing=!style_frame_xaml_bridge(window,FALSE);
         SetLastError(error);
         return FALSE;
+    case WM_SIZING:
+        if(!state->resizing || state->sizing_chrome || !state->resize_theme)return FALSE;
+        error=GetLastError();
+        state->sizing_chrome=TRUE;
+        state->resize_theme->suspend(window,state);
+        SetLastError(error);
+        return FALSE;
     case WM_EXITSIZEMOVE:
+        if(state->sizing_chrome){
+            state->sizing_chrome=FALSE;
+            if(state->resize_theme){
+                error=GetLastError();
+                state->resize_theme->resume(window,state);
+                SetLastError(error);
+            }
+        }
         state->resizing=FALSE;
         return FALSE;
     case WM_ERASEBKGND:

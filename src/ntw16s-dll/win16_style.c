@@ -2,6 +2,8 @@
  * See T445 S1 provenance/design: original NTUSER server is a stopping boundary.
  */
 #include "win16_style.h"
+#include "native_api.h"
+#include "lib-win32-style/application/lifecycle/theme_state.h"
 #include "lib-win32-style/application/window/full_client_layout.h"
 #include "../lib-win32-style/application/window/client_frame_paint.h"
 #include "../lib-win32-style/application/window/client_frame_renderer.h"
@@ -129,11 +131,24 @@ static void leave_bar(HWND w,style_client_frame *s,BOOL restore_focus)
 static BOOL refresh_font(HWND w,void *context)
 {style_client_frame *s=context;return style_frame_fonts_refresh(w,&s->fonts,&s->caption_font,&s->menu_font);}
 
+#ifdef NTWSHK_UNIFIED
+static void suspend_resize_theme(HWND w,const void *owner)
+{style_theme_suspend(w,owner,ntw16s_native_set_window_theme);}
+static void resume_resize_theme(HWND w,const void *owner)
+{style_theme_resume(w,owner,ntw16s_native_set_window_theme);}
+static const style_resize_theme_ops resize_theme={style_theme_capture,suspend_resize_theme,resume_resize_theme};
+#endif
+
 static void activate_frame(HWND w,void *context,const RECT *client,BOOL normal)
 {
     style_client_frame *s=context;style_full_client_layout l;
     s->native.keep_outer=normal && client && layout(w,s,&l) && !s->instance.detached && style_frame_keep_outer(w,client,&l.client);
     if(!s->instance.detached)style_native_frame_activate(w,&s->native,&s->instance.detached,client,normal,DwmSetWindowAttribute);
+#ifdef NTWSHK_UNIFIED
+    if(!s->instance.detached && !(GetWindowLongPtrW(w,GWL_STYLE)&WS_CHILD)){
+        if(style_theme_capture(w))s->native.resize_theme=&resize_theme;
+    }
+#endif
 }
 
 static DWORD load_theme(style_client_frame *frame,BOOL use_theme_colors)

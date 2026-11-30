@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S3 P18",
-  "stage": "preserve client-area pixels during live resizing",
+  "delivery": "M0 T36 S3 P20",
+  "stage": "remove redundant Win16, Luna and Aero layout during resizing",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
-  "last_verified_remote_delivery": "M0 T36 S3 P16 cc176112",
-  "source_snapshot_sha256": "89e9ac348e6545ed2021150ad22c72f896d62823de2f1ff90b019c28de73ff6a",
+  "last_verified_remote_delivery": "M0 T36 S3 P18 bfd59ece",
+  "source_snapshot_sha256": "e1a91da0cd2507f1c8a5326da0814cfbdf289771c7f1f182b44fb2a30c5c46ea",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "685d6f93fc034f04bdcfb7af1978874b5840e9cfdea3d5d849ba2c93dbdfb7e9",
+      "sha256": "3cf67b05e2bc182a772ad729976b6aa1ac303586f55a18fadc47a323324ffc69",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "34f9fb1be973cec0057e0f8384b43a39cc925b1d33ca95df3e239f127716ece2",
+      "sha256": "d5d7035d97db69108b44716e2ca71f41016fc73094d3db5a5f5092910acab4cf",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "6c661ab02426ba2eac0c9a7d1d134ba446ed67ff8e2a26296e33671f4bd511fe",
+      "sha256": "301b1471b697aa28db6e661fb865707fd7a8db1bca9e1695e65af819e1bd77c2",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -127,12 +127,14 @@
       "published_resize_runs": 20,
       "native_resize_controls": 2,
       "resize_steps_per_run": 24,
+      "theme_lease_tests": 2,
       "aero_frame_runs": 8
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Physical drag skipped because the test window could not obtain the foreground.",
-      "Resize pairs use real Win32 windows and SetWindowPos bracketed by synthetic sizing notifications.",
+      "Solitaire physical resize visual acceptance is pending.",
+      "Aero custom corner clipping is suspended during sizing and restored after the sizing loop.",
+      "Theme restoration preserves application requests recorded by the existing theme tracker.",
       "Static Aero frame; live glass remains S4."
     ]
   },
@@ -140,7 +142,7 @@
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1909,
-    "cache_misses": 201
+    "cache_hits": 1951,
+    "cache_misses": 159
   }
 }

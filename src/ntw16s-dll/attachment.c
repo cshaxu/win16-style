@@ -599,7 +599,11 @@ static BOOL creation_prepare(HWND window,DWORD style)
 {
     if(class_is(window,L"LISTBOX") || class_is(window,L"ComboLBox") ||
        (class_is(window,L"EDIT") && (style&ES_MULTILINE)))return style_theme_capture(window);
+#ifdef NTWSHK_UNIFIED
+    return (!(style&WS_CHILD) && (style&WS_CAPTION)!=WS_CAPTION) || style_theme_stage(window);
+#else
     return !(style&WS_CHILD) || style_theme_stage(window);
+#endif
 }
 static BOOL creation_install(HWND window,DWORD style)
 {
