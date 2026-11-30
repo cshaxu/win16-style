@@ -2,7 +2,7 @@
 #include <dwmapi.h>
 #include <string.h>
 
-enum { reduction=4, blur_radius=3, print_render_full_content=2 };
+enum { reduction=2, blur_radius=2, print_render_full_content=2 };
 
 typedef struct glass_scene {
     HWND target, proxy, shell;

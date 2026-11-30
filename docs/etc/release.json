@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S4 P3",
-  "stage": "live Aero frame glass via offscreen DWM thumbnails",
+  "delivery": "M0 T36 S4 P5",
+  "stage": "sharper live Aero glass with theme-driven maximized behavior",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T36 S4 P3 4f59621c",
-  "source_snapshot_sha256": "24aa567893cd35128a6fba8c68297ebb1c2d42d7ecc327daabd27dd0904cddc2",
+  "source_snapshot_sha256": "3b00e56922e86728d0917d69cddbf5d32f03902e8f01ec4ddf38f8121596a48d",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "220741da52c20fb5b80b211f41f95cfd8c60a49a58fb3a5d8a35b114c774bcca",
+      "sha256": "4b9712fe8d2eda5f5075d17f63291a84a38afd90ad0c1698054c1fa431c67e28",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "0b690eaf470b7b0acb93d4ba278a648237625529f2da476c6c893ec6c4574869",
+      "sha256": "2d9c543f29bba000660c1d41a230b0e482372dd709d003072db942141f116ae3",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "880d1bf3c77cb40092284d7f3ca4362a91246eb8ec5ba3b79002249472ea1a42",
+      "sha256": "0e18d7d00bb9e354b608933a6842bd6af1346b4c2b4a1ef5153bd83d9e4739d0",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -125,22 +125,20 @@
     "skipped": [],
     "supplemental_native": {
       "published_live_aero_runs": 8,
-      "explicit_opaque_runs": 2,
-      "synthetic_activation_runs": 4
+      "basic_no_composition_runs": 2
     },
     "manual_visual_acceptance": "pending",
     "limitations": [
-      "Software glass uses DWM thumbnails and an approximately 75 ms refresh on visible normal Win32 frames.",
-      "Maximized, layered, RTL and no-redirection target windows use the existing static frame.",
-      "Modern hosts, cross-monitor dragging and original Vista/Win7 compositor pixel equality are not part of this evidence."
+      "Vista's source Aero theme uses a static maximized caption. Win7's explicitly transparent theme uses live caption glass.",
+      "Modern hosts, cross-monitor dragging and native Vista/Win7 compositor pixel equality remain unverified."
     ]
   },
   "evidence": "../history/M0-T36-S4-aero-glass.md",
   "build": {
     "command": "Build-Package on scoped T36 clean snapshot",
     "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 3430,
-    "cache_misses": 168,
-    "cache_scope": "Shared counter interval includes an overlapping earlier candidate."
+    "cache_hits": 1939,
+    "cache_misses": 177,
+    "cache_scope": "Isolated seeded cache."
   }
 }

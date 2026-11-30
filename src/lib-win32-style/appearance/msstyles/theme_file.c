@@ -166,7 +166,11 @@ bool msstyles_theme_file_read(FILE *input,msstyles_theme_descriptor *descriptor)
                 if(!strcmp(line,"ColorStyle") && !copy_token(parsed.color,value,""))return false;
                 if(!strcmp(line,"ColorizationColor"))
                     parsed.glass.has_colorization=read_colorization(value,&parsed.glass.colorization);
-                if(!strcmp(line,"Transparency"))parsed.glass.opaque=!strcmp(value,"0");
+                if(!strcmp(line,"Transparency")){
+                    parsed.glass.opaque=!strcmp(value,"0");
+                    parsed.glass.transparency_enabled=!strcmp(value,"1");
+                }
+                if(!strcmp(line,"Composition"))parsed.glass.composition_disabled=!strcmp(value,"0");
             }
         }
         line=next;

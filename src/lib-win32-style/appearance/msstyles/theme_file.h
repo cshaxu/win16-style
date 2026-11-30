@@ -16,7 +16,7 @@ typedef struct msstyles_host_options {
 
 typedef struct msstyles_glass_options {
     uint32_t colorization;
-    bool has_colorization, opaque;
+    bool has_colorization, opaque, transparency_enabled, composition_disabled;
 } msstyles_glass_options;
 
 /* Writes a companion descriptor to a binary stream. The style file is a

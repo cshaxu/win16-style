@@ -37,30 +37,44 @@ static LRESULT CALLBACK application(HWND window,UINT message,WPARAM wp,LPARAM lp
 
 static void settle(void)
 {
-    for(unsigned i=0;i<40;++i){
+    ULONGLONG deadline=GetTickCount64()+550;
+    do{
         MSG message;
-        while(PeekMessageW(&message,NULL,0,0,PM_REMOVE))DispatchMessageW(&message);
+        if(PeekMessageW(&message,NULL,0,0,PM_REMOVE))DispatchMessageW(&message);
         DwmFlush();
         Sleep(12);
-    }
+    }while(GetTickCount64()<deadline);
 }
 
-static BOOL frame_matches(HWND window,BOOL gradient)
+static BOOL frame_matches(HWND window,BOOL gradient,int max_split)
 {
     RECT r;GetWindowRect(window,&r);
     POINT client={20,70};ClientToScreen(window,&client);
     HDC screen=GetDC(NULL);
     if(!screen)return FALSE;
     int mid=r.left+width/2, y=r.top+15;
+    if(max_split){
+        TITLEBARINFOEX title={.cbSize=sizeof(title)};
+        SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&title);
+        mid=max_split;
+        y=(title.rcTitleBar.top+title.rcTitleBar.bottom)/2;
+    }
     COLORREF low=GetPixel(screen,mid-36,y),high=GetPixel(screen,mid+36,y);
     COLORREF transition=GetPixel(screen,mid-4,y),interior=GetPixel(screen,client.x,client.y);
-    ReleaseDC(NULL,screen);
-    printf("GLASS FRAME gradient=%d low=%06lx transition=%06lx high=%06lx client=%06lx\n",
-        gradient,low,transition,high,interior);
     int difference=(int)GetRValue(high)-(int)GetRValue(low);
+    int edge=0;
+    if(gradient && difference>=40){
+        int lower=GetRValue(low)+difference/10,upper=GetRValue(high)-difference/10;
+        for(int dx=-36;dx<=36;++dx){
+            COLORREF color=GetPixel(screen,mid+dx,y);
+            if(color!=CLR_INVALID && GetRValue(color)>lower && GetRValue(color)<upper)++edge;
+        }
+    }
+    ReleaseDC(NULL,screen);
+    printf("GLASS FRAME gradient=%d maximized=%d edge=%d low=%06lx transition=%06lx high=%06lx client=%06lx\n",
+        gradient,IsZoomed(window),edge,low,transition,high,interior);
     return interior==paper && low!=CLR_INVALID && high!=CLR_INVALID && transition!=CLR_INVALID &&
-        (gradient?difference>=40 && GetRValue(transition)>GetRValue(low)+8 &&
-        GetRValue(transition)+8<GetRValue(high):difference<5 && difference>-5);
+        (gradient?difference>=40 && edge>=3 && edge<=16:difference<5 && difference>-5);
 }
 
 static BOOL CALLBACK count_proxy(HWND window,LPARAM counter)
@@ -76,8 +90,10 @@ typedef BOOL (__cdecl *remove_style)(HWND);
 
 int wmain(int argc,WCHAR **argv)
 {
+    setvbuf(stdout,NULL,_IONBF,0);
     BOOL opaque=argc==2 && !wcscmp(argv[1],L"--opaque");
-    if(argc>2 || (argc==2 && !opaque))return 2;
+    BOOL max_glass=argc==2 && !wcscmp(argv[1],L"--max-glass");
+    if(argc>2 || (argc==2 && !opaque && !max_glass))return 2;
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     HINSTANCE app=GetModuleHandleW(NULL);
     WNDCLASSW bg={.hInstance=app,.lpfnWndProc=background,.lpszClassName=L"Run16s.Test.AeroBackdrop"};
@@ -93,25 +109,45 @@ int wmain(int argc,WCHAR **argv)
     if(!back || !front)return 2;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
-    BOOL first=GetPropW(front,L"Win2kStyle.Frame") && frame_matches(front,!opaque);
+    BOOL first=GetPropW(front,L"Win2kStyle.Frame") && frame_matches(front,!opaque,0);
     split+=60;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
-    BOOL changed=frame_matches(front,FALSE);
+    BOOL changed=frame_matches(front,FALSE,0);
 
     SetWindowPos(front,NULL,x+30,y+6,width+10,height+10,SWP_NOZORDER|SWP_NOACTIVATE);
     split=separation+30+width/2;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
-    BOOL moved=frame_matches(front,!opaque);
+    BOOL moved=frame_matches(front,!opaque,0);
+
+    int mid=(work.left+work.right)/2;
+    SetWindowPos(back,NULL,work.left-separation,work.top-separation,
+        work.right-work.left+2*separation,work.bottom-work.top+2*separation,SWP_NOZORDER|SWP_NOACTIVATE);
+    split=mid-work.left+separation;
+    RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
+    ShowWindow(front,SW_MAXIMIZE);
+    settle();
+    BOOL maximized=IsZoomed(front) && frame_matches(front,max_glass,mid);
+    split+=60;
+    RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
+    settle();
+    maximized=maximized && frame_matches(front,FALSE,mid);
+    ShowWindow(front,SW_RESTORE);
+    SetWindowPos(front,NULL,x+30,y+6,width+10,height+10,SWP_NOZORDER|SWP_NOACTIVATE);
+    SetWindowPos(back,NULL,x-separation,y-separation,width+115,height+90,SWP_NOZORDER|SWP_NOACTIVATE);
+    split=separation+30+width/2;
+    RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
+    settle();
+    BOOL unmaximized=!IsZoomed(front) && frame_matches(front,!opaque,0);
 
     BOOL excluded=SetWindowDisplayAffinity(back,WDA_EXCLUDEFROMCAPTURE);
     settle();
-    BOOL fallback=excluded && frame_matches(front,FALSE);
+    BOOL fallback=excluded && frame_matches(front,FALSE,0);
     if(excluded)SetWindowDisplayAffinity(back,WDA_NONE);
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
-    BOOL recovered=frame_matches(front,!opaque);
+    BOOL recovered=frame_matches(front,!opaque,0);
 
     unsigned before=0,after=0;
     EnumThreadWindows(GetCurrentThreadId(),count_proxy,(LPARAM)&before);
@@ -122,8 +158,8 @@ int wmain(int argc,WCHAR **argv)
     EnumThreadWindows(GetCurrentThreadId(),count_proxy,(LPARAM)&after);
     DestroyWindow(front);
     DestroyWindow(back);
-    printf("GLASS LIFECYCLE bits=%u opaque=%d first=%d follows=%d moved=%d protected=%d recovered=%d restored=%d proxy=%u/%u\n",
-        (unsigned)(sizeof(void *)*8),opaque,first,changed,moved,fallback,recovered,restored,before,after);
-    return first && changed && moved && fallback && recovered && restored &&
+    printf("GLASS LIFECYCLE bits=%u opaque=%d first=%d follows=%d moved=%d max=%d unmax=%d protected=%d recovered=%d restored=%d proxy=%u/%u\n",
+        (unsigned)(sizeof(void *)*8),opaque,first,changed,moved,maximized,unmaximized,fallback,recovered,restored,before,after);
+    return first && changed && moved && maximized && unmaximized && fallback && recovered && restored &&
         before==(opaque?0u:1u) && !after?0:1;
 }

@@ -357,15 +357,20 @@ static void update_sprite_region(HWND window,frame_window *frame,RECT outer,UINT
     update_frame_region(window,frame,bounds,corner);
 }
 
-static BOOL glass_frame(HWND window,frame_window *frame,RECT outer,int caption_bottom,int border,
+static BOOL glass_frame(HWND window,frame_window *frame,RECT outer,RECT caption,int border,BOOL maximized,
     RECT bands[STYLE_GLASS_BANDS],BOOL refresh,BOOL *changed)
 {
     int width=outer.right-outer.left,height=outer.bottom-outer.top;
-    if(caption_bottom>=height-border || width<=2*border)return FALSE;
-    bands[0]=(RECT){0,0,width,caption_bottom};
-    bands[1]=(RECT){0,height-border,width,height};
-    bands[2]=(RECT){0,border,border,height-border};
-    bands[3]=(RECT){width-border,border,width,height-border};
+    if(caption.bottom>=height-border || width<=2*border)return FALSE;
+    if(maximized){
+        bands[0]=caption;
+        for(unsigned i=1;i<STYLE_GLASS_BANDS;++i)SetRectEmpty(&bands[i]);
+    }else{
+        bands[0]=(RECT){0,0,width,caption.bottom};
+        bands[1]=(RECT){0,height-border,width,height};
+        bands[2]=(RECT){0,border,border,height-border};
+        bands[3]=(RECT){width-border,border,width,height-border};
+    }
     RECT screen[STYLE_GLASS_BANDS];
     for(unsigned i=0;i<STYLE_GLASS_BANDS;++i){
         screen[i]=bands[i];
@@ -446,15 +451,18 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
     RECT bands[STYLE_GLASS_BANDS];
     BOOL glass=FALSE,glass_changed=FALSE;
     BOOL was_ready=frame->glass_ready;
-    if(sprites && sprites->border && frame->theme.glass_enabled && !maximized && !composed &&
+    if(sprites && sprites->border && frame->theme.glass_enabled &&
+       (!maximized || frame->theme.glass_maximized) && !composed &&
        !(extended&(WS_EX_LAYERED|WS_EX_LAYOUTRTL|WS_EX_NOREDIRECTIONBITMAP)) && IsWindowVisible(window)){
         if(!frame->glass_timer)
             frame->glass_timer=SetTimer(window,(UINT_PTR)&frame->glass,75,NULL);
-        glass=glass_frame(window,frame,outer,caption.bottom,MulDiv((int)sprites->border,(int)dpi,96),bands,!button_mask,&glass_changed);
+        glass=glass_frame(window,frame,outer,caption,MulDiv((int)sprites->border,(int)dpi,96),
+            maximized,bands,!button_mask,&glass_changed);
         if(glass){
             window_sprites=*sprites;
             window_sprites.caption=sprites->glass[0];window_sprites.bottom=sprites->glass[1];
             window_sprites.left=sprites->glass[2];window_sprites.right=sprites->glass[3];
+            window_sprites.maximized=sprites->glass[0];
             sprites=&window_sprites;
         }
     }
@@ -776,7 +784,8 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
 {
     DWORD incoming=GetLastError();frame_window *frame=(frame_window *)instance;
     if(message==WM_TIMER && frame->glass_timer && wp==frame->glass_timer){
-        if(IsWindowVisible(window) && !IsIconic(window) && !IsZoomed(window))paint_frame(window,0,TRUE);
+        if(IsWindowVisible(window) && !IsIconic(window) &&
+           (!IsZoomed(window) || frame->theme.glass_maximized))paint_frame(window,0,TRUE);
         SetLastError(incoming);
         return 0;
     }

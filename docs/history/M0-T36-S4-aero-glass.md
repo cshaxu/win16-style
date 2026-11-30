@@ -66,3 +66,25 @@ DWM 缩略图在双位宽均能跟随背景重绘和正确叠放有效窗口，�
 P3 生产源码增加 416 行、删除 14 行，实窗夹具增加 129 行。现有窗口实例拥有背景代理，
 主题解析继续拥有图集视图。远端 P3 `4f59621c` 的七件文件、两处发布和
 2,276 项快照输入摘要已复核。两个临时干净构建、发布备份和探针已清理。
+
+## P5 Win7 最大化玻璃与模糊强度
+
+旧版对最大化一律停用实时玻璃。原版 Win7 Aero 的主题描述含 `Transparency=1`，
+原版 Vista Aero 未声明该项。公共 v4 路径按该属性决定最大化时是否继续合成标题栏。
+`Transparency=0` 与 `Composition=0` 均使用静态外框。未按主题名称分流。
+最大化时只采样标题栏，普通窗口仍采样四边。
+
+采样从四分之一改为二分之一，盒式模糊半径从三个采样单元减至两个。
+同一自有黑白背景上，旧版 Win7 普通窗口的 10% 至 90% 过渡实测约 20–24 像素；
+候选的普通和最大化标题栏均为 8 像素。原版截图用于视觉参考，未测得原 DWM 的精确模糊核。
+
+同一干净快照完成 C17 MinGW GCC、Ninja 双宽构建、ABI 和七件包身份门禁。
+独立 ccache 计数为 1,939 次命中、177 次未命中。两处正式包核对七件摘要后，
+Vista 和 Win7 各验证 x86 与 x64，共 8 次实窗。另从正式包复制运行时，双宽确认
+同时声明 `Transparency=1` 与 `Composition=0` 的样本保持实色且不创建代理。
+实窗夹具在原构建快照后增加了有截止时间的消息循环，并独立重编了两个位宽。
+两个原版 Aero 主题的文件摘要未变。
+同摘要包的 13 项聚焦回归全部通过，无跳过。S4 保持开放，等待视觉验收。
+
+[微软 Windows 7 Aero 说明](https://download.microsoft.com/download/8/6/2/862977E5-8D21-4A1C-8DC9-C2289244C14C/Creating%20Next-Generation%20User%20Experience%20with%20Windows%20Aero%2C%20WPF%20and%20Silverlight%20on%20Windows%20Embedded%20Standard%207.pdf)
+和 [.theme 属性说明](https://learn.microsoft.com/en-us/windows/win32/Controls/themesfileformat-overview)。
