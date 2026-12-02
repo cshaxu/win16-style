@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S4 P5",
-  "stage": "sharper live Aero glass with theme-driven maximized behavior",
+  "delivery": "M0 T36 S4 P7",
+  "stage": "center text and icon vertically on maximized Aero captions",
   "version": "0.36.0.0",
   "version_contract": "M0 T36",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T36 S4 P5 6358a11f",
-  "source_snapshot_sha256": "3b00e56922e86728d0917d69cddbf5d32f03902e8f01ec4ddf38f8121596a48d",
+  "source_snapshot_sha256": "8aadb4ac056eb671bfa74be32ca0f22f6458f88c5fbd14ebd9d98fab0a89a76c",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "4b9712fe8d2eda5f5075d17f63291a84a38afd90ad0c1698054c1fa431c67e28",
+      "sha256": "3675388416804bfe78f16e78d0c21ff62cbb421bbad6eac70c6c8b230173c531",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T36",
-      "sha256": "2d9c543f29bba000660c1d41a230b0e482372dd709d003072db942141f116ae3",
+      "sha256": "fedda39d904e106a5ee937e3657bcb6d56b97f43c1c2406549c97215582a79e0",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T36",
-      "sha256": "0e18d7d00bb9e354b608933a6842bd6af1346b4c2b4a1ef5153bd83d9e4739d0",
+      "sha256": "37736dec97d36f33d2f2c17f071fb5415636ca61c9ef20a4d9789e5bfdfee69a",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -124,8 +124,9 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "published_live_aero_runs": 8,
-      "basic_no_composition_runs": 2
+      "renderer_bitmap_runs": 2,
+      "incremental_maximized_aero_caption_dpi": 144,
+      "published_live_aero_screen_capture": "skipped: Screen-saver input desktop"
     },
     "manual_visual_acceptance": "pending",
     "limitations": [

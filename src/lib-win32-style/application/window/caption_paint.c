@@ -263,8 +263,9 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
         (presentation->text_mode==STYLE_CAPTION_TEXT_CENTER_CLIP?0:2);
     text.left+=inset;
     text.bottom=min(text.bottom,band.bottom);
+    /* Restored sprites include the upper frame; maximized sprites start at the caption. */
     if(model->sprites)OffsetRect(&text,MulDiv(model->sprites->text_offset.x,(int)model->dpi,96),
-        MulDiv(model->sprites->text_offset.y,(int)model->dpi,96));
+        model->maximized?0:MulDiv(model->sprites->text_offset.y,(int)model->dpi,96));
     style_caption_title(dc,text,title,font,model->ink,presentation->text_mode);
     for(enum classic_button_role role=CLASSIC_BUTTON_SYSTEM;role<=CLASSIC_BUTTON_CLOSE;++role){
         if(IsRectEmpty(&model->buttons[role]))continue;
@@ -277,7 +278,7 @@ void style_caption_render(HDC dc,PCWSTR title,HFONT font,const style_caption_ren
     if(model->icon && !IsRectEmpty(&model->icon_bounds)){
         RECT bounds=model->icon_bounds;
         if(model->sprites)OffsetRect(&bounds,MulDiv(model->sprites->icon_offset.x,(int)model->dpi,96),
-            MulDiv(model->sprites->icon_offset.y,(int)model->dpi,96));
+            model->maximized?0:MulDiv(model->sprites->icon_offset.y,(int)model->dpi,96));
         int width=min(bounds.right-bounds.left,model->icon_size.cx);
         int height=min(bounds.bottom-bounds.top,model->icon_size.cy);
         if(width>0 && height>0)

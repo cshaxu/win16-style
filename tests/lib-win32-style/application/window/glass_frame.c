@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <dwmapi.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <wchar.h>
 
 enum { width=420, height=230, separation=25 };
@@ -86,6 +87,39 @@ static BOOL CALLBACK count_proxy(HWND window,LPARAM counter)
     return TRUE;
 }
 
+static BOOL maximized_title_centered(HWND window)
+{
+    TITLEBARINFOEX info={.cbSize=sizeof(info)};
+    SendMessageW(window,WM_GETTITLEBARINFOEX,0,(LPARAM)&info);
+    RECT band=info.rcTitleBar;
+    UINT dpi=GetDpiForWindow(window);
+    int left=band.left+MulDiv(24,(int)dpi,96);
+    int columns=MulDiv(81,(int)dpi,96),rows=band.bottom-band.top;
+    HDC screen=GetDC(NULL);
+    if(!screen)return FALSE;
+    HDC sample=CreateCompatibleDC(screen);
+    HBITMAP bitmap=CreateCompatibleBitmap(screen,columns,rows);
+    HGDIOBJ original=sample && bitmap?SelectObject(sample,bitmap):NULL;
+    BOOL captured=original && BitBlt(sample,0,0,columns,rows,screen,left,band.top,SRCCOPY);
+    ReleaseDC(NULL,screen);
+    int top=rows,bottom=0;
+    for(int y=0;captured && y<rows;++y){
+        for(int x=0;x<columns;++x){
+            COLORREF ink=GetPixel(sample,x,y);
+            if(ink!=CLR_INVALID && GetRValue(ink)<12 && GetGValue(ink)<12 && GetBValue(ink)<12){
+                top=min(top,y);
+                bottom=max(bottom,y+1);
+                break;
+            }
+        }
+    }
+    if(original)SelectObject(sample,original);
+    if(bitmap)DeleteObject(bitmap);
+    if(sample)DeleteDC(sample);
+    printf("GLASS TITLE band=0..%d ink=%d..%d dpi=%u\n",rows,top,bottom,dpi);
+    return bottom>top && abs(top+bottom-rows)<=MulDiv(6,(int)dpi,96);
+}
+
 typedef BOOL (__cdecl *remove_style)(HWND);
 
 int wmain(int argc,WCHAR **argv)
@@ -104,7 +138,7 @@ int wmain(int argc,WCHAR **argv)
     DWORD ex=WS_EX_TOPMOST|WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE;
     HWND back=CreateWindowExW(ex,bg.lpszClassName,L"",WS_POPUP|WS_VISIBLE,x-separation,y-separation,
         width+115,height+90,NULL,NULL,app,NULL);
-    HWND front=CreateWindowExW(WS_EX_TOPMOST|WS_EX_NOACTIVATE,fg.lpszClassName,L"",
+    HWND front=CreateWindowExW(WS_EX_TOPMOST|WS_EX_NOACTIVATE,fg.lpszClassName,L"HHHHHHHH",
         WS_OVERLAPPEDWINDOW|WS_VISIBLE,x,y,width,height,NULL,NULL,app,NULL);
     if(!back || !front)return 2;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
@@ -129,6 +163,7 @@ int wmain(int argc,WCHAR **argv)
     ShowWindow(front,SW_MAXIMIZE);
     settle();
     BOOL maximized=IsZoomed(front) && frame_matches(front,max_glass,mid);
+    BOOL title=maximized_title_centered(front);
     split+=60;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
@@ -160,6 +195,6 @@ int wmain(int argc,WCHAR **argv)
     DestroyWindow(back);
     printf("GLASS LIFECYCLE bits=%u opaque=%d first=%d follows=%d moved=%d max=%d unmax=%d protected=%d recovered=%d restored=%d proxy=%u/%u\n",
         (unsigned)(sizeof(void *)*8),opaque,first,changed,moved,maximized,unmaximized,fallback,recovered,restored,before,after);
-    return first && changed && moved && maximized && unmaximized && fallback && recovered && restored &&
+    return first && changed && moved && maximized && title && unmaximized && fallback && recovered && restored &&
         before==(opaque?0u:1u) && !after?0:1;
 }

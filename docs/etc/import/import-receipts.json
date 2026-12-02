@@ -23,7 +23,7 @@
       "path": "tests/lib-win32-style/application/window/glass_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "68055eb654f156e5df14c18856b6a1ed7140e84803565c192027a0568e7902f4",
+      "sha256": "803fd08a3bc6a4539d4dc2033f8ae7c29628925b9a13b3b7e8c103d30bcee7fd",
       "disposition": "authored",
       "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
       "notice": "Project-authored C17, MIT."
@@ -10589,7 +10589,7 @@
       "path": "src/lib-win32-style/application/window/caption_paint.c",
       "source": null,
       "source_blob": null,
-      "sha256": "d25832a0e7581c5a604d3fab838ba3b2ec677cb4d894b59f7b97524ab292d3d0",
+      "sha256": "e85d23a82626aeca277e70ad92cdf6702cb1de5c81eed56eca9913b1094237c4",
       "disposition": "authored",
       "review": "T29 S17 shared caption band and title painting from project implementations",
       "notice": "Project-authored native C; no imported artwork"
