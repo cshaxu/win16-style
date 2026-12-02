@@ -191,7 +191,7 @@ M0 T36 S3 已通过用户验收并收口。正式静态外框、缩放和 Luna �
 
 M0 T36 S4 已通过用户验收并收口。Vista 和 Win7 的 Win32 Aero 实时玻璃、
 最大化行为及标题对齐见 [S4 交付与收口记录](../history/M0-T36-S4-aero-glass.md)。
-T36 保持开放，S5 的 v4 兼容与终审待启动。
+M0 T36 S5 已完成后续 v4 兼容范围验证与终审，T36 按已验证范围收口。见 [S5 终审](../history/M0-T36-S5-v4-audit.md)。
 
 ## Identifier State
 
@@ -214,8 +214,8 @@ T36 保持开放，S5 的 v4 兼容与终审待启动。
 - Last allocated T33 S: 1
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
-- Last allocated T36 S: 4
-- Open task: 当前无活动任务包。M0 T36 的 S5 待启动。
+- Last allocated T36 S: 5
+- Open task: 当前无活动任务包。M0 T36 已收口。
 
 ## Technical Baseline
 

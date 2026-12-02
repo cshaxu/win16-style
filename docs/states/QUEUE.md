@@ -12,7 +12,7 @@ CURRENT 是唯一活动工作权威；本文件拥有顺序，各 proposal 拥�
 | — | 当前无已排序候选 | — | — |
 
 [MSStyles v3／v4 主题加载与应用（Luna／Aero）](../proposals/msstyles-v3-v4.md)
-已准入，活动阶段见 [CURRENT](CURRENT.md)。
+已按验证范围收口，见 [CURRENT](CURRENT.md)。
 
 [Windows XP Luna 主题加载](../proposals/windows-xp-luna.md)已按 Win32 有限范围完成，见 [CURRENT](CURRENT.md)。
 

@@ -1,6 +1,6 @@
 # MSStyles v3／v4 主题加载与应用（Luna／Aero）
 
-本任务已准入 M0 T36，活动阶段见 [CURRENT](../states/CURRENT.md)。
+M0 T36 已按验证范围收口。见 [兼容矩阵与终审](../history/M0-T36-S5-v4-audit.md)。
 目标是让同一套双位宽运行时直接读取并应用 XP Luna（v3）、Vista／Win7 Aero（v4），
 并用 Win8／8.1、Win10、Win11 原版文件验证 v4 兼容范围。
 
