@@ -189,40 +189,9 @@ M0 T36 S2 已完成 Vista 和 Win7 原版 Aero 样本提取及双宽 v4 读回�
 M0 T36 S3 已通过用户验收并收口。正式静态外框、缩放和 Luna 对话框的
 双位宽实际验证、发布及远端复核见 [S3 交付记录](../history/M0-T36-S3-aero-atlas.md)。
 
-## M0 T36 S4 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 用户确认 S3 验收并要求继续做 Vista 和 Win7 的 Aero 实时玻璃。 |
-| Objective | 让既有 Win32 Aero 外框在可用的合成宿主上实时显示、模糊和着色后方内容。 |
-| Non-goals | 内部控件、现代宿主和 S5 的其他 v4 兼容性矩阵。 |
-| Reference Baseline | S2 原版主题和 S3 已验收静态外框。 |
-| Candidate Proposal | [T36 实施顺序](../proposals/msstyles-v3-v4.md)。 |
-| Files And ABI Surface | 复用 v4 主题和共享窗口绘制层，按宿主能力接入合成。 |
-| Applicable Rules | M0 固定，双位宽，七件交付，原版主题摘要不变。 |
-| Verification | 原生独立窗口先验证背景变化、模糊和客户区不透光，再覆盖两代主题、移动、缩放、激活、撤除和静态回退。 |
-| Expected Markers | 基于屏幕像素的背景变化与模糊证据、两宽实际发行包回归。 |
-| Asset Needs | S2 固定的 Vista 和 Win7 原版主题，自有确定性背景窗口。 |
-| Reporting Requirements | 记录合成宿主、重绘和恢复结果，以及条件不足的范围。 |
-| Stop Conditions | 无可用合成或输入桌面时保留静态外框，并记录实际跳过原因。 |
-| Exit Criteria | 两代主题通过 Win32 正式入口使用实时玻璃，双宽发行复核并完成视觉验收。 |
-| Original Owner Request | 收口 S3，继续 S4，实现 Vista 和 Win7 的 Aero 实时玻璃。 |
-| Similar-Issue Sweep | 核对 DWM 策略所有权、透明角、v4 位图 alpha、标题按钮重绘及缩放。 |
-
-S4 P2 已在本机普通桌面验证原生合成候选。直接透景对照能跟随背景变化，
-Desktop Acrylic、宿主背景笔刷和旧模糊策略均未同时表现实时透景与模糊。
-暂沿用 S3 发行版。S4 保持开放，验证细节见 [S4 合成探测](../history/M0-T36-S4-aero-glass.md)。
-
-S4 P3 使用离屏 DWM 缩略图合成普通 Win32 外框的实时玻璃。两处发布包覆盖 Vista、
-Win7 和双位宽，已验证背景变化、移动缩放、客户区不透光、受保护背景回退和移除。
-显式不透明样本及 13 项聚焦回归通过。等待用户视觉验收。
-
-S4 P5 根据主题声明保留 Win7 最大化标题栏的实时玻璃，并减轻普通及最大化标题栏
-的模糊。正式七件两处已通过双位宽实窗和 13 项聚焦回归，等待用户视觉验收。
-
-S4 P7 修正最大化 Aero 标题文字和图标的垂直对齐。两处已发布，双宽绘制与
-13 项实包回归通过。正式包屏幕像素复验因输入桌面处于屏保而跳过。
+M0 T36 S4 已通过用户验收并收口。Vista 和 Win7 的 Win32 Aero 实时玻璃、
+最大化行为及标题对齐见 [S4 交付与收口记录](../history/M0-T36-S4-aero-glass.md)。
+T36 保持开放，S5 的 v4 兼容与终审待启动。
 
 ## Identifier State
 
@@ -246,7 +215,7 @@ S4 P7 修正最大化 Aero 标题文字和图标的垂直对齐。两处已发�
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
 - Last allocated T36 S: 4
-- Open task: M0 T36 S4，Vista 与 Win7 的 Win32 Aero 实时玻璃。
+- Open task: 当前无活动任务包。M0 T36 的 S5 待启动。
 
 ## Technical Baseline
 

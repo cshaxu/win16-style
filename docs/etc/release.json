@@ -128,7 +128,7 @@
       "incremental_maximized_aero_caption_dpi": 144,
       "published_live_aero_screen_capture": "skipped: Screen-saver input desktop"
     },
-    "manual_visual_acceptance": "pending",
+    "manual_visual_acceptance": "passed by owner",
     "limitations": [
       "Vista's source Aero theme uses a static maximized caption. Win7's explicitly transparent theme uses live caption glass.",
       "Modern hosts, cross-monitor dragging and native Vista/Win7 compositor pixel equality remain unverified."
