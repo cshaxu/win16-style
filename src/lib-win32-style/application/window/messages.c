@@ -99,7 +99,7 @@ BOOL style_frame_message(style_instance *instance,style_native_frame *state,UINT
     case STYLE_NCUAHDRAWFRAME:
     case STYLE_UAHDRAWMENU:
     case STYLE_UAHDRAWMENUITEM:
-        return style_frame_suppress_native_theme(msg,IsIconic(w),GetMenu(w)!=NULL);
+        return style_frame_suppress_native_theme(w,msg);
     case WM_NCACTIVATE:
         state->active=(BOOL)wp;if(IsIconic(w))return FALSE;
         *result=TRUE;v->paint(w,v->context,NULL);return TRUE;

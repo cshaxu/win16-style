@@ -820,20 +820,20 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
             style_scroll_finish(window,instance,&frame->scroll.controller,&scroll,TRUE);
         if(instance->detached)return 0;
     }
-    if(compact_enabled(window) && (message!=STYLE_NCUAHDRAWFRAME || frame->theme.border_presentation.fill ||
-       frame->theme.sprite_resources) &&
-       style_frame_suppress_native_theme(message,IsIconic(window),GetMenu(window)!=NULL)){
+    if(style_frame_suppress_native_theme(window,message) &&
+       (message!=STYLE_NCUAHDRAWFRAME || frame->theme.border_presentation.fill || frame->theme.sprite_resources) &&
+       compact_enabled(window)){
         SetLastError(incoming);return 0;
     }
     if(message==WM_SETTEXT || message==WM_THEMECHANGED || message==WM_DPICHANGED ||
-       (!IsIconic(window) && compact_enabled(window) && message==WM_NCACTIVATE)){
+       (message==WM_NCACTIVATE && compact_enabled(window))){
         const style_frame_message_ops ops={.context=instance,.paint=paint_message};LRESULT result=0;
         if(style_frame_message(instance,&((frame_window *)instance)->native,message,wp,lp,&ops,&result)){
             if(message==WM_NCACTIVATE)SetLastError(incoming);
             return result;
         }
     }
-    if(!IsIconic(window) && compact_enabled(window) && message==WM_NCPAINT){
+    if(message==WM_NCPAINT && compact_enabled(window)){
         LONG_PTR style=GetWindowLongPtrW(window,GWL_STYLE),ex=GetWindowLongPtrW(window,GWL_EXSTYLE);
         if(frame->theme.sprites.border && !(style&(WS_HSCROLL|WS_VSCROLL)) && !(ex&WS_EX_CLIENTEDGE)){
             paint(window);

@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S2 P1",
-  "stage": "Separate theme resource reading and selection",
+  "delivery": "M0 T37 S3 P1",
+  "stage": "Avoid frame menu queries for unrelated messages",
   "version": "0.37.0.0",
   "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S2 P1 a3e824ca",
-  "source_snapshot_sha256": "eceefd82cdc1e954faa092740a86219f309257ca305a62d2a3c325dedfbd6e48",
+  "source_snapshot_sha256": "5959ecce043d7eaa86e0c6641d85a0f865e809b1e89ae13b48b79bf2874c7d36",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "721ae953f07e44ad1c3e79b33f6cafba30a8278309c05c4ab792eca66a1c2a62",
+      "sha256": "07b239d4eb4cfaad4905931da6d028f1f08e90a0961c7d641d6e2a7d86e3f7a3",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T37",
-      "sha256": "6f2009b891535e21284e140a5bd20e092c829a93d9649cc227f168d6cc5dc7d5",
+      "sha256": "00416390eb4e04746521d1a1eaccadd28330c2dc195ef0e615203ce5845e8c2c",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "543309a1165e34801a95ca68d8c681ed01401e387fdc4b41cf28fc8038953342",
+      "sha256": "e099b9f3ccf6c406995c3ee54effe50700460ced5437e09213c017215bebd4d7",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,7 +106,7 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 14,
+    "passed": 13,
     "selected_cases": [
       "win2k-paint-x86",
       "win2k-paint-x64",
@@ -120,18 +120,18 @@
       "demo-pair",
       "cli",
       "automatic",
-      "propagation",
-      "console-host-errors"
+      "propagation"
     ],
     "skipped": [],
     "supplemental_native": {
-      "dual_width_original_theme_readback": 6
-    },
-    "manual_visual_acceptance": "not requested for this structural change"
+      "dual_width_message_menu_and_lifetime_cases": 6
+    }
   },
-  "evidence": "../history/M0-T37-S2-quality-fixes.md",
+  "evidence": "../history/M0-T37-S3-frame-dispatch.md",
   "build": {
     "command": "Build-Package on scoped T37 snapshot",
-    "toolchain": "C17, MinGW GCC, Ninja, ccache"
+    "toolchain": "C17, MinGW GCC, Ninja, ccache",
+    "cache_hits": 1930,
+    "cache_misses": 194
   }
 }

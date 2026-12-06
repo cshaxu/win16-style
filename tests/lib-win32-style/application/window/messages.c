@@ -51,7 +51,7 @@ static LRESULT CALLBACK procedure(HWND window,UINT message,WPARAM wp,LPARAM lp,U
 #define CHECK(test) do {if(!(test)){failure=__LINE__;goto done;}} while(0)
 int main(void)
 {
-    int failure=0;fixture s={0};HWND window=NULL;HDC dc=NULL;
+    int failure=0;fixture s={0};HWND window=NULL;HDC dc=NULL;HMENU menu=NULL;
     HINSTANCE module=GetModuleHandleW(NULL);
     WNDCLASSW cls={.hInstance=module,.lpfnWndProc=native,.lpszClassName=L"SharedFrameMessages"};
     CHECK(RegisterClassW(&cls));
@@ -71,6 +71,15 @@ int main(void)
     CHECK(SendMessageW(window,WM_NCCALCSIZE,TRUE,(LPARAM)&parameters)==s.native_flags && EqualRect(&expected,&parameters.rgrc[0]));
     s.deny_client=FALSE;
     CHECK(SendMessageW(window,WM_NCHITTEST,0,0)==HTCAPTION);
+    CHECK(style_frame_suppress_native_theme(window,STYLE_NCUAHDRAWCAPTION));
+    CHECK(style_frame_suppress_native_theme(window,STYLE_NCUAHDRAWFRAME));
+    CHECK(!style_frame_suppress_native_theme(window,STYLE_UAHDRAWMENU));
+    CHECK(!style_frame_suppress_native_theme(window,STYLE_UAHDRAWMENUITEM));
+    menu=CreateMenu();CHECK(menu && AppendMenuW(menu,MF_STRING,1,L"Test") && SetMenu(window,menu));
+    CHECK(style_frame_suppress_native_theme(window,STYLE_UAHDRAWMENU));
+    CHECK(style_frame_suppress_native_theme(window,STYLE_UAHDRAWMENUITEM));
+    CHECK(!style_frame_suppress_native_theme(window,WM_MOUSEMOVE));
+    CHECK(SetMenu(window,NULL));
     unsigned before=s.paints;CHECK(SendMessageW(window,WM_NCACTIVATE,TRUE,0)==TRUE && s.native.active && s.paints==before+1);
     before=s.paints;SendMessageW(window,WM_PRINT,0,PRF_CHECKVISIBLE|PRF_NONCLIENT);CHECK(s.paints==before);
     dc=CreateCompatibleDC(NULL);CHECK(dc);
@@ -87,6 +96,7 @@ int main(void)
 done:
     if(dc)DeleteDC(dc);
     if(window)DestroyWindow(window);
+    if(menu)DestroyMenu(menu);
     UnregisterClassW(cls.lpszClassName,module);
     printf("SHARED FRAME MESSAGES bits=%u failure=%d paint=%u font=%u disposed=%u\n",(unsigned)(sizeof(void *)*8),failure,s.paints,s.fonts,s.disposed);
     return failure?1:0;

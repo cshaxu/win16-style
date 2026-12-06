@@ -51,11 +51,18 @@ static inline LRESULT style_frame_set_client(WPARAM extended,LPARAM parameters,
     return extended?native&~WVR_VALIDRECTS:native;
 }
 
-static inline BOOL style_frame_suppress_native_theme(UINT message,BOOL iconic,BOOL has_menu)
+static inline BOOL style_frame_suppress_native_theme(HWND window,UINT message)
 {
-    if(iconic)return FALSE;
-    if(message==STYLE_NCUAHDRAWCAPTION || message==STYLE_NCUAHDRAWFRAME)return TRUE;
-    return has_menu && (message==STYLE_UAHDRAWMENU || message==STYLE_UAHDRAWMENUITEM);
+    switch(message){
+    case STYLE_NCUAHDRAWCAPTION:
+    case STYLE_NCUAHDRAWFRAME:
+        return !IsIconic(window);
+    case STYLE_UAHDRAWMENU:
+    case STYLE_UAHDRAWMENUITEM:
+        return !IsIconic(window) && GetMenu(window)!=NULL;
+    default:
+        return FALSE;
+    }
 }
 
 /* GetDCEx owns the copied region on success; the caller releases the DC. */
