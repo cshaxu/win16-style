@@ -89,6 +89,7 @@ add_library(style-control-observed STATIC
   src/lib-win32-style/application/control/observed/rebar_paint.c
   src/lib-win32-style/application/control/observed/status_paint.c
   src/lib-win32-style/application/control/observed/date_paint.c
+  src/lib-win32-style/application/control/observed/date_runtime.c
   src/lib-win32-style/application/control/observed/list_combo.c
   src/lib-win32-style/application/control/observed/background.c
   src/lib-win32-style/application/control/observed/edit_paint.c

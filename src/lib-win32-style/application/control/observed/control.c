@@ -10,6 +10,7 @@
 #include "lib-win32-style/application/control/updown.h"
 #include "bars.h"
 #include "date_paint.h"
+#include "date_runtime.h"
 #include "lib-win32-style/application/control/combo.h"
 #include "lib-win32-style/application/control/list.h"
 #include "lib-win32-style/application/control/edit.h"
@@ -67,12 +68,10 @@ typedef struct style_observed_control {
     style_observed_bar_role bar;
     style_control_status_state status;
     BOOL date_control,month_control;
-    style_control_native_combo_state date;
-    style_calendar_colors calendar;
+    style_observed_date_runtime date;
     classic_calendar_colors calendar_colors;
     COLORREF date_button_face;
     BOOL has_date_button_face;
-    HWND date_popup;
     style_control_protocol *protocol;
 } style_observed_control;
 static LRESULT CALLBACK control_proc(HWND,UINT,WPARAM,LPARAM,UINT_PTR,DWORD_PTR);
@@ -158,13 +157,6 @@ static void dispose(void *context)
     if(control->art_module)FreeLibrary(control->art_module);
     free(control);
 }
-static void close_date_popup(style_observed_control *control)
-{
-    HWND popup=control->date_popup;
-    control->date_popup=NULL;
-    if(popup && style_theme_owned(popup,control))
-        style_theme_remove(popup,control,control->native_theme);
-}
 static style_control_retired release_theme(HWND window,void *context,BOOL terminal)
 {
     style_observed_control *control=context;
@@ -173,9 +165,9 @@ static style_control_retired release_theme(HWND window,void *context,BOOL termin
     BOOL list_removed=style_control_combo_list_retire(&control->combo,&control->instance,
         lookup_state,style_observed_control_remove);
     style_control_notify_unbind(&control->parent_binding,parent_proc,control);
-    if(control->date_control)close_date_popup(control);
+    if(control->date_control)style_observed_date_close(&control->date,&control->instance,control->native_theme);
     if(!terminal && (control->date_control || control->month_control))
-        style_calendar_colors_restore(window,&control->calendar,control->date_control);
+        style_calendar_colors_restore(window,&control->date.colors,control->date_control);
     if(terminal)(void)style_theme_terminal(window,control);
     else style_theme_remove(window,control,control->native_theme);
     BOOL result=terminal || !control->frame_owned || !IsWindow(window) ||
@@ -317,12 +309,12 @@ static LRESULT dispatch(void *context,HWND window,UINT message,WPARAM a,LPARAM b
     if(control->progress_control || control->tab_control)style_control_native_observe(&control->native,kind,message);
     if(control->bar==STYLE_OBSERVED_BAR_STATUS)style_control_status_invalidate(message,NULL,&control->status);
     if(control->date_control || control->month_control)
-        style_calendar_colors_observe(&control->calendar,control->date_control,message,a);
+        style_calendar_colors_observe(&control->date.colors,control->date_control,message,a);
     if(message==WM_NCDESTROY){
         (void)retire(window,control,TRUE);result=DefSubclassProc(window,message,a,b);
     }else if(!control_supported(window,control) ||
         (control->parent_binding.parent && GetParent(window)!=control->parent_binding.parent) ||
-        (control->date.parent && GetParent(window)!=control->date.parent)){
+        (control->date.button.parent && GetParent(window)!=control->date.button.parent)){
         result=DefSubclassProc(window,message,a,b);
         if(!control->instance.detached)(void)retire(window,control,FALSE);
     }else if(control->progress_control && (control->legacy_progress || message==WM_NCPAINT || message==WM_PRINT)){
@@ -405,7 +397,7 @@ static LRESULT date_dispatch(void *context,HWND window,UINT message,WPARAM a,LPA
     style_observed_date_call *call=context;
     style_observed_control *control=call->control;
     const style_control_native_combo_state no_color_combo={0};
-    style_control_native_overlay_begin(window,message,a,&control->instance,&no_color_combo,&control->date,&call->overlay);
+    style_control_native_overlay_begin(window,message,a,&control->instance,&no_color_combo,&control->date.button,&call->overlay);
     if(message==WM_PRINTCLIENT && a){
         call->dc=(HDC)a;
         call->saved=SaveDC(call->dc);
@@ -418,7 +410,7 @@ static LRESULT date_dispatch(void *context,HWND window,UINT message,WPARAM a,LPA
         call->saved=0;
     }
     style_control_native_overlay_finish(window,message,a,&control->instance,&no_color_combo,
-        &control->date,&call->overlay,date_button);
+        &control->date.button,&call->overlay,date_button);
     SetLastError(error);
     return result;
 }
@@ -433,26 +425,11 @@ static void date_finish(void *context,BOOL completed)
     finish_call(call->control,completed);
 }
 
-static void date_notify(style_observed_control *control,HWND parent,const NMHDR *notice)
-{
-    HWND picker=control->instance.window;
-    if(notice->hwndFrom!=picker || control->instance.detached || GetParent(picker)!=parent)return;
-    if(notice->code==DTN_CLOSEUP)close_date_popup(control);
-    if(notice->code!=DTN_DROPDOWN)return;
-    HWND popup=(HWND)SendMessageW(picker,DTM_GETMONTHCAL,0,0);
-    if(control->instance.detached || !win32_style_window_current_thread(popup) ||
-        !class_is(popup,MONTHCAL_CLASSW) || style_theme_retained(popup) || !style_theme_capture(popup))return;
-    control->date_popup=popup;
-    if(!style_theme_suppress(popup,control,control->native_theme)){
-        control->date_popup=NULL;
-        (void)style_theme_terminal(popup,control);
-    }
-}
-
 static LRESULT parent_dispatch(void *context,HWND parent,UINT message,WPARAM a,LPARAM b)
 {
     style_observed_control *control=context;
     if(control->bar || control->header_control || control->track_control || control->report){
+        if(message!=WM_NOTIFY && message!=WM_NCDESTROY)return DefSubclassProc(parent,message,a,b);
         style_observed_bar_draw bar={.instance=&control->instance};
         if(control->bar){
             const classic_bar_colors *colors=&control->bar_colors;
@@ -489,7 +466,7 @@ static LRESULT parent_dispatch(void *context,HWND parent,UINT message,WPARAM a,L
     if(message==WM_NCDESTROY)style_control_notify_unbind(&control->parent_binding,parent_proc,control);
     if(control->date_control && message==WM_NOTIFY && b){
         DWORD entry=GetLastError();
-        date_notify(control,parent,(const NMHDR *)b);
+        style_observed_date_notify(&control->date,&control->instance,control->native_theme,parent,(const NMHDR *)b);
         SetLastError(entry);
     }
     LRESULT result=DefSubclassProc(parent,message,a,b);DWORD error=GetLastError();
@@ -541,14 +518,10 @@ static BOOL setup(HWND window,void *context)
         style_control_updown_bind_art(&control->updown_binding,window,module,&control->updown_art,
             &control->instance,style_instance_acquire_owned,style_instance_return_owned);
     }
-    if(control->date_control){
-        control->date=(style_control_native_combo_state){.candidate=TRUE,.parent=GetParent(window),
-            .owner=(HMODULE)GetClassLongPtrW(window,GCLP_HMODULE),.native_legacy_date=TRUE};
-        style_control_native_combo_settle(window,WM_PAINT,&control->instance,&control->date,TRUE);
-    }
+    if(control->date_control)style_observed_date_setup(window,&control->instance,&control->date);
     if(control->date_control || control->month_control){
         style_relief_palette palette=control->palette;
-        style_observed_date_colors(window,&control->instance,&control->calendar,control->date_control,&palette,&control->calendar_colors);
+        style_observed_date_colors(window,&control->instance,&control->date.colors,control->date_control,&palette,&control->calendar_colors);
     }
     if(class_is(window,L"COMBOBOX")){
         const style_control_combo_ops bindings={.lookup=lookup_state};

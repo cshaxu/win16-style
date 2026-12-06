@@ -2,6 +2,24 @@
   "schema": 1,
   "files": [
     {
+      "path": "src/lib-win32-style/application/control/observed/date_runtime.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "fe34ad038986631b724c85db9e95f23d266ba1b1d84174681886f736edc5014d",
+      "disposition": "authored",
+      "review": "T37 S7: Project-authored extraction of date-popup state and themed ownership from observed/control.c.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
+      "path": "src/lib-win32-style/application/control/observed/date_runtime.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "d1ae92cbf100b236e2b280dae525330170338edc8147b89d4b5f2c442b67e2dd",
+      "disposition": "authored",
+      "review": "T37 S7: Project-authored extraction of date-popup state and themed ownership from observed/control.c.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
       "path": "src/lib-win32-style/application/window/glass_source.c",
       "source": null,
       "source_blob": null,
@@ -9800,7 +9818,7 @@
       "disposition": "authored",
       "review": "T27 S2 independently authored Win2000 behavior/actual-consumer validation; source and original-image identities from T27 S1, no imported artwork; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T27 S8 tab native messages and header native custom-draw integration; T27 S9 common selection roles and native draw preparation; T27 S10 control binding, shared v6 snapshot and native v5 edge; T27 S11 TrackBar and UpDown native painting profiles; T27 S12 工具栏、可重排栏与状态栏; T27 S13 日期与月历; T27 S14 VB、VCL 与复合控件",
       "notice": "Project-authored implementation/test; original Win2000 reference is read-only, no code/font/bitmap package dependency",
-      "sha256": "f46e7f6d7ff4227eb233f162e650c38c49afc0cc83dd8062ef47cac1d320d832"
+      "sha256": "b45ba000585eceb9e1ada74d5d59b45a60ae2deaef829f9066f325a310006332"
     },
     {
       "path": "src/lib-win32-style/application/control/observed/control.h",
