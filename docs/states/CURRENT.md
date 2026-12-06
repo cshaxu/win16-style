@@ -208,26 +208,8 @@ M0 T37 S4 已收口。公共控件分类复用当前调用的注册类名，双�
 M0 T37 S5 已收口。Aero 相同画面复用玻璃模糊结果，修复演示页结果被通知覆盖。
 双位宽原生验证、两处正式发布与实际远端逐件复核通过。见 [S5 交付记录](../history/M0-T37-S5-aero-sample.md)。
 
-## M0 T37 S6 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 按用户授权继续执行 T37 S1 审计后的质量修复。 |
-| Objective | 复用每次窗口菜单快照的几何偏移，将位图标题按钮布局移入原生标题布局模块。 |
-| Non-goals | 保留公开 ABI、原生菜单回落、最大化规则、窗口消息返回和同步重入边界。 |
-| Reference Baseline | S5 收口 476ce9f6。 |
-| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)的窗口几何与短路条目。 |
-| Files And ABI Surface | application/window 的 observed_frame、native_caption 与现有标题测试；内部函数，正式 ABI 不变。 |
-| Applicable Rules | C17 与双宽 MinGW Ninja ccache；同批打包和执行卫生。 |
-| Verification | 双宽标题矩形和裁剪、菜单快照和窗口实例、普通和 144 DPI 菜单窗口及同批聚焦回归。 |
-| Expected Markers | 快照循环内不再扫描菜单；不同 DPI、最大化、窄窗和缺失位图保留原有几何规则。 |
-| Asset Needs | 沿用七件正式产物和现有原版主题样本。 |
-| Reporting Requirements | 记录几何接入点、查询次数的来源、保留的兼容路径、发布证据和跳过项。 |
-| Stop Conditions | 原生菜单、画面、命中或 ABI 有差异时停止提交并查明。 |
-| Exit Criteria | 双宽验证、同批发布、正式包及远端复核通过。 |
-| Original Owner Request | 按责任拆分模块，消除重复查询，保证通用代码和观测行为。 |
-| Similar-Issue Sweep | 检查菜单绘制、命中与控制器读取、标题几何消费者及原生兼容分流。 |
+M0 T37 S6 已收口。菜单快照复用偏移，原生标题布局模块负责位图按钮矩形。
+双位宽、两处安装和实际远端均已核对。见 [S6 交付记录](../history/M0-T37-S6-window-geometry.md)。
 
 ## Identifier State
 
@@ -240,7 +222,7 @@ M0 T37 S5 已收口。Aero 相同画面复用玻璃模糊结果，修复演示�
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T37 S5 P1 `fbb04899`，两处发布、远端七件和 2,287 项源码与文档已复核。
+- Last verified remote delivery: M0 T37 S6 P1 `e3ab1926`，两处发布、远端七件和 2,288 项源码与文档已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
@@ -252,7 +234,7 @@ M0 T37 S5 已收口。Aero 相同画面复用玻璃模糊结果，修复演示�
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 6
-- Open task: M0 T37 S6，双宽、两处发布和原生回归通过，待远端复核。见 [S6 交付记录](../history/M0-T37-S6-window-geometry.md)。
+- Open task: 当前无活动任务包。M0 T37 保持开放，继续执行审计后的修复。
 
 ## Technical Baseline
 
