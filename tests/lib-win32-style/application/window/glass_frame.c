@@ -142,8 +142,12 @@ int wmain(int argc,WCHAR **argv)
         WS_OVERLAPPEDWINDOW|WS_VISIBLE,x,y,width,height,NULL,NULL,app,NULL);
     if(!back || !front)return 2;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
+    RedrawWindow(front,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
     BOOL first=GetPropW(front,L"Win2kStyle.Frame") && frame_matches(front,!opaque,0);
+    RedrawWindow(front,NULL,NULL,RDW_INVALIDATE|RDW_FRAME|RDW_UPDATENOW);
+    settle();
+    BOOL static_repaint=frame_matches(front,!opaque,0);
     split+=60;
     RedrawWindow(back,NULL,NULL,RDW_INVALIDATE|RDW_UPDATENOW);
     settle();
@@ -193,8 +197,8 @@ int wmain(int argc,WCHAR **argv)
     EnumThreadWindows(GetCurrentThreadId(),count_proxy,(LPARAM)&after);
     DestroyWindow(front);
     DestroyWindow(back);
-    printf("GLASS LIFECYCLE bits=%u opaque=%d first=%d follows=%d moved=%d max=%d unmax=%d protected=%d recovered=%d restored=%d proxy=%u/%u\n",
-        (unsigned)(sizeof(void *)*8),opaque,first,changed,moved,maximized,unmaximized,fallback,recovered,restored,before,after);
-    return first && changed && moved && maximized && title && unmaximized && fallback && recovered && restored &&
+    printf("GLASS LIFECYCLE bits=%u opaque=%d first=%d follows=%d moved=%d max=%d unmax=%d protected=%d recovered=%d restored=%d proxy=%u/%u static_repaint=%d\n",
+        (unsigned)(sizeof(void *)*8),opaque,first,changed,moved,maximized,unmaximized,fallback,recovered,restored,before,after,static_repaint);
+    return first && static_repaint && changed && moved && maximized && title && unmaximized && fallback && recovered && restored &&
         before==(opaque?0u:1u) && !after?0:1;
 }

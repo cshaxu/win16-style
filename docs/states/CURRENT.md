@@ -205,6 +205,27 @@ M0 T37 S3 已完成窗口消息短路。双位宽构建、窗口回归和同批�
 M0 T37 S4 已收口。公共控件分类复用当前调用的注册类名，双位宽、两处发布和远端
 均已复核。见 [S4 交付记录](../history/M0-T37-S4-control-class.md)。
 
+## M0 T37 S5 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | Continuation |
+| Admission And Approval | 按用户授权继续执行 T37 S1 审计后的质量修复。 |
+| Objective | 跳过相同场景的重复玻璃模糊，沿用现有两个位图。 |
+| Non-goals | 保持 DWM 采样及权限检查、图形策略和外观。 |
+| Reference Baseline | S4 收口 a2729884 及 S4 玻璃像素模型。 |
+| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)的重复模糊条目。 |
+| Files And ABI Surface | application/window/glass_source、自有实窗玻璃探针及已在 S4 对照重现的演示页通知覆盖修复；正式 ABI 不变。 |
+| Applicable Rules | C17 与双宽 MinGW Ninja ccache；现有执行卫生。 |
+| Verification | 静态背景重绘、变化背景、移动、最大化、遮蔽、恢复及代理清理；干净构建、双处发布、聚焦回归。 |
+| Expected Markers | 两缓冲复用，静止背景像素保持，变化背景继续更新，失败路径保留静态回落。 |
+| Asset Needs | 保留原主题资源与可选 Aero 原版主题；正式七件。 |
+| Reporting Requirements | 记录双宽真实覆盖、模型和实际运行结论，列出跳过项。 |
+| Stop Conditions | 实际绘制或恢复失败时保留证据，排除环境前不计通过。 |
+| Exit Criteria | 生产路径启用短路，覆盖完成且两处包与远端已复核。 |
+| Original Owner Request | 按审计执行结构整理、重复消除和通用短路，分批交付。 |
+| Similar-Issue Sweep | 核对采样位图、渲染位图、着色像素、代理和所有权转换的全部调用。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
@@ -227,8 +248,8 @@ M0 T37 S4 已收口。公共控件分类复用当前调用的注册类名，双�
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
-- Last allocated T37 S: 4
-- Open task: 当前无活动任务包。M0 T37 保持开放，继续执行审计后的修复。
+- Last allocated T37 S: 5
+- Open task: M0 T37 S5，双宽、两处发布与原生回归通过，待远端复核。见 [S5 交付记录](../history/M0-T37-S5-aero-sample.md)。
 
 ## Technical Baseline
 

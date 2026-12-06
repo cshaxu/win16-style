@@ -13,7 +13,7 @@ typedef struct style_glass_window {
 } style_glass_window;
 typedef struct style_glass_source {
     HWND proxy;
-    style_bitmap input, output;
+    style_bitmap capture, blurred;
     style_glass_tile tiles[STYLE_GLASS_BANDS];
     style_glass_window windows[STYLE_GLASS_MAX_THUMBNAILS];
     unsigned count, thumbnail_count;

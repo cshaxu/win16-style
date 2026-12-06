@@ -147,7 +147,7 @@ static BOOL configure_proxy(style_glass_source *source, SIZE size)
         ready=source->proxy!=NULL;
     }else ready=SetWindowPos(source->proxy,NULL,off_x,off_y,size.cx,size.cy,SWP_NOACTIVATE|SWP_NOZORDER);
     if(previous)SetThreadDpiAwarenessContext(previous);
-    return ready && style_bitmap_ensure(&source->input,NULL,size) && style_bitmap_ensure(&source->output,NULL,size);
+    return ready && style_bitmap_ensure(&source->capture,NULL,size) && style_bitmap_ensure(&source->blurred,NULL,size);
 }
 
 static BOOL configure_thumbnails(style_glass_source *source, const glass_scene *scene)
@@ -194,23 +194,32 @@ BOOL style_glass_source_update(style_glass_source *source, HWND target, const RE
                 !EqualRect(&source->windows[i].bounds,&scene.windows[i].bounds);
     }
     if(layout_changed && !configure_thumbnails(source,&scene))goto unavailable;
-    if(!PrintWindow(source->proxy,source->input.dc,print_render_full_content))goto unavailable;
+    if(!PrintWindow(source->proxy,source->capture.dc,print_render_full_content))goto unavailable;
     GdiFlush();
     ULONGLONG signature=14695981039346656037ULL;
     for(unsigned i=0;i<STYLE_GLASS_BANDS;++i){
         RECT tile=source->tiles[i].atlas;
         if(IsRectEmpty(&tile))continue;
         for(LONG y=tile.top;y<tile.bottom;++y){
-            const BYTE *row=source->input.pixels+(size_t)y*source->input.size.cx*4u;
+            const BYTE *row=source->capture.pixels+(size_t)y*source->capture.size.cx*4u;
             for(LONG x=tile.left;x<tile.right;++x){
                 const BYTE *p=row+(size_t)x*4u;
                 signature=(signature^(p[0]|(p[1]<<8)|(p[2]<<16)))*1099511628211ULL;
             }
         }
-        blur_pass(&source->input,&source->output,tile,TRUE);
-        blur_pass(&source->output,&source->input,tile,FALSE);
     }
     *changed=layout_changed || signature!=source->signature;
+    if(!*changed)return TRUE;
+    for(unsigned i=0;i<STYLE_GLASS_BANDS;++i){
+        RECT tile=source->tiles[i].atlas;
+        if(IsRectEmpty(&tile))continue;
+        blur_pass(&source->capture,&source->blurred,tile,TRUE);
+        blur_pass(&source->blurred,&source->capture,tile,FALSE);
+    }
+    /* Keep the completed blur intact when the next capture is unchanged. */
+    style_bitmap previous=source->blurred;
+    source->blurred=source->capture;
+    source->capture=previous;
     source->signature=signature;
     return TRUE;
 unavailable:
@@ -227,20 +236,20 @@ BOOL style_glass_source_paint(const style_glass_source *source, HDC dc, RECT to,
     RECT from=tile->atlas;
     if(IsRectEmpty(&from))return TRUE;
     int width=to.right-to.left,height=to.bottom-to.top;
-    if(!StretchBlt(dc,to.left,to.top,width,height,source->input.dc,from.left,from.top,
+    if(!StretchBlt(dc,to.left,to.top,width,height,source->blurred.dc,from.left,from.top,
         from.right-from.left,from.bottom-from.top,SRCCOPY))return FALSE;
     RECT pixel={0,0,1,1};
-    SetDCBrushColor(source->output.dc,tint);
-    if(!FillRect(source->output.dc,&pixel,GetStockObject(DC_BRUSH)))return FALSE;
+    SetDCBrushColor(source->capture.dc,tint);
+    if(!FillRect(source->capture.dc,&pixel,GetStockObject(DC_BRUSH)))return FALSE;
     BLENDFUNCTION blend={AC_SRC_OVER,0,alpha,0};
-    return AlphaBlend(dc,to.left,to.top,width,height,source->output.dc,0,0,1,1,blend);
+    return AlphaBlend(dc,to.left,to.top,width,height,source->capture.dc,0,0,1,1,blend);
 }
 
 void style_glass_source_close(style_glass_source *source)
 {
     clear_thumbnails(source);
     if(source->proxy)DestroyWindow(source->proxy);
-    style_bitmap_dispose(&source->input);
-    style_bitmap_dispose(&source->output);
+    style_bitmap_dispose(&source->capture);
+    style_bitmap_dispose(&source->blurred);
     *source=(style_glass_source){0};
 }

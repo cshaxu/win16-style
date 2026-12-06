@@ -7,6 +7,7 @@
 #include <wchar.h>
 
 #define PAGE_COUNT 9
+#define DIALOG_PAGE 8
 #define NOTE 2099
 #define ITEM_LIMIT 80
 BOOL demo_dialog_execute(HWND,unsigned);
@@ -243,7 +244,7 @@ static BOOL populate(HWND w,page *s)
     switch(s->index){case 0:buttons(w,s);break;case 1:edits(w,s);break;case 2:file_controls(w,s);break;case 3:containers(w,s);break;case 4:common_lists(w,s);break;case 5:ranges(w,s);break;case 6:special(w,s);break;case 7:{
         CLIENTCREATESTRUCT client={.idFirstChild=4000};s->mdi=CreateWindowExW(WS_EX_CLIENTEDGE,L"MDICLIENT",NULL,WS_CHILD|WS_VISIBLE|WS_CLIPCHILDREN|WS_VSCROLL|WS_HSCROLL,0,0,px(w,700),px(w,540),w,(HMENU)2800,GetModuleHandleW(NULL),&client);if(!s->mdi)return FALSE;
         for(int i=0;i<2;++i)if(!CreateMDIWindowW(L"Win16StyleDemoMDIChild",i?L"Second document":L"First document",WS_VISIBLE|WS_OVERLAPPEDWINDOW,px(w,20+i*140),px(w,20+i*110),px(w,360),px(w,220),s->mdi,GetModuleHandleW(NULL),0))return FALSE;
-        break;}case 8:dialog_examples(w,s);break;}
+        break;}case DIALOG_PAGE:dialog_examples(w,s);break;}
     if(s->index!=7){label(w,s,L"Ready",16,s->index==4?494:510,668,NOTE);if(s->index==2)note(w,L"Directory listing only; double-click a directory to navigate.");}
     return !s->failed;
 }
@@ -252,11 +253,19 @@ static LRESULT CALLBACK page_proc(HWND w,UINT m,WPARAM a,LPARAM b)
     page *s=(page *)GetWindowLongPtrW(w,GWLP_USERDATA);
     if(m==WM_NCCREATE){CREATESTRUCTW *c=(CREATESTRUCTW *)b;s=HeapAlloc(GetProcessHeap(),HEAP_ZERO_MEMORY,sizeof(*s));if(!s)return FALSE;s->index=(unsigned)(UINT_PTR)c->lpCreateParams;SetWindowLongPtrW(w,GWLP_USERDATA,(LONG_PTR)s);}
     if(!s)return DefWindowProcW(w,m,a,b);
-    if(s->index==8 && demo_dialog_notify(w,m,b))return 0;
+    if(s->index==DIALOG_PAGE){
+        if(demo_dialog_notify(w,m,b) || m==WM_NOTIFY)return 0;
+        if(m==WM_COMMAND){
+            if(HIWORD(a)==BN_CLICKED){
+                unsigned id=LOWORD(a);
+                if(id==2919)properties(w,s);
+                else (void)demo_dialog_execute(w,id);
+            }
+            return 0;
+        }
+    }
     if(m==WM_CREATE)return populate(w,s)?0:-1;
     if(m==WM_COMMAND){unsigned id=LOWORD(a);WCHAR text[400];
-        if(s->index==8 && id==2919){properties(w,s);return 0;}
-        if(s->index==8 && demo_dialog_execute(w,id))return 0;
         if(s->index==2 && id==2301){WCHAR path[32768];GetDlgItemTextW(w,2300,path,32768);files(w,s,path);}
         if(s->index==2 && id==2310 && HIWORD(a)==CBN_SELCHANGE){WCHAR drive[8];LRESULT n=SendDlgItemMessageW(w,2310,CB_GETCURSEL,0,0);if(n!=CB_ERR && SendDlgItemMessageW(w,2310,CB_GETLBTEXTLEN,n,0)<8 && SendDlgItemMessageW(w,2310,CB_GETLBTEXT,n,(LPARAM)drive)!=CB_ERR)files(w,s,drive);}
         if(s->index==2 && id==2302 && HIWORD(a)==LBN_DBLCLK){WCHAR name[260],path[32768];LRESULT n=SendDlgItemMessageW(w,2302,LB_GETCURSEL,0,0);if(n!=LB_ERR && SendDlgItemMessageW(w,2302,LB_GETTEXTLEN,n,0)<260 && SendDlgItemMessageW(w,2302,LB_GETTEXT,n,(LPARAM)name)!=LB_ERR && swprintf_s(path,32768,L"%ls\\%ls",s->path,name)>0)files(w,s,path);}
@@ -273,7 +282,7 @@ static LRESULT CALLBACK page_proc(HWND w,UINT m,WPARAM a,LPARAM b)
     if(m==WM_DPICHANGED){RECT *rect=(RECT *)b;SetWindowPos(w,NULL,rect->left,rect->top,rect->right-rect->left,rect->bottom-rect->top,SWP_NOZORDER|SWP_NOACTIVATE);relayout(w,s);return 0;}
     if(m==WM_GETMINMAXINFO){RECT rect={0,0,px(w,700),px(w,548)};if(AdjustWindowRectExForDpi(&rect,(DWORD)GetWindowLongPtrW(w,GWL_STYLE),FALSE,(DWORD)GetWindowLongPtrW(w,GWL_EXSTYLE),GetDpiForWindow(w))){MINMAXINFO *limits=(MINMAXINFO *)b;limits->ptMinTrackSize.x=rect.right-rect.left;limits->ptMinTrackSize.y=rect.bottom-rect.top;}return 0;}
     if(m==WM_SIZE && s->mdi){RECT rect;GetClientRect(w,&rect);SetWindowPos(s->mdi,NULL,0,0,rect.right,rect.bottom,SWP_NOACTIVATE|SWP_NOZORDER);}
-    if(m==WM_DESTROY){KillTimer(w,1);if(s->index==8)demo_dialog_close(w);}
+    if(m==WM_DESTROY){KillTimer(w,1);if(s->index==DIALOG_PAGE)demo_dialog_close(w);}
     if(m==WM_NCDESTROY){LRESULT result=s->mdi?DefFrameProcW(w,s->mdi,m,a,b):DefWindowProcW(w,m,a,b);if(pages[s->index]==w)pages[s->index]=NULL;SetWindowLongPtrW(w,GWLP_USERDATA,0);if(s->images)ImageList_Destroy(s->images);if(s->font)DeleteObject(s->font);HeapFree(GetProcessHeap(),0,s);return result;}
     return s->mdi?DefFrameProcW(w,s->mdi,m,a,b):DefWindowProcW(w,m,a,b);
 }

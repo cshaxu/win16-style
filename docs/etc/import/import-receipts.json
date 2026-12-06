@@ -5,7 +5,7 @@
       "path": "src/lib-win32-style/application/window/glass_source.c",
       "source": null,
       "source_blob": null,
-      "sha256": "b78a92a132abbccaa5c9858d8de92278d4472330eeacf9798b398e50a9b0f42d",
+      "sha256": "dee903492f1333713b32546744c30b4f4ae840b00fbcf360f2f25464127e92a2",
       "disposition": "authored",
       "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
       "notice": "Project-authored C17, MIT."
@@ -14,7 +14,7 @@
       "path": "src/lib-win32-style/application/window/glass_source.h",
       "source": null,
       "source_blob": null,
-      "sha256": "49472f2b708af47f7ee44ffacf90d555b9a3a06f84134f372d41d44bd9280b41",
+      "sha256": "1a11490aa6677320ee4f0b4f7fa6491d68399db39fd94bae686ddebd9be6f2fe",
       "disposition": "authored",
       "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
       "notice": "Project-authored C17, MIT."
@@ -23,7 +23,7 @@
       "path": "tests/lib-win32-style/application/window/glass_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "803fd08a3bc6a4539d4dc2033f8ae7c29628925b9a13b3b7e8c103d30bcee7fd",
+      "sha256": "fa632f97864c0e0e3b3dc7cc9f7baa631a5447cd0034a8736fb56e9dd0c227fe",
       "disposition": "authored",
       "review": "T36 S4: DWM thumbnail scene and live Aero frame verification.",
       "notice": "Project-authored C17, MIT."
@@ -2528,7 +2528,7 @@
       "disposition": "authored",
       "notice": "Project-authored C17/native resource; project MIT license",
       "review": "T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T27 S15 native demo and six-direction style verification",
-      "sha256": "bf8c0182250e3e792947eb219b4032709018dc63dc5606f5d777130d3306988f"
+      "sha256": "01adf855cce14b27449556c24abf844979d95580bb364583095dfdeec025c42e"
     },
     {
       "path": "src/demo-exe/catalog.rc",

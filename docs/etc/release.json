@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S4 P1",
-  "stage": "Reuse control class identity within a single observation",
+  "delivery": "M0 T37 S5 P1",
+  "stage": "Skip repeated Aero glass blur on unchanged samples",
   "version": "0.37.0.0",
   "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S4 P1 123351d6",
-  "source_snapshot_sha256": "694e48b65ed70b9d9a6d9b7145b59f02418a0068e819a65f43434b72269aa90c",
+  "source_snapshot_sha256": "e858703a1f3543c9f1484f8a1161cd3452f9cfc9b4fe10de58cc8e6d3a098b4e",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "23658305af603c1c19d9731e6bac687d37af29e7c321df0ede1a503035c588d7",
+      "sha256": "9d42cf590a17f373332c5c9f82abfe81de50ecd5ba2f5449e037b7dd1c5789fc",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T37",
-      "sha256": "d71d213160342b7eda592d28d7a05d346b58a3ce0d5ce7fd2c527687cdec4309",
+      "sha256": "3c0136b7ad95a5f7db70e64f4895846100cb1989321353d7a4ed60ef8f5f59ca",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "322135cf1efafe51471ecbeffd932afef70dc7aee7ca37aa4e3c9f00c1d4f0f1",
+      "sha256": "0bb513f877cdadc1fa46eaabfd8768467646522b058ed885f90ab3cc32f2004c",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,12 +106,8 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 19,
+    "passed": 13,
     "selected_cases": [
-      "ntw2ks-static-startup-x86",
-      "ntw2ks-static-startup-x64",
-      "ntw2ks-edit-startup-x86",
-      "ntw2ks-edit-startup-x64",
       "win2k-paint-x86",
       "win2k-paint-x64",
       "ntw2ks-control-buttons-startup-x86",
@@ -124,21 +120,18 @@
       "demo-pair",
       "cli",
       "automatic",
-      "propagation",
-      "control-protocol-owner-32",
-      "control-protocol-owner-64"
+      "propagation"
     ],
     "skipped": [],
     "supplemental_native": {
-      "dual_width_control_identity_cases": 14,
-      "deployed_cli_paths": 2
+      "deployed_aero_cases": 5
     }
   },
-  "evidence": "../history/M0-T37-S4-control-class.md",
+  "evidence": "../history/M0-T37-S5-aero-sample.md",
   "build": {
-    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s4 on scoped T37 snapshot",
+    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s5-corrected on scoped T37 snapshot",
     "toolchain": "C17, MinGW GCC, Ninja, ccache",
-    "cache_hits": 1919,
-    "cache_misses": 205
+    "cache_hits": 2123,
+    "cache_misses": 1
   }
 }
