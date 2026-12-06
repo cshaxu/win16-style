@@ -211,26 +211,8 @@ M0 T37 S5 已收口。Aero 相同画面复用玻璃模糊结果，修复演示�
 M0 T37 S6 已收口。菜单快照复用偏移，原生标题布局模块负责位图按钮矩形。
 双位宽、两处安装和实际远端均已核对。见 [S6 交付记录](../history/M0-T37-S6-window-geometry.md)。
 
-## M0 T37 S7 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 按用户授权继续执行 T37 S1 审计后的质量修复。 |
-| Objective | 将日期选择器弹窗的原生状态和主题所有权提取到独立模块，跳过无关父窗消息的绘制准备。 |
-| Non-goals | 保留日期绘制、Win32 模态行为、所有权和公开 ABI。 |
-| Reference Baseline | S6 收口提交。 |
-| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)的日期弹窗和父窗通知条目。 |
-| Files And ABI Surface | application/control/observed 新增日期运行期内部模块和通用控制调用点。 |
-| Applicable Rules | C17 与双宽 MinGW Ninja ccache；同批正式发布验证。 |
-| Verification | 标准日期选择器和月历、双宽主题颜色、两次弹窗及恢复、各版控件绘制与父窗生命周期。 |
-| Expected Markers | 两次原生日期弹窗及颜色和剪裁回归通过，无关消息直接转发。 |
-| Asset Needs | 沿用七件正式产物。 |
-| Reporting Requirements | 核对日期原生窗口映射、主题令牌、重入和父窗转发，记录包与实测证据。 |
-| Stop Conditions | 颜色、原生通知、弹窗或撤销失败时停止提交。 |
-| Exit Criteria | 增量、干净包、两处发布、受影响实包和远端复核通过。 |
-| Original Owner Request | 按责任拆分模块，消除重复查询，保证通用代码和观测行为。 |
-| Similar-Issue Sweep | 核对日期相关绘制、捕获、关闭、父窗通知和解绑调用点。 |
+M0 T37 S7 已收口。日期弹窗和主题所有权由独立运行期模块持有，
+无关父消息直接转发。双宽、两处安装和实际远端均已核对。见 [S7 交付记录](../history/M0-T37-S7-date-runtime.md)。
 
 ## Identifier State
 
@@ -243,7 +225,7 @@ M0 T37 S6 已收口。菜单快照复用偏移，原生标题布局模块负责�
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T37 S6 P1 `e3ab1926`，两处发布、远端七件和 2,288 项源码与文档已复核。
+- Last verified remote delivery: M0 T37 S7 P1 `87426b54`，两处发布、远端七件和 2,291 项源码与文档已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
@@ -255,7 +237,7 @@ M0 T37 S6 已收口。菜单快照复用偏移，原生标题布局模块负责�
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 7
-- Open task: M0 T37 S7，双宽、两处发布和原生回归通过，待远端复核。见 [S7 交付记录](../history/M0-T37-S7-date-runtime.md)。
+- Open task: 当前无活动任务包。M0 T37 保持开放，继续执行审计后的修复。
 
 ## Technical Baseline
 
