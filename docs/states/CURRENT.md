@@ -193,10 +193,13 @@ M0 T36 S4 已通过用户验收并收口。Vista 和 Win7 的 Win32 Aero 实时�
 最大化行为及标题对齐见 [S4 交付与收口记录](../history/M0-T36-S4-aero-glass.md)。
 M0 T36 S5 已完成后续 v4 兼容范围验证与终审，T36 按已验证范围收口。见 [S5 终审](../history/M0-T36-S5-v4-audit.md)。
 
+M0 T37 S1 已完成全组件静态质量审计。冻结生产树 674 个文件，记录文件职责、同步调用、
+回调、异步边界、短路和兼容分支，以及后续变更的验证要求。见 [S1 审计台账](../history/M0-T37-S1-quality-audit.md)。
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
-- Last allocated T: 36
+- Last allocated T: 37
 - Last allocated Td S: 21
 - Last allocated T18 S: 64
 - Last allocated T19 S: 3
@@ -215,7 +218,8 @@ M0 T36 S5 已完成后续 v4 兼容范围验证与终审，T36 按已验证范�
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
-- Open task: 当前无活动任务包。M0 T36 已收口。
+- Last allocated T37 S: 1
+- Open task: 当前无活动任务包。M0 T37 S1 审计完成。
 
 ## Technical Baseline
 
