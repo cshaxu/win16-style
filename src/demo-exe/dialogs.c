@@ -10,8 +10,51 @@
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
+#include "dialogs.h"
 
 #define NOTE 2099
+static const demo_dialog_item layout[]={
+    {L"Open file",16,4,668,2890,TRUE},
+    {L"Open: legacy",16,26,212,2901,FALSE},
+    {L"Open: Explorer API",244,26,212,2924,FALSE},
+    {L"Open: modern to classic",472,26,212,2902,FALSE},
+    {L"Open: modern retained",16,56,212,2903,FALSE},
+    {L"Multi-open: legacy",244,56,212,2921,FALSE},
+    {L"Multi-open: Explorer",472,56,212,2922,FALSE},
+    {L"Multi-open: COM",16,86,212,2926,FALSE},
+    {L"Save file",16,116,668,2891,TRUE},
+    {L"Save: legacy",16,138,212,2904,FALSE},
+    {L"Save: Explorer API",244,138,212,2925,FALSE},
+    {L"Save: modern to classic",472,138,212,2905,FALSE},
+    {L"Save: modern retained",16,168,212,2906,FALSE},
+    {L"Choose folder",16,198,668,2892,TRUE},
+    {L"Folder: Shell (old request)",16,220,212,2907,FALSE},
+    {L"Folder: Shell (new request)",244,220,212,2920,FALSE},
+    {L"Folder: COM to Shell tree",472,220,212,2908,FALSE},
+    {L"Folder: modern retained",16,250,212,2909,FALSE},
+    {L"Find, replace, font and color",16,280,668,2893,TRUE},
+    {L"Find",16,302,212,2910,FALSE},
+    {L"Replace",244,302,212,2911,FALSE},
+    {L"Font",472,302,212,2912,FALSE},
+    {L"Color",16,332,212,2913,FALSE},
+    {L"Print and page setup",16,362,668,2894,TRUE},
+    {L"Print",16,384,212,2914,FALSE},
+    {L"Print setup: legacy",244,384,212,2923,FALSE},
+    {L"Print: extended",472,384,212,2915,FALSE},
+    {L"Page setup",16,414,212,2916,FALSE},
+    {L"Messages and other dialogs",16,444,668,2895,TRUE},
+    {L"Message",16,466,160,2917,FALSE},
+    {L"Task dialog",184,466,160,2918,FALSE},
+    {L"Property pages",352,466,160,2919,FALSE},
+    {L"Launch 16-bit target",520,466,164,2927,FALSE},
+};
+
+const demo_dialog_item *demo_dialog_layout(size_t *count)
+{
+    *count=ARRAYSIZE(layout);
+    return layout;
+}
+
 static HWND find_window,find_owner;
 static FINDREPLACEW find_parameters;
 static WCHAR find_text[128],replace_text[128];

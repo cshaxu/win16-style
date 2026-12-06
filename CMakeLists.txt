@@ -306,6 +306,7 @@ add_library(style-msstyles STATIC
   src/lib-win32-style/appearance/msstyles/v4_png.c
   src/lib-win32-style/appearance/msstyles/v3_theme.c
   src/lib-win32-style/appearance/msstyles/v3_frame.c
+  src/lib-win32-style/appearance/msstyles/observed_frame_style.c
   src/lib-win32-style/appearance/msstyles/v4_property.c
   src/lib-win32-style/appearance/msstyles/v4_theme.c
   src/lib-win32-style/appearance/msstyles/v4_atlas.c

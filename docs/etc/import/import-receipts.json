@@ -2,6 +2,33 @@
   "schema": 1,
   "files": [
     {
+      "path": "src/demo-exe/dialogs.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "23a72a3e0270644a2726f2aeb373ed706899b54910e2fccc9b5c3340e93d90e1",
+      "disposition": "authored",
+      "review": "T37 S8: Move project-authored observed window theme assembly and common-dialog demo layout to their owners.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/observed_frame_style.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "b6aa54256dce1c7fe452fdf3cbaac40cce29a805cb761fb8aba01c087d94f376",
+      "disposition": "authored",
+      "review": "T37 S8: Move project-authored observed window theme assembly and common-dialog demo layout to their owners.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/observed_frame_style.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "0cc14d8a0622e995d902f7c07e76eb5fdd87210615845d98d6dafd17f4883894",
+      "disposition": "authored",
+      "review": "T37 S8: Move project-authored observed window theme assembly and common-dialog demo layout to their owners.",
+      "notice": "Project-authored C17, MIT."
+    },
+    {
       "path": "src/lib-win32-style/application/control/observed/date_runtime.c",
       "source": null,
       "source_blob": null,
@@ -1805,7 +1832,7 @@
       "path": "tests/demo-exe/boundary.py",
       "source": null,
       "source_blob": null,
-      "sha256": "50654b0659575e7874b32a58dc6dfe371f347acd3cca6ec75a7f2f808da73cb5",
+      "sha256": "c9a887cc15d60a2e149e8cfe57b911c4ecebd68beb780a4659eb205742c3ebd9",
       "disposition": "authored",
       "review": "T5 S3 actual demo PE and native-only boundary; docs/history/M0-T5-completion.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed",
       "notice": "Project-authored fixture, repository MIT"
@@ -2546,7 +2573,7 @@
       "disposition": "authored",
       "notice": "Project-authored C17/native resource; project MIT license",
       "review": "T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T27 S15 native demo and six-direction style verification",
-      "sha256": "01adf855cce14b27449556c24abf844979d95580bb364583095dfdeec025c42e"
+      "sha256": "a240d5809d5f6fb2c2473bf6bf51e64ac5b844e41854cb6dc9d312b17a8b63ac"
     },
     {
       "path": "src/demo-exe/catalog.rc",
@@ -3281,7 +3308,7 @@
       "path": "src/demo-exe/dialogs.c",
       "source": null,
       "source_blob": null,
-      "sha256": "0e887affbebb1c18c090cba77e9322e08d905012074525fecae4735edef06191",
+      "sha256": "803441c92208b36b6dc0fbbc66c9a73f9a3c91c9132821df05727f110d01d78d",
       "disposition": "authored",
       "review": "T20 S1 public modern dialog API and demo comparison under development",
       "notice": "Project-authored; no imported code or resources"
@@ -6044,7 +6071,7 @@
       "path": "src/ntwshk-dll/observed.c",
       "source": null,
       "source_blob": null,
-      "sha256": "5708f1c6023303149785cbb48eb77888ea8be8e3a624669d948b5dca5ab5f0e8",
+      "sha256": "b79180f054a5b3156cf99165e5681fe042031a72d56f8aa2d77d3e973750de50",
       "disposition": "authored",
       "review": "M0 T29 S23 shared observation and control lifetime extracted from the standalone Windows 2000 assembly",
       "notice": "Project-authored C source; no imported Windows code or artwork"

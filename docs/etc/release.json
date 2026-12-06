@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S7 P1",
-  "stage": "Isolate date popup lifetime and filter parent messages",
+  "delivery": "M0 T37 S8 P1",
+  "stage": "Separate observed theme assembly and dialog demo layout",
   "version": "0.37.0.0",
   "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S7 P1 87426b54",
-  "source_snapshot_sha256": "c26a656dfe3d95989eebbebc84cd5560cbff41b4a1854e6783470ec411b3b25b",
+  "source_snapshot_sha256": "170070e22bf415750bc62f985b55df564db65ad9a0bf17aae4631a794e0d111d",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "8e4447396f38871ae706944392b21c1c71e48ecaf6bffa5f67eb90e1bfaf3c44",
+      "sha256": "9e4d4a18425eceaad7f2cb43d2f95ecfc028397705f791014134e333eacb632c",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T37",
-      "sha256": "6009be73da0d6dc8c39fb10828c4c945745cd0f5f3605ac4130c5ea22e6104a3",
+      "sha256": "307293aef578ab2cad82c911adecfefd4671bc49ec35673fc0d9c837a022fc57",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "f5a1d06632d5e68d59445f5754737e7b50b08114cf167a5b1ac84f8f89209c7e",
+      "sha256": "fc4e5a1ac534bc3c7018e53d2d568b1187809aaf8aea990aa7abb38b0c9ee30e",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,8 +106,14 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 21,
+    "passed": 15,
     "selected_cases": [
+      "win2k-paint-x86",
+      "win2k-paint-x64",
+      "ntw2ks-frame-resize-menu-x86",
+      "ntw2ks-frame-resize-menu-x64",
+      "ntw2ks-frame-aware-resize-x86",
+      "ntw2ks-frame-aware-resize-x64",
       "progress-sharing",
       "plan-selection",
       "abi-x86",
@@ -116,30 +122,19 @@
       "demo-pair",
       "cli",
       "automatic",
-      "propagation",
-      "theme-trackbar-win2k-32",
-      "theme-report-tree-32",
-      "theme-header-win2k-32",
-      "theme-bars-win2k-32",
-      "theme-dates-win2k-32",
-      "ntw2ks-dates-v6-startup-32",
-      "theme-trackbar-win2k-64",
-      "theme-report-tree-64",
-      "theme-header-win2k-64",
-      "theme-bars-win2k-64",
-      "theme-dates-win2k-64",
-      "ntw2ks-dates-v6-startup-64"
+      "propagation"
     ],
     "skipped": [],
     "supplemental_native": {
-      "deployed_date_cases": 4
+      "deployed_luna_cases": 3,
+      "copied_static_aero_cases": 2
     }
   },
-  "evidence": "../history/M0-T37-S7-date-runtime.md",
+  "evidence": "../history/M0-T37-S8-theme-assembly.md",
   "build": {
-    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s7 on scoped T37 snapshot",
+    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s8-final on scoped T37 snapshot",
     "toolchain": "C17, MinGW GCC, Ninja, ccache",
-    "cache_hits": 1957,
-    "cache_misses": 169
+    "cache_hits": 2128,
+    "cache_misses": 0
   }
 }

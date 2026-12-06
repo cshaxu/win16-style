@@ -6,10 +6,7 @@
 #include "lib-win32-style/application/lifecycle/theme_state.h"
 #include "lib-win32-style/application/window/window_identity.h"
 #include <wchar.h>
-#include "lib-win32-style/appearance/msstyles/native_caption_style.h"
-#include "lib-win32-style/appearance/msstyles/v3_frame.h"
-#include "lib-win32-style/appearance/msstyles/v4_atlas.h"
-#include "lib-win32-style/appearance/msstyles/native_scroll_style.h"
+#include "lib-win32-style/appearance/msstyles/observed_frame_style.h"
 
 extern IMAGE_DOS_HEADER __ImageBase;
 
@@ -23,42 +20,12 @@ static const style_resize_theme_ops resize_theme={style_theme_capture,suspend_re
 
 static DWORD load_frame(style_observed_frame_theme *frame,style_native_scroll *scroll)
 {
-    classic_theme_mapping source={0};
-    DWORD error=classic_theme_attachment_layout((HMODULE)&__ImageBase,CLASSIC_WINDOW_PROVIDER_NONCLIENT,&source);
-    if(error || !source.resources)return error;
-    const classic_theme *theme=&source.model;
-    *frame=(style_observed_frame_theme){
-        .present=TRUE,.title_buttons=theme->title_buttons,.caption_metrics=theme->caption_metrics,
-        .caption_presentation=theme->caption_presentation,.border_presentation=theme->border_presentation,
-        .colors=theme->frame,.active=classic_theme_caption_palette(TRUE,theme),.inactive=classic_theme_caption_palette(FALSE,theme),
-        .caption_font=theme->caption_font,.small_caption_font=theme->small_caption_font,
-        .menu_font=theme->menu_font,.menu_bar=theme->menu_bar,.menu_text_flags=theme->menu_metrics.text_flags
-    };
-    classic_theme_native_menu(&frame->menu,&source);
-    (void)classic_caption_art_read(source.resources,&theme->caption_images,&frame->art);
-    classic_theme_native_scroll(scroll,theme);
-    if(source.v3.resources){
-        if(!msstyles_v3_frame_images(&source.v3,&frame->sprites)){classic_theme_close(&source);return ERROR_INVALID_DATA;}
-        frame->sprite_resources=source.resources;
 #ifdef NTWSHK_UNIFIED
-        frame->resize_theme=&resize_theme;
+    const style_resize_theme_ops *resize=&resize_theme;
+#else
+    const style_resize_theme_ops *resize=NULL;
 #endif
-        source.resources=NULL;
-    }else if(source.v4.module){
-        HRESULT status=msstyles_v4_frame_sprites(&source.v4,&frame->sprites);
-        if(FAILED(status)){classic_theme_close(&source);return HRESULT_CODE(status);}
-        frame->glass_enabled=source.glass.has_colorization && !source.glass.opaque && !source.glass.composition_disabled;
-        frame->glass_maximized=source.glass.transparency_enabled;
-        frame->glass_color=source.glass.colorization;
-        frame->dispose_sprites=msstyles_v4_frame_dispose;
-        frame->sprite_resources=source.resources;
-#ifdef NTWSHK_UNIFIED
-        if(frame->sprites.corner_diameter)frame->resize_theme=&resize_theme;
-#endif
-        source.resources=NULL;
-    }
-    classic_theme_close(&source);
-    return ERROR_SUCCESS;
+    return classic_observed_frame_load((HMODULE)&__ImageBase,resize,frame,scroll);
 }
 
 static HFONT caption_font(const style_font_descriptor *font,UINT dpi,BOOL tool)
