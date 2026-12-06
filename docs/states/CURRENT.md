@@ -214,26 +214,7 @@ M0 T37 S6 已收口。菜单快照复用偏移，原生标题布局模块负责�
 M0 T37 S7 已收口。日期弹窗和主题所有权由独立运行期模块持有，
 无关父消息直接转发。双宽、两处安装和实际远端均已核对。见 [S7 交付记录](../history/M0-T37-S7-date-runtime.md)。
 
-## M0 T37 S8 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 按用户授权继续执行 T37 S1 审计后的质量修复。 |
-| Objective | 分离主题模型装配和窗口附着，演示对话框由同一模块定义布局与命令。 |
-| Non-goals | 保持原生行为、按钮布局、错误语义、位图资源移交与公开 ABI。 |
-| Reference Baseline | S7 收口 caf0cda2。 |
-| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)的装配及演示职责条目。 |
-| Files And ABI Surface | msstyles 原生观察模型装配、ntwshk 观察入口及演示目录模块；仅内部接口。 |
-| Applicable Rules | C17 与双宽 MinGW Ninja ccache；正式包与来源管理。 |
-| Verification | 双宽主题读取、普通 Win2K 外框、Luna 和 Aero 位图装配、原有演示布局和对话框全部通过。 |
-| Expected Markers | 原布局和按钮创建顺序一致，位图资源移交与逆向恢复沿用，实际二进制和导出通过。 |
-| Asset Needs | 沿用七件正式产物和本机现有原版主题。 |
-| Reporting Requirements | 核查正式及兼容构建、资源生命周期、启动装配、发布、远端和跳过项。 |
-| Stop Conditions | 有资源、布局、已支持样式或兼容 ABI 差异时先停止提交查证。 |
-| Exit Criteria | 双宽增量与干净包、两处发布、聚焦测试和远端复核通过。 |
-| Original Owner Request | 按职责拆分，移除实际重复，记录保留的兼容契约。 |
-| Similar-Issue Sweep | 核对观察主题从读取到释放、两种链接目标和演示命令与控件创建顺序。 |
+M0 T37 S8 已收口。观察主题模型装配由公共 MSStyles 组件负责，演示对话框模块统一定义布局与命令。双位宽、两处安装和实际远端均已核对。见 [S8 交付记录](../history/M0-T37-S8-theme-assembly.md)。
 
 ## Identifier State
 
@@ -246,7 +227,7 @@ M0 T37 S7 已收口。日期弹窗和主题所有权由独立运行期模块持�
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T37 S7 P1 `87426b54`，两处发布、远端七件和 2,291 项源码与文档已复核。
+- Last verified remote delivery: M0 T37 S8 P1 `a9fc2aa6`，两处发布、远端七件和 2,295 项源码与文档已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
@@ -258,7 +239,7 @@ M0 T37 S7 已收口。日期弹窗和主题所有权由独立运行期模块持�
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 8
-- Open task: M0 T37 S8，双宽、两处发布和原生回归通过，待远端复核。见 [S8 交付记录](../history/M0-T37-S8-theme-assembly.md)。
+- Open task: 当前无活动任务包。M0 T37 保持开放，继续执行审计后的修复。
 
 ## Technical Baseline
 
