@@ -85,7 +85,7 @@ static BOOL matches(HWND window,const WCHAR *name,const WCHAR *expected)
     if(!lstrcmpiW(name,expected))return TRUE;
     if(!lstrcmpiW(expected,TOOLBARCLASSNAMEW))return style_control_protocol_toolbar(window);
     if(!lstrcmpiW(expected,PROGRESS_CLASSW) && style_control_protocol_legacy_progress(window))return TRUE;
-    return style_control_class_is(window,expected);
+    return style_control_class_is_named(window,expected,name);
 }
 static BOOL class_is(HWND window,const WCHAR *expected)
 {

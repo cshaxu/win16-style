@@ -47,10 +47,17 @@ int main(int argc,char **argv)
         !style_control_protocol_is(child,L"BUTTON") &&
         !style_control_native_superclass(child,L"STATIC");
     HWND edit=CreateWindowW(native.lpszClassName,L"",WS_CHILD,0,0,20,20,parent,NULL,instance,NULL);
+    WCHAR name[64];
     ok=ok && edit && style_control_native_superclass(edit,L"EDIT") &&
         !style_control_native_superclass(edit,L"BUTTON") &&
         style_control_is_edit(edit) && !style_control_is_combo(edit) &&
-        style_control_is_static(child) && !style_control_is_edit(child);
+        GetClassNameW(edit,name,ARRAYSIZE(name)) &&
+        style_control_class_is_named(edit,L"EDIT",name) &&
+        !style_control_class_is_named(edit,L"BUTTON",name) &&
+        style_control_is_static(child) && !style_control_is_edit(child) &&
+        GetClassNameW(child,name,ARRAYSIZE(name)) &&
+        style_control_class_is_named(child,L"STATIC",name) &&
+        !style_control_class_is_named(child,L"EDIT",name);
     HWND button=CreateWindowW(L"BUTTON",L"",WS_CHILD|BS_GROUPBOX,0,0,20,20,parent,NULL,instance,NULL);
     HWND separator=CreateWindowW(L"STATIC",L"",WS_CHILD|SS_ETCHEDHORZ,0,0,20,20,parent,NULL,instance,NULL);
     ok=ok && button && separator && style_control_role_native(button,STYLE_ROLE_GROUP,style_control_class_is) &&
@@ -60,7 +67,9 @@ int main(int argc,char **argv)
     WNDCLASSW fake={.hInstance=instance,.lpfnWndProc=DefWindowProcW,.lpszClassName=L"ThunderRT6ComboBox"};
     ATOM registered=RegisterClassW(&fake);
     HWND impostor=registered?CreateWindowW(fake.lpszClassName,L"",WS_CHILD,0,0,20,20,parent,NULL,instance,NULL):NULL;
-    ok=ok && impostor && !style_control_vb_combo(impostor) && !style_control_is_combo(impostor);
+    ok=ok && impostor && !style_control_vb_combo(impostor) && !style_control_is_combo(impostor) &&
+        GetClassNameW(impostor,name,ARRAYSIZE(name)) &&
+        !style_control_class_is_named(impostor,L"COMBOBOX",name);
     if(impostor)DestroyWindow(impostor);
     if(registered)UnregisterClassW(fake.lpszClassName,instance);
     WNDCLASSW vcl_parent={.hInstance=instance,.lpfnWndProc=DefWindowProcW,.lpszClassName=L"StyleVclParent"};

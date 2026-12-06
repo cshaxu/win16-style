@@ -2339,7 +2339,7 @@
       "disposition": "authored",
       "notice": "Project-authored C17; project MIT license",
       "review": "T15 S4 public initialized control protocols, borrowed native image/PushLike and client-edge support; no external code copied; T15 S5 verified initialized native/TPageControl tab protocol, native geometry and borrowed image/font painting, pending-install exact ownership and cancellation cleanup; no external code copied, original notices/resources retained; T15 S6 finite verified native header public protocol and string-only painter; native geometry/font/notifications retained; fixed item formats use original painter; callback/lifetime/OOM tests; no external code copied or original resource changes; T15 S7 bounded initialized public report-list text scope, exact native custom-draw DC and unchanged app callbacks, independent host System bitmap and ownership/late-view tests; no external code copied or original resources modified; T15 S8 verified initialized native tree protocol and bounded existing System paint scope, native item/font/image/geometry/notifications preserved; exact pending frame ownership and cancellation; ASCII test-thread IME isolation after native no-DLL MSCTF teardown evidence; no external code or original graphics modified; T15 S9 bounded initialized native-v6 progress painter with unchanged public range/position/step/colors/font; old-v5/emulated-state and special-style native fallback; epoch/cancellation guard and existing passive-font ownership; controlled test-thread keyboard state and native positive/negative proofs; no copied external code or original resource changes; T15 S10 initialized trackbar public protocol, exact native custom-draw rectangles/states with original application-requested stages preserved; private extra default-only part stages and per-window native cache invalidation; no font/data/input changes, no external code or original resources changed; T15 S11 initialized native UpDown and exact main-EXE TUpDown; actual COMCTL DrawFrameControl/DrawThemeBackground states and exact window/print/native-compatible DC ownership; bounded weak DC map and deletion/retirement, passive API guard and 40-slot startup transaction; native UDN/buddy/input/font/data retained; own C17 tests and no external code or original graphics changes; T18 S5 exact VCL TTabControl uses the established public tab contract, with TPageControl parity and both impostor negatives; T18 S6 exact VCL THeaderControl uses the established public header contract with an impostor negative; original resources/ABI retained; T18 S23 bounded v5 TProgressBar static edge, native client and colors retained; dual-width public-protocol and fallback model; T18 S57 witnessed VCL toolbar print forwarding, unique zero-command text-only painting and native fallback, dual-width self-owned tests; original graphics retained; T18 S60 witnessed runtime TTabControl native WM_PAINT forwarding, existing public tab protocol and parent lifetime guard; resources preserved; T18 S64: witnessed Delphi scrollbar role and disabled direct-key native semantics; T18 S64 exact witnessed TLabeledEdit role; T18 S64 witnessed TNumberBox role; T18 S64 witnessed Delphi SysLink protocol and native typography; no graphics or external code changed; T18 S64 witnessed runtime SpinEdit EDIT protocol, native button retained; T18 S64 P112 runtime-owned Delphi checkbox and parent-background regression; T18 S64 P114 witnessed runtime-owned editable Delphi combo; T18 S64 P115 verified Delphi dropdown-list combo ownership, role and font lifecycle; T18 S64 witnessed TMaskEdit; T18 S64 app-owned ANSI DBEdit forwarding witness and negative model; T18 S64 bounded ANSI data combo forwarding witness; T18 S64 runtime-owned tree/report native-paint witness and public-protocol reuse; project-authored adaptation, no graphic changes; T18 S64 bounded witnessed list view modes, app-owned images and native state preserved; T21 S22 byte-exact library move; T24 S1 shared live binding lookup; T26 S1 reuse shared window thread identity; T26 S2 mechanical path/include relocation",
-      "sha256": "e517ed0e9ad8afbae4ef9eb578a99bccc987aab6306fffdea15f924ddd7506d1"
+      "sha256": "714adf2a8db4c65070ffccd81259c5cdc6f31ace02d402c6bf4b38e8f61c019d"
     },
     {
       "path": "src/lib-win32-style/application/control/control_protocol.h",
@@ -6656,7 +6656,7 @@
       "path": "tests/lib-win32-style/application/control/control_protocol.c",
       "source": null,
       "source_blob": null,
-      "sha256": "f4d33866fb30a3d1aee6ed54e53ec75e2147db30487735b2ea7fa21e860a4208",
+      "sha256": "f85201bea74cb8ea3b47f612a05f7dfdcf52531bb886be116aa227eff813b4b7",
       "disposition": "authored",
       "review": "T26 S1 shared control protocol native test; T26 S2 mechanical path/include relocation",
       "notice": "Project-authored C test; no imported artwork"
@@ -7376,7 +7376,7 @@
       "path": "src/lib-win32-style/application/control/control_class.h",
       "source": null,
       "source_blob": null,
-      "sha256": "94b372168d98a66b12046a3c7f0e1a143502ab62b1e559d5c2b829656ccb36bb",
+      "sha256": "3df99199ae94a225e908f7cc7809c9fa2fef498407a1b4c60c84ead8824b921b",
       "disposition": "authored",
       "review": "T26 S1 style-independent intrinsic and VB control class identity extracted from Win16 control classification; T26 ordered audit shared VB frame button type; T26 S2 mechanical path/include relocation",
       "notice": "Project-authored C interface; no imported artwork"
@@ -9800,7 +9800,7 @@
       "disposition": "authored",
       "review": "T27 S2 independently authored Win2000 behavior/actual-consumer validation; source and original-image identities from T27 S1, no imported artwork; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T27 S8 tab native messages and header native custom-draw integration; T27 S9 common selection roles and native draw preparation; T27 S10 control binding, shared v6 snapshot and native v5 edge; T27 S11 TrackBar and UpDown native painting profiles; T27 S12 工具栏、可重排栏与状态栏; T27 S13 日期与月历; T27 S14 VB、VCL 与复合控件",
       "notice": "Project-authored implementation/test; original Win2000 reference is read-only, no code/font/bitmap package dependency",
-      "sha256": "65f5126c58788daff95cc62f57217eb02381b4bbc134a9cfde5d290db2109fc2"
+      "sha256": "f46e7f6d7ff4227eb233f162e650c38c49afc0cc83dd8062ef47cac1d320d832"
     },
     {
       "path": "src/lib-win32-style/application/control/observed/control.h",

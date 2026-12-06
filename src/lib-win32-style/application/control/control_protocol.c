@@ -8,11 +8,44 @@
 #include <limits.h>
 #include <wchar.h>
 
+static BOOL real_class_is(HWND window,const WCHAR *expected)
+{
+    WCHAR real[64];
+    return RealGetWindowClassW(window,real,ARRAYSIZE(real)) && !lstrcmpiW(real,expected);
+}
+
 BOOL style_control_native_superclass(HWND window,const WCHAR *expected)
 {
-    WCHAR registered[64],real[64];
+    WCHAR registered[64];
     return GetClassNameW(window,registered,ARRAYSIZE(registered)) && lstrcmpiW(registered,expected) &&
-        RealGetWindowClassW(window,real,ARRAYSIZE(real)) && !lstrcmpiW(real,expected);
+        real_class_is(window,expected);
+}
+
+BOOL style_control_class_is_named(HWND window,const WCHAR *expected,const WCHAR *registered)
+{
+    WCHAR name[64];
+    if(!lstrcmpiW(expected,WC_TABCONTROLW) || !lstrcmpiW(expected,WC_HEADERW) ||
+       !lstrcmpiW(expected,WC_TREEVIEWW) || !lstrcmpiW(expected,PROGRESS_CLASSW) ||
+       !lstrcmpiW(expected,TRACKBAR_CLASSW) || !lstrcmpiW(expected,UPDOWN_CLASSW))
+        return style_control_protocol_is(window,expected);
+    if(!registered && GetClassNameW(window,name,ARRAYSIZE(name)))registered=name;
+    if(registered && !lstrcmpiW(registered,expected))return TRUE;
+    if(registered && (!lstrcmpiW(expected,L"BUTTON") || !lstrcmpiW(expected,L"EDIT") ||
+       !lstrcmpiW(expected,L"STATIC") || !lstrcmpiW(expected,L"COMBOBOX") ||
+       !lstrcmpiW(expected,L"LISTBOX") || !lstrcmpiW(expected,L"SCROLLBAR")) &&
+       real_class_is(window,expected))return TRUE;
+    if(!lstrcmpiW(expected,L"BUTTON") &&
+       (style_control_vb_button(window) || style_control_vb_frame(window)))return TRUE;
+    if(!lstrcmpiW(expected,L"COMBOBOX") && style_control_vb_combo(window))return TRUE;
+    if(!lstrcmpiW(expected,L"LISTBOX") && style_control_vb_list(window))return TRUE;
+    if(!lstrcmpiW(expected,L"SCROLLBAR") && style_control_vb_scroll(window))return TRUE;
+    if(!lstrcmpiW(expected,L"EDIT") && style_control_vb_edit(window))return TRUE;
+    return style_control_protocol_is(window,expected);
+}
+
+BOOL style_control_class_is(HWND window,const WCHAR *expected)
+{
+    return style_control_class_is_named(window,expected,NULL);
 }
 
 BOOL style_control_vcl_plain_combo(HWND w,HWND parent)

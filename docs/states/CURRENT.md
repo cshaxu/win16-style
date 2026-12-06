@@ -202,6 +202,27 @@ Terminal 判断已共用，双位宽正式包发布并复核。见 [S2 交付记
 M0 T37 S3 已完成窗口消息短路。双位宽构建、窗口回归和同批正式包
 验证通过。见 [S3 交付记录](../history/M0-T37-S3-frame-dispatch.md)。
 
+## M0 T37 S4 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | Continuation |
+| Admission And Approval | 用户授权按 T37 S1 审计继续修复并向 main 提交推送。 |
+| Objective | 集中原生控件身份分类，复用同一次识别中已读取的注册类名。 |
+| Non-goals | 不引入跨消息缓存，不扩大控件支持范围，不改接入或绘制协议。 |
+| Reference Baseline | T37 S3 收口 6d3b77db。 |
+| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)中的控件身份与短路条目。 |
+| Files And ABI Surface | application/control 中的分类与调用方及相应测试；不改变 DLL 导出。 |
+| Applicable Rules | 架构、编码、交付与执行卫生，C17 和双位宽 MinGW Ninja ccache。 |
+| Verification | 双宽控件协议、VB5/VB6 身份回归；干净构建、双处发布和实包聚焦回归。 |
+| Expected Markers | 样本识别、原生超类、VB 别名及错误模块负例通过；七件同摘要。 |
+| Asset Needs | 沿用七件正式包与已有主题和资源声明。 |
+| Reporting Requirements | 记录省去的查询、保留的动态身份验证、双宽与远端实证。 |
+| Stop Conditions | 分类、包测试或摘要失败时保留证据并定位；不记为通过。 |
+| Exit Criteria | 生产调用方复用类名，相关回归通过，验证发布、远端与临时产物清理。 |
+| Original Owner Request | 按审计开始修复，并自行设定目标执行。 |
+| Similar-Issue Sweep | 检查所有分类入口、超类查询、已有类名的生产调用方及同步消息后的重新查询。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
@@ -224,8 +245,8 @@ M0 T37 S3 已完成窗口消息短路。双位宽构建、窗口回归和同批�
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
-- Last allocated T37 S: 3
-- Open task: 当前无活动任务包。M0 T37 下一批修复待执行。
+- Last allocated T37 S: 4
+- Open task: M0 T37 S4，双位宽及两处发布已验证，待实际远端复核。见 [S4 交付记录](../history/M0-T37-S4-control-class.md)。
 
 ## Technical Baseline
 

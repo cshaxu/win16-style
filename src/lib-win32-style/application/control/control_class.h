@@ -28,23 +28,9 @@ static inline BOOL style_control_vb_scroll(HWND w)
 {return style_control_vb_class(w,L"ThunderRT6HScrollBar") || style_control_vb_class(w,L"ThunderRT6VScrollBar") || style_control_vb5_class(w,L"ThunderRT5HScrollBar") || style_control_vb5_class(w,L"ThunderRT5VScrollBar");}
 static inline BOOL style_control_vb_button(HWND w)
 {return style_control_vb_class(w,L"ThunderRT6CommandButton") || style_control_vb5_class(w,L"ThunderRT5CommandButton") || style_control_vb_checkbox(w) || style_control_vb_option(w);}
-static inline BOOL style_control_class_is(HWND w,const WCHAR *expected)
-{
-    WCHAR name[64];
-    if(!lstrcmpiW(expected,L"SysTabControl32") || !lstrcmpiW(expected,L"SysHeader32") || !lstrcmpiW(expected,L"SysTreeView32") || !lstrcmpiW(expected,L"msctls_progress32") || !lstrcmpiW(expected,L"msctls_trackbar32") || !lstrcmpiW(expected,L"msctls_updown32"))
-        return style_control_protocol_is(w,expected);
-    if(GetClassNameW(w,name,ARRAYSIZE(name)) && !lstrcmpiW(name,expected))return TRUE;
-    if((!lstrcmpiW(expected,L"BUTTON") || !lstrcmpiW(expected,L"EDIT") ||
-        !lstrcmpiW(expected,L"STATIC") || !lstrcmpiW(expected,L"COMBOBOX") ||
-        !lstrcmpiW(expected,L"LISTBOX") || !lstrcmpiW(expected,L"SCROLLBAR")) &&
-        style_control_native_superclass(w,expected))return TRUE;
-    if(!lstrcmpiW(expected,L"BUTTON") && (style_control_vb_button(w) || (style_control_vb_class(w,L"ThunderRT6Frame") || style_control_vb5_class(w,L"ThunderRT5Frame"))))return TRUE;
-    if(!lstrcmpiW(expected,L"COMBOBOX") && style_control_vb_combo(w))return TRUE;
-    if(!lstrcmpiW(expected,L"LISTBOX") && style_control_vb_list(w))return TRUE;
-    if(!lstrcmpiW(expected,L"SCROLLBAR") && style_control_vb_scroll(w))return TRUE;
-    if(!lstrcmpiW(expected,L"EDIT"))return style_control_vb_class(w,L"ThunderRT6TextBox") || style_control_vb5_class(w,L"ThunderRT5TextBox") || style_control_protocol_is(w,expected);
-    return style_control_protocol_is(w,expected);
-}
+BOOL style_control_class_is(HWND,const WCHAR *expected);
+/* registered is sampled from this window in the current call. */
+BOOL style_control_class_is_named(HWND,const WCHAR *expected,const WCHAR *registered);
 static inline BOOL style_control_is_static(HWND w){return style_control_class_is(w,L"STATIC");}
 static inline BOOL style_control_is_edit(HWND w){return style_control_class_is(w,L"EDIT");}
 static inline BOOL style_control_is_combo(HWND w){return style_control_class_is(w,L"COMBOBOX");}
