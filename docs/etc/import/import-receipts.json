@@ -1400,7 +1400,7 @@
       "path": "src/ntw16s-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "8469ee1506ac6b3e79240fdf6d9d327c227c86147c3f63a6d5b974c4c88c0a55",
+      "sha256": "30127cb8c5e5e7c7f4f8d7225faf950e1a2a59c684a4e0b18819b59390d55d0c",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T6 S2 restores original resource descriptions and embeds original provenance as RCDATA5; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL TEdit/TListBox wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored, repository MIT"
@@ -1544,7 +1544,7 @@
       "path": "src/run16s-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "f9ac99fea25b50cffa88925d0f16a7be25949f9b1cdd32f933ac8d6f8d2be580",
+      "sha256": "50629eff789dcd831f6a2ddd59d558ca425cd00e540f4f4d6c328e53f0c20479",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored adaptation, repository MIT; no source service/RPC implementation imported"
@@ -1760,7 +1760,7 @@
       "path": "src/demo-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "561d97c29c7333db00f5efa474b8112187d3c3cee3b69e7af6903af345f4407e",
+      "sha256": "3a64017cc939a318ae5e1993f1e4fc77ff336949e1533f2fc7b67315c4ab4d7b",
       "disposition": "authored",
       "review": "T5 S1 native sample selection and removal of all style consumption; docs/history/M0-T5-S1-demo.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored source per frozen W16Style README; no third-party artwork"
@@ -5675,7 +5675,7 @@
       "path": "src/run16s-exe/explorer.c",
       "source": null,
       "source_blob": null,
-      "sha256": "077c539bc340c375bbf06713295aebe30de2dc57b67fc5716e2bb534a6145b3d",
+      "sha256": "a5a7baac7686bf7d950a4be15ee0e476747165ac3c6b68b1e15e65f8c27903c7",
       "disposition": "authored",
       "review": "T23 S3 Explorer target discovery and window-thread attachment; project-authored; mapped-file identity prevents reusing a renamed old image; T23 S4 console and Terminal window adaptation and native tests",
       "notice": "Project-authored, repository MIT"
@@ -5684,7 +5684,7 @@
       "path": "src/run16s-exe/explorer.h",
       "source": null,
       "source_blob": null,
-      "sha256": "7dcd5967a4283baca8fd037e406deab5e842dedf06527115e88332fb33a435ca",
+      "sha256": "d0c34570d86a82e9b9f429c50322f26643c384724cd269fdbdc94931edf40c6f",
       "disposition": "authored",
       "review": "T23 S3 Explorer target discovery and window-thread attachment; project-authored; T23 S4 console and Terminal window adaptation and native tests",
       "notice": "Project-authored, repository MIT"
@@ -5693,7 +5693,7 @@
       "path": "tests/run16s-exe/explorer_selection.c",
       "source": null,
       "source_blob": null,
-      "sha256": "115616f1ca3090f6bba3792ff2bfeacaa4f5eef5ab024d6a3c27948c8656c9ef",
+      "sha256": "852ac778d138481614037f21664fd1be1809339f12bf2dde306d24e2a92bf3f9",
       "disposition": "authored",
       "review": "T23 S4 console and Terminal window adaptation and native tests; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
       "notice": "Project-authored C implementation; repository MIT"
@@ -5702,7 +5702,7 @@
       "path": "src/run16s-exe/console_host.c",
       "source": null,
       "source_blob": null,
-      "sha256": "93f2a38fa9f9e9829f6b4695386a1b2fe77111b7964c267ce7fa21f1e2239bfa",
+      "sha256": "f155642729f466adeeb12d932e6eeee515f859277bf9b42bbc58d8ca1759bbcb",
       "disposition": "authored",
       "review": "T23 S4 console and Terminal window adaptation and native tests; T23 S4 P3 inherited classic console identity and regression; T24 S1 share target module loading and ownership",
       "notice": "Project-authored C implementation; repository MIT"
@@ -5720,7 +5720,7 @@
       "path": "src/run16s-exe/window_target.c",
       "source": null,
       "source_blob": null,
-      "sha256": "6bad8dc3122ce04f0add166135478f2b47179d5eecd5efea42c0a7490df83d59",
+      "sha256": "56ddd1af9cc64142f103421fdeb392e1af74a5a73efa4f5b535c5f414b7fd672",
       "disposition": "authored",
       "review": "T23 S4 console and Terminal window adaptation and native tests; T24 S1 share target module loading and ownership; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
       "notice": "Project-authored C implementation; repository MIT"
@@ -5729,7 +5729,7 @@
       "path": "src/run16s-exe/window_target.h",
       "source": null,
       "source_blob": null,
-      "sha256": "13e3f3f4d0297240b83d27ec99ffbcc3b583af371a2e9e7c16723f564deb4e6d",
+      "sha256": "8b48f69d5b68c1acd2262ab60ec192d88a3b3c171d46e1a35a5a1718995fcca3",
       "disposition": "authored",
       "review": "T23 S4 console and Terminal window adaptation and native tests; T24 S1 share target module loading and ownership",
       "notice": "Project-authored C implementation; repository MIT"
@@ -6071,7 +6071,7 @@
       "path": "src/ntw2ks-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "d0095c6e6f5e6f53b69be17700a028cf5a7d171d7fdd039db1f1d29c393f9129",
+      "sha256": "ec085b435673236a4cd35da3e44d2cd11a4f3fa98cac167a234e13e3536bb074",
       "disposition": "authored",
       "review": "M0 T25 S1: experimental Windows 2000 integration and native probes; T27 product build version; T28 S1 Win2000 UWP exterior and verification; T28 S3 preview the Windows 2000 General print sheet",
       "notice": "Project-authored source; no imported Windows 2000 code or artwork"
@@ -6134,7 +6134,7 @@
       "path": "src/ntwshk-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "158fc3bb997175b8c40655c53f181969565c752491e2d85caab677313ea1568c",
+      "sha256": "65924f95c4725405ac758b32456155d49536df5ddd168e3d2264634258f99e97",
       "disposition": "authored",
       "review": "T25 S2 shared runtime and native verification; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored; no imported artwork"
@@ -7952,7 +7952,7 @@
       "path": "src/lib-win32-style/access/global/trace.c",
       "source": null,
       "source_blob": null,
-      "sha256": "a52251ec7766045304873ceb81705efc4c7df8d6d8cbdbe8ba811394c56a6c36",
+      "sha256": "d466cfd9cd009c8f6107ba1bbd1664f829fe4bd24e1f2fe026e2d8ab64aee898",
       "disposition": "authored",
       "review": "T26 S6 extract/integrate existing global lifecycle with generic callbacks/configuration; native independent and product tests; see M0-T26-S6-global.md",
       "notice": "Project-authored C; no imported artwork or external runtime dependency"
@@ -10463,9 +10463,27 @@
       "path": "src/lib-win32-style/appearance/msstyles/classic_theme.c",
       "source": null,
       "source_blob": null,
-      "sha256": "d0fe34418c874b52e2d608a30fb309a826f8b00d30ed5949e3218eddf936228b",
+      "sha256": "6703b865c6c0ff89fbd031e73d5a5c0d5efdcee0f08939630d7e3221f3ca7c90",
       "disposition": "authored",
       "review": "T29 S4 typed classic theme loading and renderer data witness",
+      "notice": "Project-authored; no imported source or resources"
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/classic_theme_reader.c",
+      "source": null,
+      "source_blob": null,
+      "sha256": "35941a181f6299a1dc46cbf4ad4a2a6a20a611f7dfd157fc9474ac7281078299",
+      "disposition": "authored",
+      "review": "T37 S2 separates theme resource loading from selection",
+      "notice": "Project-authored; no imported source or resources"
+    },
+    {
+      "path": "src/lib-win32-style/appearance/msstyles/classic_theme_reader.h",
+      "source": null,
+      "source_blob": null,
+      "sha256": "9d8c6abe376dea1afa68c3b1063b7c6b26b79059c81b78a3f0a6a846fcb2438b",
+      "disposition": "authored",
+      "review": "T37 S2 separates theme resource loading from selection",
       "notice": "Project-authored; no imported source or resources"
     },
     {

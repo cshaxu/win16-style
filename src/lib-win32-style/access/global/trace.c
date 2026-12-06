@@ -22,7 +22,7 @@ DWORD style_global_trace_stop_peer(const WCHAR *prefix,HANDLE process,DWORD pid)
     DWORD high=0,low=0;
     if(!prefix || !*prefix || !process || !pid || GetProcessId(process)!=pid || WaitForSingleObject(process,0)!=WAIT_OBJECT_0)return ERROR_INVALID_PARAMETER;
     if(!win32_process_global_birth(process,&low,&high))return GetLastError();
-    if(!pid || swprintf(name,ARRAYSIZE(name),L"%ls%lu-%08lx%08lx",prefix,pid,high,low)<0)return ERROR_INVALID_PARAMETER;
+    if(swprintf(name,ARRAYSIZE(name),L"%ls%lu-%08lx%08lx",prefix,pid,high,low)<0)return ERROR_INVALID_PARAMETER;
     return win32_process_global_trace_stop_peer(process,pid,name);
 }
 static BOOL parse(const WCHAR *name,DWORD *pid,DWORD *high,DWORD *low,void *context)

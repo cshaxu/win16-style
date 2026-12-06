@@ -196,6 +196,29 @@ M0 T36 S5 已完成后续 v4 兼容范围验证与终审，T36 按已验证范�
 M0 T37 S1 已完成全组件静态质量审计。冻结生产树 674 个文件，记录文件职责、同步调用、
 回调、异步边界、短路和兼容分支，以及后续变更的验证要求。见 [S1 审计台账](../history/M0-T37-S1-quality-audit.md)。
 
+## M0 T37 S2 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | Continuation |
+| Admission And Approval | 用户批准继续执行 S1 后续修复。 |
+| Objective | 分离主题读取与选择职责，消除已证实的重复路由和判断。 |
+| Non-goals | 异步时序改造，兼容覆盖扩大及未量测的性能优化。 |
+| Reference Baseline | f7cfcd39，S1 静态审计。 |
+| Candidate Proposal | [S1 修复依据](../history/M0-T37-S1-quality-audit.md)。 |
+| Files And ABI Surface | MSStyles 内部读入和选择，启动器目标判断，冗余条件。公开 ABI 不变。 |
+| Applicable Rules | M0，C17 双位宽，七件同批发布。 |
+| Verification | 双宽主题解析和主题配置文件用例，启动器与正式包聚焦回归。 |
+| Expected Markers | 读取与选择分离，Terminal 检测统一，主题与启动行为维持基线。 |
+| Asset Needs | 现有正式主题与原版 Luna、Vista、Win7 样本。 |
+| Reporting Requirements | 记录构建与版本、实际验证、剩余修复边界。 |
+| Stop Conditions | 发布前先定位编译或回归失败。 |
+| Exit Criteria | 构建、发布、实包验证和远端复核完成。 |
+| Original Owner Request | 开始执行 T37 审计发现的修复工作。 |
+| Similar-Issue Sweep | 同类映像名判断、主题装载和选择调用点。 |
+
+S2 P1 的双位宽发布与聚焦回归见 [交付记录](../history/M0-T37-S2-quality-fixes.md)。
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
@@ -218,8 +241,8 @@ M0 T37 S1 已完成全组件静态质量审计。冻结生产树 674 个文件�
 - Last allocated T34 S: 1
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
-- Last allocated T37 S: 1
-- Open task: 当前无活动任务包。M0 T37 S1 审计完成。
+- Last allocated T37 S: 2
+- Open task: M0 T37 S2 首批质量修复。
 
 ## Technical Baseline
 

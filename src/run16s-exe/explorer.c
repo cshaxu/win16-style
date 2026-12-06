@@ -42,11 +42,6 @@ BOOL run16s_explorer_default(PCWSTR image,PCWSTR arguments)
     if(!length || length+14>=ARRAYSIZE(windows))return FALSE;
     wcscpy(windows+length,L"\\explorer.exe");return !_wcsicmp(image,windows);
 }
-BOOL run16s_terminal_image(PCWSTR image)
-{
-    const WCHAR *base=image?wcsrchr(image,L'\\'):NULL;
-    return base && !_wcsicmp(base+1,L"WindowsTerminal.exe");
-}
 static DWORD snapshot_collect(run16s_explorer_snapshot *s)
 {
     SetLastError(ERROR_SUCCESS);

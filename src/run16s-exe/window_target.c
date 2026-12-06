@@ -31,3 +31,9 @@ DWORD run16s_window_attach(HWND window,DWORD expected_pid,DWORD expected_thread,
         NTW16S_WINDOW_THREAD_ATTACH|((WPARAM)selected_profile<<NTW16S_WINDOW_THREAD_PROFILE_SHIFT),(LPARAM)window,3000);
     FreeLibrary(module);return error;
 }
+
+BOOL run16s_terminal_image(PCWSTR image)
+{
+    const WCHAR *base=image?wcsrchr(image,L'\\'):NULL;
+    return base && !_wcsicmp(base+1,L"WindowsTerminal.exe");
+}

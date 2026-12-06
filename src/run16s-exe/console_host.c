@@ -40,8 +40,7 @@ DWORD run16s_console_host_attach_current(PCWSTR directory,unsigned hosts)
     WCHAR image[32768];DWORD length=ARRAYSIZE(image);
     DWORD image_error=query_process_image(process,image,&length);
     if(image_error){CloseHandle(process);return image_error;}
-    WCHAR *base=wcsrchr(image,L'\\');
-    if(!base || _wcsicmp(base+1,L"WindowsTerminal.exe") ||
+    if(!run16s_terminal_image(image) ||
        WaitForSingleObject(process,0)!=WAIT_TIMEOUT || GetAncestor(console,GA_ROOTOWNER)!=root){
         CloseHandle(process);return ERROR_NOT_FOUND;
     }

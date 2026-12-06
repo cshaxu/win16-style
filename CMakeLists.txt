@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(win16_style VERSION 0.36.0 LANGUAGES C RC)
+project(win16_style VERSION 0.37.0 LANGUAGES C RC)
 if(NOT MINGW OR NOT CMAKE_C_COMPILER_ID STREQUAL "GNU")
   message(FATAL_ERROR "The product profile requires native MinGW-w64 GCC C17")
 endif()
@@ -292,7 +292,9 @@ add_library(style-dialog-native STATIC
   src/lib-win32-style/application/dialog/print_shell.c
   src/lib-win32-style/application/dialog/print_directory.c)
 target_link_libraries(style-dialog-native PUBLIC style-dialog-common style-window comctl32 winspool activeds adsiid oleaut32)
-set(classic_theme_source src/lib-win32-style/appearance/msstyles/classic_theme.c)
+set(classic_theme_source
+  src/lib-win32-style/appearance/msstyles/classic_theme.c
+  src/lib-win32-style/appearance/msstyles/classic_theme_reader.c)
 add_library(style-msstyles STATIC
   src/lib-win32-style/appearance/msstyles/classic_style.c
   ${classic_theme_source}

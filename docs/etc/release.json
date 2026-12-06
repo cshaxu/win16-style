@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T36 S4 P7",
-  "stage": "center text and icon vertically on maximized Aero captions",
-  "version": "0.36.0.0",
-  "version_contract": "M0 T36",
+  "delivery": "M0 T37 S2 P1",
+  "stage": "Separate theme resource reading and selection",
+  "version": "0.37.0.0",
+  "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T36 S4 P7 29b1ebb3",
-  "source_snapshot_sha256": "8aadb4ac056eb671bfa74be32ca0f22f6458f88c5fbd14ebd9d98fab0a89a76c",
+  "source_snapshot_sha256": "eceefd82cdc1e954faa092740a86219f309257ca305a62d2a3c325dedfbd6e48",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
-      "version": "M0 T36",
-      "sha256": "3675388416804bfe78f16e78d0c21ff62cbb421bbad6eac70c6c8b230173c531",
+      "version": "M0 T37",
+      "sha256": "721ae953f07e44ad1c3e79b33f6cafba30a8278309c05c4ab792eca66a1c2a62",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -26,8 +26,8 @@
     },
     "ntwshk32.dll": {
       "architecture": "x86",
-      "version": "M0 T36",
-      "sha256": "fedda39d904e106a5ee937e3657bcb6d56b97f43c1c2406549c97215582a79e0",
+      "version": "M0 T37",
+      "sha256": "6f2009b891535e21284e140a5bd20e092c829a93d9649cc227f168d6cc5dc7d5",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -55,8 +55,8 @@
     },
     "ntwshk64.dll": {
       "architecture": "x64",
-      "version": "M0 T36",
-      "sha256": "37736dec97d36f33d2f2c17f071fb5415636ca61c9ef20a4d9789e5bfdfee69a",
+      "version": "M0 T37",
+      "sha256": "543309a1165e34801a95ca68d8c681ed01401e387fdc4b41cf28fc8038953342",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,7 +106,7 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 13,
+    "passed": 14,
     "selected_cases": [
       "win2k-paint-x86",
       "win2k-paint-x64",
@@ -120,26 +120,18 @@
       "demo-pair",
       "cli",
       "automatic",
-      "propagation"
+      "propagation",
+      "console-host-errors"
     ],
     "skipped": [],
     "supplemental_native": {
-      "renderer_bitmap_runs": 2,
-      "incremental_maximized_aero_caption_dpi": 144,
-      "published_live_aero_screen_capture": "skipped: Screen-saver input desktop"
+      "dual_width_original_theme_readback": 6
     },
-    "manual_visual_acceptance": "passed by owner",
-    "limitations": [
-      "Vista's source Aero theme uses a static maximized caption. Win7's explicitly transparent theme uses live caption glass.",
-      "Modern hosts, cross-monitor dragging and native Vista/Win7 compositor pixel equality remain unverified."
-    ]
+    "manual_visual_acceptance": "not requested for this structural change"
   },
-  "evidence": "../history/M0-T36-S4-aero-glass.md",
+  "evidence": "../history/M0-T37-S2-quality-fixes.md",
   "build": {
-    "command": "Build-Package on scoped T36 clean snapshot",
-    "toolchain": "C17, MinGW GCC 16.1.0, Ninja, ccache",
-    "cache_hits": 1939,
-    "cache_misses": 177,
-    "cache_scope": "Isolated seeded cache."
+    "command": "Build-Package on scoped T37 snapshot",
+    "toolchain": "C17, MinGW GCC, Ninja, ccache"
   }
 }
