@@ -114,9 +114,9 @@ static int frame_shift(HWND window,BOOL horizontal)
     return frame->theme.sprites.border?difference:max(0,difference);
 }
 
-static void offset_menu(HWND window,RECT *rect)
+static POINT menu_offset(HWND window)
 {
-    OffsetRect(rect,-frame_shift(window,TRUE),-menu_shift(window)-frame_shift(window,FALSE));
+    return (POINT){-frame_shift(window,TRUE),-menu_shift(window)-frame_shift(window,FALSE)};
 }
 
 static style_menu_bar_inclusion compact_item(void *context,const MENUITEMINFOW *item,UINT *flags)
@@ -136,8 +136,9 @@ static int menu_item_at(HWND window,POINT point,RECT *bounds)
     if(!GetMenu(window) || !compact_enabled(window))return -1;
     style_menu_bar_snapshot bar;if(!menu_snapshot(window,&bar))return -1;
     int found=-1;
+    POINT offset=menu_offset(window);
     for(UINT i=0;i<bar.count;++i){
-        RECT r=bar.rects[i];offset_menu(window,&r);
+        RECT r=bar.rects[i];OffsetRect(&r,offset.x,offset.y);
         if(PtInRect(&r,point)){if(bounds)*bounds=r;found=(int)bar.items[i].position;break;}
     }
     style_menu_bar_free(&bar);return found;
@@ -147,14 +148,16 @@ static BOOL menu_bar_at(HWND window,POINT point)
 {
     MENUBARINFO bar={.cbSize=sizeof(bar)};
     if(!GetMenu(window) || !compact_enabled(window) || !GetMenuBarInfo(window,OBJID_MENU,0,&bar))return FALSE;
-    offset_menu(window,&bar.rcBar);return PtInRect(&bar.rcBar,point);
+    POINT offset=menu_offset(window);
+    OffsetRect(&bar.rcBar,offset.x,offset.y);return PtInRect(&bar.rcBar,point);
 }
 
 static void paint_menu(HWND window,HDC dc,const RECT *outer)
 {
     HMENU menu=GetMenu(window);MENUBARINFO bar={.cbSize=sizeof(bar)};
     if(!menu || !compact_enabled(window) || !GetMenuBarInfo(window,OBJID_MENU,0,&bar))return;
-    RECT area=bar.rcBar;offset_menu(window,&area);OffsetRect(&area,-outer->left,-outer->top);
+    POINT offset=menu_offset(window);
+    RECT area=bar.rcBar;OffsetRect(&area,offset.x-outer->left,offset.y-outer->top);
     POINT client={0,0};RECT client_rect;
     frame_window *frame=frame_state(window);
     BOOL framed=frame && frame->theme.sprites.border;
@@ -180,9 +183,10 @@ static void paint_menu(HWND window,HDC dc,const RECT *outer)
         style_menu_bar_snapshot snapshot;
         int selected=frame?frame->menu.bar.highlighted:-1;BOOL inactive=!frame || !frame->native.active;
         if(menu_snapshot(window,&snapshot)){
+            offset=menu_offset(window);
             for(UINT i=0;i<snapshot.count;++i){
                 const style_menu_bar_item *item=&snapshot.items[i];RECT r=snapshot.rects[i];
-                offset_menu(window,&r);OffsetRect(&r,-outer->left,-outer->top);
+                OffsetRect(&r,offset.x-outer->left,offset.y-outer->top);
                 BOOL highlighted=selected==(int)item->position;
                 if(highlighted){HBRUSH active=CreateSolidBrush(colors.selection);if(active){FillRect(dc,&r,active);DeleteObject(active);}}
                 BOOL disabled=inactive || (item->state&MFS_DISABLED);
@@ -203,36 +207,6 @@ static void repaint_menu(HWND window)
     RECT outer;if(!GetWindowRect(window,&outer))return;
     HDC dc=GetWindowDC(window);if(!dc)return;
     paint_menu(window,dc,&outer);ReleaseDC(window,dc);
-}
-
-static BOOL sprite_caption_buttons(HWND window,const style_frame_sprites *sprites,
-    const RECT *caption,const BOOL present[STYLE_NATIVE_CAPTION_BUTTONS],UINT dpi,
-    RECT bounds[STYLE_NATIVE_CAPTION_BUTTONS])
-{
-    RECT outer;
-    if(!GetWindowRect(window,&outer))return FALSE;
-    RECT extent={max(outer.left,caption->left),outer.top,outer.right,min(caption->bottom,outer.bottom)};
-    int edge_x=GetSystemMetricsForDpi(SM_CXEDGE,dpi);
-    int edge_y=GetSystemMetricsForDpi(SM_CYEDGE,dpi);
-    /* The v3 caption inset uses the window frame, not the bitmap width. */
-    int frame=MulDiv((GetWindowLongPtrW(window,GWL_STYLE)&WS_THICKFRAME)?4:3,(int)dpi,96);
-    BOOL measured=sprites->button_height!=0;
-    BOOL maximized=measured && IsZoomed(window);
-    LONG edge=maximized?min(outer.right,caption->right):outer.right;
-    LONG right=edge-(measured?MulDiv((int)sprites->right_inset,(int)dpi,96):frame+edge_x);
-    LONG top=measured?(maximized?max(outer.top,caption->top):outer.top)+MulDiv((int)sprites->button_top,(int)dpi,96):
-        outer.top+frame+edge_y;
-    for(unsigned i=STYLE_NATIVE_CAPTION_BUTTONS;i>0;--i){
-        if(!present[i-1])continue;
-        const style_dib_strip *face=&sprites->buttons[CLASSIC_BUTTON_MINIMIZE+i-1].face;
-        if(!face->bits)return FALSE;
-        unsigned role=CLASSIC_BUTTON_MINIMIZE+i-1;
-        LONG left=right-MulDiv((int)(measured?sprites->button_width[role]:face->width),(int)dpi,96);
-        RECT button={left,top,right,top+MulDiv((int)(measured?sprites->button_height:face->height),(int)dpi,96)};
-        IntersectRect(&bounds[i-1],&button,&extent);
-        right=left-(measured?0:edge_x);
-    }
-    return TRUE;
 }
 
 /* TITLEBARINFOEX uses the same order as the shared roles, starting at index 1. */
@@ -259,9 +233,16 @@ static void classic_buttons(HWND window,const frame_window *frame,TITLEBARINFOEX
         SetRectEmpty(&info->rgrect[CLASSIC_BUTTON_SYSTEM]);
         info->rgstate[CLASSIC_BUTTON_SYSTEM]|=STATE_SYSTEM_INVISIBLE;
     }
-    BOOL sprites=frame->theme.sprite_resources && !tool && !synthetic &&
-        (!IsZoomed(window) || frame->theme.sprites.button_height) &&
-        sprite_caption_buttons(window,&frame->theme.sprites,&info->rcTitleBar,present,dpi,bounds);
+    BOOL sprites=FALSE;
+    if(frame->theme.sprite_resources && !tool && !synthetic){
+        BOOL maximized=IsZoomed(window);
+        RECT outer;
+        if((!maximized || frame->theme.sprites.button_height) && GetWindowRect(window,&outer)){
+            BOOL sizeable=(GetWindowLongPtrW(window,GWL_STYLE)&WS_THICKFRAME)!=0;
+            sprites=style_native_caption_sprite_buttons(&frame->theme.sprites,outer,&info->rcTitleBar,
+                present,dpi,sizeable,maximized,bounds);
+        }
+    }
     if(sprites || style_native_caption_buttons_with_system(&info->rcTitleBar,dpi,tool,present,
         &frame->theme.title_buttons,&frame->theme.caption_metrics,bounds,synthetic?&system:NULL)){
         if(!IsRectEmpty(&system)){
@@ -624,7 +605,8 @@ static void paint_message(HWND window,void *context,HDC target)
 static BOOL bar_read(const style_menu_bar_target *target,style_menu_bar_snapshot *bar)
 {
     if(!GetMenu(target->window) || !compact_enabled(target->window) || !menu_snapshot(target->window,bar))return FALSE;
-    for(UINT i=0;i<bar->count;++i)offset_menu(target->window,&bar->rects[i]);
+    POINT offset=menu_offset(target->window);
+    for(UINT i=0;i<bar->count;++i)OffsetRect(&bar->rects[i],offset.x,offset.y);
     return TRUE;
 }
 static int bar_hit(const style_menu_bar_target *target,POINT point)

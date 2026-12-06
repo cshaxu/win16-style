@@ -43,6 +43,34 @@ BOOL style_native_caption_buttons_with_system(const RECT *title,UINT dpi,BOOL to
     return TRUE;
 }
 
+BOOL style_native_caption_sprite_buttons(const style_frame_sprites *sprites,RECT outer,
+    const RECT *caption,const BOOL present[STYLE_NATIVE_CAPTION_BUTTONS],UINT dpi,
+    BOOL sizeable,BOOL maximized,RECT bounds[STYLE_NATIVE_CAPTION_BUTTONS])
+{
+    RECT extent={max(outer.left,caption->left),outer.top,outer.right,min(caption->bottom,outer.bottom)};
+    int edge_x=GetSystemMetricsForDpi(SM_CXEDGE,dpi);
+    int edge_y=GetSystemMetricsForDpi(SM_CYEDGE,dpi);
+    /* The v3 caption inset uses the window frame, not the bitmap width. */
+    int frame=MulDiv(sizeable?4:3,(int)dpi,96);
+    BOOL measured=sprites->button_height!=0;
+    maximized=measured && maximized;
+    LONG edge=maximized?min(outer.right,caption->right):outer.right;
+    LONG right=edge-(measured?MulDiv((int)sprites->right_inset,(int)dpi,96):frame+edge_x);
+    LONG top=measured?(maximized?max(outer.top,caption->top):outer.top)+MulDiv((int)sprites->button_top,(int)dpi,96):
+        outer.top+frame+edge_y;
+    for(unsigned i=STYLE_NATIVE_CAPTION_BUTTONS;i>0;--i){
+        if(!present[i-1])continue;
+        const style_dib_strip *face=&sprites->buttons[CLASSIC_BUTTON_MINIMIZE+i-1].face;
+        if(!face->bits)return FALSE;
+        unsigned role=CLASSIC_BUTTON_MINIMIZE+i-1;
+        LONG left=right-MulDiv((int)(measured?sprites->button_width[role]:face->width),(int)dpi,96);
+        RECT button={left,top,right,top+MulDiv((int)(measured?sprites->button_height:face->height),(int)dpi,96)};
+        IntersectRect(&bounds[i-1],&button,&extent);
+        right=left-(measured?0:edge_x);
+    }
+    return TRUE;
+}
+
 unsigned style_native_caption_left_buttons(const classic_button_group *group)
 {
     unsigned left=0;

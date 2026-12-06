@@ -29,6 +29,9 @@ void style_native_frame_border_paint(HDC,RECT,int,const style_border_presentatio
 BOOL style_native_caption_buttons_with_system(const RECT *title,UINT dpi,BOOL tool,
     const BOOL present[4],const classic_button_group *group,const classic_caption_metrics *metrics,
     RECT bounds[4],RECT *system);
+BOOL style_native_caption_sprite_buttons(const style_frame_sprites *sprites,RECT outer,
+    const RECT *caption,const BOOL present[STYLE_NATIVE_CAPTION_BUTTONS],UINT dpi,
+    BOOL sizeable,BOOL maximized,RECT bounds[STYLE_NATIVE_CAPTION_BUTTONS]);
 unsigned style_native_caption_left_buttons(const classic_button_group *group);
 BOOL style_native_caption_system_side(const classic_button_group *group,BOOL *on_right);
 void style_native_caption_render(HDC dc,const style_native_caption_layout *layout,PCWSTR title,HICON icon,

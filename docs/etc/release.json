@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S5 P1",
-  "stage": "Skip repeated Aero glass blur on unchanged samples",
+  "delivery": "M0 T37 S6 P1",
+  "stage": "Reuse menu offsets and consolidate native caption geometry",
   "version": "0.37.0.0",
   "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S5 P1 fbb04899",
-  "source_snapshot_sha256": "e858703a1f3543c9f1484f8a1161cd3452f9cfc9b4fe10de58cc8e6d3a098b4e",
+  "source_snapshot_sha256": "3521c9a233f1d7dc9b5af9abc042b182630422199464fd7acd66653664791ef1",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "9d42cf590a17f373332c5c9f82abfe81de50ecd5ba2f5449e037b7dd1c5789fc",
+      "sha256": "0e45486728b26fcb854530ed7109c192aa2db89589d17bed527aeb221d28fcb6",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T37",
-      "sha256": "3c0136b7ad95a5f7db70e64f4895846100cb1989321353d7a4ed60ef8f5f59ca",
+      "sha256": "dd9f0dd382dfe1cbd155e44e6bc0ee4b405018e6d7c6d4cf4f6c07eaed40fc52",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "0bb513f877cdadc1fa46eaabfd8768467646522b058ed885f90ab3cc32f2004c",
+      "sha256": "604a38041d023598ca24201cff78476ffbac46b09f73e6e259e476fe8c751f9e",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,12 +106,14 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 13,
+    "passed": 15,
     "selected_cases": [
       "win2k-paint-x86",
       "win2k-paint-x64",
-      "ntw2ks-control-buttons-startup-x86",
-      "ntw2ks-control-buttons-startup-x64",
+      "ntw2ks-frame-resize-menu-x86",
+      "ntw2ks-frame-resize-menu-x64",
+      "ntw2ks-frame-aware-resize-x86",
+      "ntw2ks-frame-aware-resize-x64",
       "progress-sharing",
       "plan-selection",
       "abi-x86",
@@ -124,14 +126,15 @@
     ],
     "skipped": [],
     "supplemental_native": {
-      "deployed_aero_cases": 5
+      "deployed_luna_aero_cases": 5,
+      "static_aero_cases": 2
     }
   },
-  "evidence": "../history/M0-T37-S5-aero-sample.md",
+  "evidence": "../history/M0-T37-S6-window-geometry.md",
   "build": {
-    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s5-corrected on scoped T37 snapshot",
+    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s6 on scoped T37 snapshot",
     "toolchain": "C17, MinGW GCC, Ninja, ccache",
-    "cache_hits": 2123,
-    "cache_misses": 1
+    "cache_hits": 1948,
+    "cache_misses": 176
   }
 }

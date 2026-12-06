@@ -82,6 +82,57 @@ static BOOL native_fonts(UINT dpi)
     return ok;
 }
 
+static BOOL same_rect(RECT actual, RECT expected)
+{
+    return EqualRect(&actual,&expected);
+}
+
+static BOOL compare_sprite_bounds(void)
+{
+    static const BYTE pixel=0;
+    style_frame_sprites sprites={0};
+    RECT buttons[STYLE_NATIVE_CAPTION_BUTTONS]={0};
+    const BOOL visible[STYLE_NATIVE_CAPTION_BUTTONS]={TRUE,TRUE,FALSE,TRUE};
+    const RECT title={10,20,410,70};
+    const RECT outer={5,15,420,180};
+    for(unsigned role=CLASSIC_BUTTON_MINIMIZE;role<=CLASSIC_BUTTON_CLOSE;++role){
+        sprites.buttons[role].face.bits=&pixel;
+        sprites.buttons[role].face.width=16;
+        sprites.buttons[role].face.height=16;
+        sprites.button_width[role]=20;
+    }
+    for(UINT dpi=96;dpi<=144;dpi+=48){
+        int edge_x=GetSystemMetricsForDpi(SM_CXEDGE,dpi),edge_y=GetSystemMetricsForDpi(SM_CYEDGE,dpi);
+        int border=MulDiv(4,(int)dpi,96),size=MulDiv(16,(int)dpi,96);
+        int right=outer.right-border-edge_x,top=outer.top+border+edge_y;
+        sprites.button_height=0;
+        if(!style_native_caption_sprite_buttons(&sprites,outer,&title,visible,dpi,TRUE,FALSE,buttons) ||
+           !same_rect(buttons[STYLE_NATIVE_CAPTION_CLOSE],(RECT){right-size,top,right,top+size}) ||
+           !same_rect(buttons[STYLE_NATIVE_CAPTION_MAXIMIZE],(RECT){right-2*size-edge_x,top,right-size-edge_x,top+size}) ||
+           !IsRectEmpty(&buttons[STYLE_NATIVE_CAPTION_HELP]))return FALSE;
+
+        sprites.button_height=12;
+        sprites.right_inset=6;
+        sprites.button_top=3;
+        right=title.right-MulDiv(6,(int)dpi,96);
+        top=title.top+MulDiv(3,(int)dpi,96);
+        size=MulDiv(20,(int)dpi,96);
+        int bottom=top+MulDiv(12,(int)dpi,96);
+        if(!style_native_caption_sprite_buttons(&sprites,outer,&title,visible,dpi,TRUE,TRUE,buttons) ||
+           !same_rect(buttons[STYLE_NATIVE_CAPTION_CLOSE],(RECT){right-size,top,right,bottom}) ||
+           !same_rect(buttons[STYLE_NATIVE_CAPTION_MINIMIZE],(RECT){right-3*size,top,right-2*size,bottom}))return FALSE;
+
+        RECT narrow=title;
+        narrow.left=right-3;
+        if(!style_native_caption_sprite_buttons(&sprites,outer,&narrow,visible,dpi,TRUE,TRUE,buttons) ||
+           !same_rect(buttons[STYLE_NATIVE_CAPTION_CLOSE],(RECT){narrow.left,top,right,bottom}) ||
+           !IsRectEmpty(&buttons[STYLE_NATIVE_CAPTION_MINIMIZE]))return FALSE;
+    }
+    sprites.buttons[CLASSIC_BUTTON_CLOSE].face.bits=NULL;
+    if(style_native_caption_sprite_buttons(&sprites,outer,&title,visible,96,FALSE,FALSE,buttons))return FALSE;
+    return TRUE;
+}
+
 int main(void)
 {
     HDC screen=GetDC(NULL),dc=screen?CreateCompatibleDC(screen):NULL;
@@ -113,6 +164,6 @@ int main(void)
     POINT max_point={buttons[STYLE_NATIVE_CAPTION_MAXIMIZE].left,buttons[STYLE_NATIVE_CAPTION_MAXIMIZE].top};
     ok=ok && style_caption_hit(buttons,CLASSIC_BUTTON_MINIMIZE,~0u,max_point)==HTMAXBUTTON;
     SelectObject(dc,previous);DeleteObject(bitmap);DeleteDC(dc);ReleaseDC(NULL,screen);
-    if(!ok || !native_fonts(96) || !native_fonts(144))return 1;
-    puts("WIN2K CAPTION PASS solid gradient text invalid-input native button pixels 96/144/192");return 0;
+    if(!ok || !native_fonts(96) || !native_fonts(144) || !compare_sprite_bounds())return 1;
+    puts("WIN2K CAPTION PASS solid gradient text invalid-input native button pixels 96/144/192; sprite bounds and fallback");return 0;
 }
