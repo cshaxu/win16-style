@@ -199,28 +199,8 @@ M0 T37 S1 已完成全组件静态质量审计。冻结生产树 674 个文件�
 M0 T37 S2 已完成首批质量修复。主题资源读取与主题选择已分离，
 Terminal 判断已共用，双位宽正式包发布并复核。见 [S2 交付记录](../history/M0-T37-S2-quality-fixes.md)。
 
-## M0 T37 S3 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 续行 T37 全组件质量目标。 |
-| Objective | 缩短窗口消息派发的常见路径，避免无关消息扫描菜单。 |
-| Non-goals | 玻璃缓存、合并异步队列及窗口兼容范围扩展。 |
-| Reference Baseline | c9e64cd6，S2 发布经远端复核。 |
-| Candidate Proposal | [S1 审计依据](../history/M0-T37-S1-quality-audit.md)。 |
-| Files And ABI Surface | 公共窗口消息和非客户区处理，无公开 ABI 变动。 |
-| Applicable Rules | M0，C17，双位宽，原生重入与 LastError 契约。 |
-| Verification | 双宽窗口消息、菜单、实例生命周期与正式包聚焦回归。 |
-| Expected Markers | 无关消息跳过窗口菜单查询，相关消息行为一致。 |
-| Asset Needs | 原有 Win16 与 Win2K 主题及既有测试。 |
-| Reporting Requirements | 记录短路条件、重入边界与构建及回归结果。 |
-| Stop Conditions | 定位已支持的菜单和标题路径回归后再交付。 |
-| Exit Criteria | 两宽干净构建、同包发布、验证和远端复核。 |
-| Original Owner Request | 执行 S1 后续结构和短路修复。 |
-| Similar-Issue Sweep | 检查所有原生主题消息过滤调用及同步消息前后。 |
-
-S3 P1 的窗口派发短路已双宽验证。见 [交付记录](../history/M0-T37-S3-frame-dispatch.md)。
+M0 T37 S3 已完成窗口消息短路。双位宽构建、窗口回归和同批正式包
+验证通过。见 [S3 交付记录](../history/M0-T37-S3-frame-dispatch.md)。
 
 ## Identifier State
 
@@ -233,7 +213,7 @@ S3 P1 的窗口派发短路已双宽验证。见 [交付记录](../history/M0-T3
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T37 S2 P1 `a3e824ca`，两处发布、远端七件和 2,283 项快照已复核。
+- Last verified remote delivery: M0 T37 S3 P1 `765f82a8`，两处发布、远端七件和 2,284 项快照已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
@@ -245,7 +225,7 @@ S3 P1 的窗口派发短路已双宽验证。见 [交付记录](../history/M0-T3
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 3
-- Open task: M0 T37 S3 窗口消息短路。
+- Open task: 当前无活动任务包。M0 T37 下一批修复待执行。
 
 ## Technical Baseline
 
