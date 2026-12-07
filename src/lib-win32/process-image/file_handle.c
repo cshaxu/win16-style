@@ -1,4 +1,5 @@
 #include "file_handle.h"
+#include <string.h>
 
 DWORD win32_process_image_validate_dll_handle(HANDLE file)
 {
@@ -21,3 +22,19 @@ DWORD win32_process_image_validate_dll_handle(HANDLE file)
     return ERROR_SUCCESS;
 }
 
+BOOL win32_process_image_equal_file_contents(HANDLE left,HANDLE right,BOOL allow_empty)
+{
+    LARGE_INTEGER left_size,right_size;
+    if(!GetFileSizeEx(left,&left_size) || !GetFileSizeEx(right,&right_size) ||
+       left_size.QuadPart!=right_size.QuadPart || (!allow_empty && left_size.QuadPart<=0))
+        return FALSE;
+    BYTE left_bytes[16384],right_bytes[16384];
+    DWORD left_read,right_read;
+    do{
+        if(!ReadFile(left,left_bytes,sizeof(left_bytes),&left_read,NULL) ||
+           !ReadFile(right,right_bytes,sizeof(right_bytes),&right_read,NULL) ||
+           left_read!=right_read || memcmp(left_bytes,right_bytes,left_read))
+            return FALSE;
+    }while(left_read);
+    return TRUE;
+}

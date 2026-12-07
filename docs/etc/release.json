@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S8 P1",
-  "stage": "Separate observed theme assembly and dialog demo layout",
+  "delivery": "M0 T37 S9 P1",
+  "stage": "Share synchronous file content comparison",
   "version": "0.37.0.0",
   "version_contract": "M0 T37",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S8 P1 a9fc2aa6",
-  "source_snapshot_sha256": "170070e22bf415750bc62f985b55df564db65ad9a0bf17aae4631a794e0d111d",
+  "source_snapshot_sha256": "9bf1bf694a7da0b639ef3ce472e641f52634a9f28d86bbbae5f3569e8a37fd2a",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "9e4d4a18425eceaad7f2cb43d2f95ecfc028397705f791014134e333eacb632c",
+      "sha256": "fb091848e805aa44a0addb24c6d4d387e4f38f0da5d497fa1e32ca591894a67e",
       "imports": [
         "advapi32.dll",
         "dwmapi.dll",
@@ -27,7 +27,7 @@
     "ntwshk32.dll": {
       "architecture": "x86",
       "version": "M0 T37",
-      "sha256": "307293aef578ab2cad82c911adecfefd4671bc49ec35673fc0d9c837a022fc57",
+      "sha256": "d1c0881260f11e4dc935447b1339446ac9b26690171169a58024c49fa33ce85f",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -56,7 +56,7 @@
     "ntwshk64.dll": {
       "architecture": "x64",
       "version": "M0 T37",
-      "sha256": "fc4e5a1ac534bc3c7018e53d2d568b1187809aaf8aea990aa7abb38b0c9ee30e",
+      "sha256": "e8c4437fc4a855cd3942ac86b9f95cc48f9963ceb08c004d0dc03be384a11a73",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,14 +106,8 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 15,
+    "passed": 11,
     "selected_cases": [
-      "win2k-paint-x86",
-      "win2k-paint-x64",
-      "ntw2ks-frame-resize-menu-x86",
-      "ntw2ks-frame-resize-menu-x64",
-      "ntw2ks-frame-aware-resize-x86",
-      "ntw2ks-frame-aware-resize-x64",
       "progress-sharing",
       "plan-selection",
       "abi-x86",
@@ -122,19 +116,21 @@
       "demo-pair",
       "cli",
       "automatic",
-      "propagation"
+      "propagation",
+      "image-access-32",
+      "image-access-64"
     ],
     "skipped": [],
     "supplemental_native": {
-      "deployed_luna_cases": 3,
-      "copied_static_aero_cases": 2
+      "process_global_module_cases": 2,
+      "calculator_identity_cases": 1
     }
   },
-  "evidence": "../history/M0-T37-S8-theme-assembly.md",
+  "evidence": "../history/M0-T37-S9-file-contents.md",
   "build": {
-    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s8-final on scoped T37 snapshot",
+    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s9 on scoped T37 snapshot",
     "toolchain": "C17, MinGW GCC, Ninja, ccache",
-    "cache_hits": 2128,
-    "cache_misses": 0
+    "cache_hits": 1957,
+    "cache_misses": 171
   }
 }

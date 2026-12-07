@@ -1,6 +1,7 @@
 #include "module.h"
 #include "module_snapshot.h"
 #include "remote_memory.h"
+#include "../process-image/file_handle.h"
 #include <string.h>
 #include <wchar.h>
 
@@ -63,19 +64,15 @@ done:
 BOOL win32_process_global_files_equal(const WCHAR *a,const WCHAR *b)
 {
     HANDLE left=INVALID_HANDLE_VALUE,right=INVALID_HANDLE_VALUE;BOOL equal=FALSE;
-    BY_HANDLE_FILE_INFORMATION li,ri;LARGE_INTEGER ls,rs;BYTE x[16384],y[16384];DWORD nx,ny;
+    BY_HANDLE_FILE_INFORMATION li,ri;
     if(!a || !b)return FALSE;
     left=CreateFileW(a,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
     if(left==INVALID_HANDLE_VALUE)goto done;
     right=CreateFileW(b,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
     if(right==INVALID_HANDLE_VALUE)goto done;
     if(!GetFileInformationByHandle(left,&li) || !GetFileInformationByHandle(right,&ri) ||
-       ((li.dwFileAttributes|ri.dwFileAttributes)&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)) ||
-       !GetFileSizeEx(left,&ls) || !GetFileSizeEx(right,&rs) || ls.QuadPart<=0 || ls.QuadPart!=rs.QuadPart)goto done;
-    do{
-        if(!ReadFile(left,x,sizeof(x),&nx,NULL) || !ReadFile(right,y,sizeof(y),&ny,NULL) || nx!=ny || memcmp(x,y,nx))goto done;
-    }while(nx);
-    equal=TRUE;
+       ((li.dwFileAttributes|ri.dwFileAttributes)&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT)))goto done;
+    equal=win32_process_image_equal_file_contents(left,right,FALSE);
 done:
     if(right!=INVALID_HANDLE_VALUE)CloseHandle(right);
     if(left!=INVALID_HANDLE_VALUE)CloseHandle(left);

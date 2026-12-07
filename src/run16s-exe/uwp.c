@@ -1,5 +1,6 @@
 #define COBJMACROS
 #include "uwp.h"
+#include "lib-win32/process-image/file_handle.h"
 #include "ntw16s-dll/uwp/target.h"
 #include <shobjidl.h>
 #include <stdint.h>
@@ -11,12 +12,7 @@ static BOOL same_image(PCWSTR first,PCWSTR second)
     HANDLE a=CreateFileW(first,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,0,NULL);
     if(a==INVALID_HANDLE_VALUE)return FALSE;
     HANDLE b=CreateFileW(second,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,0,NULL);
-    LARGE_INTEGER x,y;BOOL same=b!=INVALID_HANDLE_VALUE&&GetFileSizeEx(a,&x)&&GetFileSizeEx(b,&y)&&x.QuadPart==y.QuadPart;
-    BYTE left[4096],right[4096];DWORD n=0,m=0;
-    while(same){
-        same=ReadFile(a,left,sizeof(left),&n,NULL)&&ReadFile(b,right,sizeof(right),&m,NULL)&&n==m&&!memcmp(left,right,n);
-        if(!same||!n)break;
-    }
+    BOOL same=b!=INVALID_HANDLE_VALUE && win32_process_image_equal_file_contents(a,b,TRUE);
     if(b!=INVALID_HANDLE_VALUE)CloseHandle(b);
     CloseHandle(a);return same;
 }

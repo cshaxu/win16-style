@@ -5090,7 +5090,7 @@
       "path": "src/lib-win32/process-image/file_handle.c",
       "source": null,
       "source_blob": null,
-      "sha256": "21de73f9ee446399ebe9279af48c3976fe6a1cbccfd432ce8aa6c38b430247b2",
+      "sha256": "6ed951f2feb0c123785484f4573c423507366c8dc68b96536b3dae2840b9eba2",
       "disposition": "authored",
       "review": "T21 S41 extract existing DLL image validation",
       "notice": "Project-authored C code; no imported artwork"
@@ -5099,7 +5099,7 @@
       "path": "src/lib-win32/process-image/file_handle.h",
       "source": null,
       "source_blob": null,
-      "sha256": "c0fb8a4894050c458b17c945344a4e03b4686a1a9fa2513c47cd49d225116d0d",
+      "sha256": "c915d2e9b4333c1909c7fc03d47b89f45c31ce54ff64922f8bb1affcc8b8a0d7",
       "disposition": "authored",
       "review": "T21 S41 extract existing DLL image validation; T21 S43 minimal public contract/lifetime corrections; original resources unchanged",
       "notice": "Project-authored C code; no imported artwork"
@@ -5306,7 +5306,7 @@
       "path": "src/lib-win32/process-global/module.c",
       "source": null,
       "source_blob": null,
-      "sha256": "651e266b53fe2c5cdb877da6b1ff5230925e274d42e22ace14163ef6dedbca46",
+      "sha256": "73713b294f8d5780640cc245929fa6184decb84742ece285fdb752e237a9712f",
       "disposition": "authored",
       "review": "T21 S41 parameterize mapped module selection and identity checks; T26 S6 shared global coordination/configuration and callback-context migration",
       "notice": "Project-authored C code; no imported artwork"
@@ -5585,7 +5585,7 @@
       "path": "src/run16s-exe/uwp.c",
       "source": null,
       "source_blob": null,
-      "sha256": "85bb7b795ed4dfda47151c61338cce2e05e86317aae41adc60b7f407fbfa77cb",
+      "sha256": "94b1333bb1895bd05be5f6eb02baee301f82aa32693887bbc0c90b34d885a18f",
       "disposition": "authored",
       "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T22 S1 P32 shared UWP target coordination and window-scoped global admission; T28 S1 shared classic caption and UWP appearance model",
       "notice": "Project MIT; existing graphic resources and their notices unchanged"
