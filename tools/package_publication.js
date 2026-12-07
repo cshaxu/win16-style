@@ -1,9 +1,9 @@
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
+const { spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { writeJson } = require('./package_worker');
+const { readJson, writeJson } = require('./package_worker');
 const { assertRegularPath } = require('./windows_paths');
 const { requiredTool } = require('./build_core');
 
@@ -51,63 +51,31 @@ function planPublication(destinations, scratch, contract, baseline, tested) {
 
 function publish(packagePath, destinations, scratch, contract, tested, records, evidence) {
     const cmake = requiredTool('cmake.exe');
-    const moveScript = path.join(__dirname, 'move_without_replace.cmake');
-    const moveNew = (from, to) => execFileSync(cmake, [
-        `-DSOURCE=${from}`, `-DDESTINATION=${to}`, '-P', moveScript,
-    ], { windowsHide: true, timeout: 15000 });
     fs.mkdirSync(path.dirname(scratch), { recursive: true });
     fs.mkdirSync(scratch);
+    const verify = destinations.flatMap((directory) => [
+        ...releaseNames(contract).map((name) => ({ path: path.join(directory, name), expected: tested.sha256[name] })),
+        ...contract.retired.map((name) => ({ path: path.join(directory, name), expected: null })),
+    ]);
     const receipt = path.join(scratch, 'result.json');
-    for (const record of records) {
-        if (!record.expected) continue;
-        fs.copyFileSync(path.join(packagePath, record.name), record.staged, fs.constants.COPYFILE_EXCL);
-        assert.equal(hash(record.staged), record.expected, 'staged digest mismatch: ' + record.path);
-        fs.mkdirSync(path.dirname(record.path), { recursive: true });
-    }
-    writeJson(receipt, { status: 'prepared', files: records });
+    const plan = path.join(scratch, 'publication-plan.json');
+    writeJson(plan, { scratch, package: packagePath, evidence, test_status: tested.status, files: records, verify });
+    const run = (args) => spawnSync(cmake, [`-DPLAN=${plan}`, ...args, '-P', path.join(__dirname, 'package_transaction.cmake')],
+        { windowsHide: true, encoding: 'utf8', timeout: 120000 });
+    const result = run([]);
+    let status;
     try {
-        for (const record of records) {
-            assertRegularPath(record.path, false);
-            assert.equal(currentHash(record.path), record.before, 'destination changed since preflight: ' + record.path);
-            if (record.before) {
-                moveNew(record.path, record.backup);
-                record.saved = true;
-            }
-            if (record.expected) {
-                moveNew(record.staged, record.path);
-                record.placed = true;
-            }
-        }
-        for (const directory of destinations) {
-            for (const name of releaseNames(contract)) {
-                assert.equal(hash(path.join(directory, name)), tested.sha256[name], 'published digest mismatch: ' + name);
-            }
-            for (const name of contract.retired) {
-                assert(!fs.existsSync(path.join(directory, name)), 'retired file still present: ' + name);
-            }
-        }
-        writeJson(receipt, { status: 'passed', test_status: tested.status, package: packagePath, evidence, files: records });
+        status = fs.existsSync(receipt) ? readJson(receipt).status : undefined;
     } catch (error) {
-        const rollback = [];
-        for (const record of [...records].reverse()) {
-            try {
-                if (record.placed) {
-                    assert.equal(hash(record.path), record.expected, 'replacement changed before rollback');
-                    moveNew(record.path, record.staged);
-                    record.placed = false;
-                }
-                if (record.saved) {
-                    moveNew(record.backup, record.path);
-                    assert.equal(hash(record.path), record.before, 'rollback digest mismatch');
-                    record.saved = false;
-                }
-            } catch (failure) {
-                rollback.push(record.path + ': ' + failure.message);
-            }
-        }
-        writeJson(receipt, { status: 'failed', error: error.message, rollback_errors: rollback, files: records });
-        throw new Error(`Publish failed: ${error.message}. Rollback errors: ${rollback.join(', ')}`);
+        if (!(error instanceof SyntaxError) || result.status === 0) throw error;
     }
+    if (result.status === 0 && status === 'passed') return;
+    if (!['failed', 'passed'].includes(status) && fs.existsSync(path.join(scratch, 'journal.json'))) {
+        const recovered = run(['-DRECOVER=ON']);
+        throw new Error((result.error?.message ?? result.stderr.trim()) + '\n' +
+            (recovered.error?.message ?? recovered.stderr.trim()));
+    }
+    throw new Error(result.error?.message ?? (result.stderr.trim() || 'publication failed: ' + result.status));
 }
 
 module.exports = { hash, releaseNames, planPublication, publish };

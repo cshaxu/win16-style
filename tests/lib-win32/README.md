@@ -18,8 +18,13 @@ it as a standalone project. Build `shared-win32-tests`, then run CTest with
 | process-hook | Staging, packet validation, unwind, batching, propagation, late-guard races and cross-width payload installation |
 
 After building both architectures, install the pinned supervisor with
-`cmake -P tools/headless_run.cmake` from the repository root, then run `node tests/lib-win32/verify_matrix.js
---x86 <test-output> --x64 <test-output> --log-root <task-evidence>`. It checks all four caller/target
+`cmake -P tools/headless_run.cmake`, then run the matrix from the repository root.
+
+```text
+cmake "-DX86=build/.ninja/x86/shared-tests" "-DX64=build/.ninja/x64/shared-tests" "-DLOG_ROOT=build/matrix" -P tests/lib-win32/verify_matrix.cmake
+```
+
+The matrix retains a status record and two output logs per case. It checks all four caller/target
 width pairs, invalid payload rejection, process access and low-address
 exhaustion using only its own fixture processes. Its deadlines bound tests,
 not production behavior. In this repository CMake outputs reside below

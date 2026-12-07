@@ -244,6 +244,27 @@ CMake 调用 Node.js 生成经典主题。两套旧 C 宿主工具已移除。
 双位宽干净候选、逐字节主题、七件预检和适用实包回归通过，实际远端 `aa1ae620` 已复核。
 范围及未运行项见 [宿主工具记录](../proposals/headless-run-and-theme-tools.md)。
 
+## M0 T41 S2 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | Owner-Reopen |
+| Admission And Approval | 用户重开 T41，批准完成高、中优先级四项迁移。 |
+| Objective | 将公共矩阵、发布事务、包夹具准备迁移到 CMake，并将固定构建步骤提取为 CMD 模板。 |
+| Non-goals | 产品行为、七件发布契约、原生测试夹具和低优先级虚拟打印入口均不改动。 |
+| Reference Baseline | `6f9d5deb` 的脚本实现和现行 T38 正式七件。 |
+| Candidate Proposal | [S2 高、中优先级工具迁移](../proposals/headless-run-and-theme-tools.md#s2-高中优先级工具迁移) |
+| Files And ABI Surface | 构建工作器、公共矩阵、发布工具和夹具准备入口。产品 ABI 不变。 |
+| Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[文档](../rules/DOCUMENT.md)。 |
+| Verification | 13 项矩阵、夹具清单与摘要正负例、两处事务与冲突回滚、双位宽实际 CMD 构建及适用包回归。 |
+| Expected Markers | 矩阵逐例日志、夹具校验、单批发布和回滚回执、运行结果及 JUnit。 |
+| Asset Needs | 固定 headless-run 和现有 GCC、Ninja、ccache；使用自建临时发布目录。 |
+| Reporting Requirements | 记录迁移入口、回滚边界和实际通过、跳过项。 |
+| Stop Conditions | 任一方案削弱无覆盖、证据、超时或资源所有权时，先修复再交付。 |
+| Exit Criteria | 四项均经实际入口跑通，现有发布摘要与用户文件保留，推送后核对远端。 |
+| Original Owner Request | 重开刚才的 T，准入新 S，完成高、中优先级的迁移。 |
+| Similar-Issue Sweep | 搜索旧矩阵入口及 PID 日志调用方、发布移动和夹具路径。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
@@ -270,8 +291,8 @@ CMake 调用 Node.js 生成经典主题。两套旧 C 宿主工具已移除。
 - Last allocated T38 S: 1
 - Last allocated T39 S: 4
 - Last allocated T40 S: 1
-- Last allocated T41 S: 1
-- Open task: 当前无活动任务包。M0 T41 已完成。
+- Last allocated T41 S: 2
+- Open task: M0 T41 S2。
 
 ## Technical Baseline
 

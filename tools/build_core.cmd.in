@@ -1,0 +1,15 @@
+@echo off
+setlocal DisableDelayedExpansion
+set "@CCACHE_ENV@"
+"@CCACHE@" --print-stats > "@EVIDENCE@/cache-before.txt"
+"@NODE@" "@RUN_TEST@" --measure "@EVIDENCE@/configure-time.json" -- "@CMAKE@"@FRESH@ -S "@REPO@" -B "@TREE@" -G Ninja -DCMAKE_TOOLCHAIN_FILE="@TOOLCHAIN@" -DCMAKE_MAKE_PROGRAM="@NINJA@" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWIN16STYLE_ARCH=@ARCH@ -DWIN16STYLE_CACHE_ROOT="@CACHE@" -DWIN16STYLE_X86_BUILD="@X86_BUILD@"
+if not "%errorlevel%"=="0" exit /b 2
+"@NODE@" "@RUN_TEST@" --measure "@EVIDENCE@/build-time.json" -- "@CMAKE@" --build "@TREE@" --parallel @BUILD_JOBS@ --target @TARGETS@
+if not "%errorlevel%"=="0" exit /b 3
+set "WIN16STYLE_CAPTURE_DIR=@EVIDENCE@"
+"@NODE@" "@RUN_TEST@" --measure "@EVIDENCE@/test-time.json" -- "@CTEST@" --test-dir "@TREE@" -R "@TEST_PATTERN@" -j @TEST_JOBS@@TEST_LABEL@ --output-on-failure --no-tests=error --output-junit "@EVIDENCE@/results.xml"
+if not "%errorlevel%"=="0" exit /b 4
+"@NODE@" "@CHECK_CORE@" --arch @ARCH@ --build-root "@BUILD_ROOT@"
+if not "%errorlevel%"=="0" exit /b 5
+"@CCACHE@" --print-stats > "@EVIDENCE@/cache-after.txt"
+exit /b 0

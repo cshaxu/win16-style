@@ -106,11 +106,6 @@ function previousCompiler(tree) {
     return null;
 }
 
-function quoteBatch(value) {
-    assert(!/["%\r\n]/.test(value), 'unsupported batch metacharacter in path or argument');
-    return '"' + value + '"';
-}
-
 function prepareBatch(config, tools, compiler, arch, tree, evidence) {
     const windres = unix(path.join(path.dirname(compiler), 'windres.exe'));
     assert(isFile(windres), 'matching windres missing: ' + arch);
@@ -125,30 +120,23 @@ function prepareBatch(config, tools, compiler, arch, tree, evidence) {
     if (!isFile(toolchain) || read(toolchain) !== contents) fs.writeFileSync(toolchain, contents);
     const old = previousCompiler(tree);
     const fresh = old && unix(old).toLowerCase() !== compiler.toLowerCase() ? ' --fresh' : '';
-    const q = quoteBatch;
-    const measure = (name) => `${q(process.execPath)} ${q(path.join(__dirname, 'run_test.js'))} --measure ${q(path.join(evidence, name + '-time.json'))} --`;
-    const cacheTo = (name) => `${q(tools.ccache)} --print-stats > ${q(path.join(evidence, name))}`;
-    const failure = (code) => `if not "%errorlevel%"=="0" exit /b ${code}`;
-    const lines = [
-        '@echo off', 'setlocal DisableDelayedExpansion',
-        `set ${q('CCACHE_DIR=' + config.cache)}`, cacheTo('cache-before.txt'),
-        `${measure('configure')} ${q(tools.cmake)}${fresh} -S ${q(repo)} -B ${q(tree)} -G Ninja` +
-        ` -DCMAKE_TOOLCHAIN_FILE=${q(unix(toolchain))} -DCMAKE_MAKE_PROGRAM=${q(tools.ninja)}` +
-        ` -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWIN16STYLE_ARCH=${arch}` +
-        ` -DWIN16STYLE_CACHE_ROOT=${q(unix(config.cache))} -DWIN16STYLE_X86_BUILD=${q(unix(path.join(config.build, 'x86')))}`,
-        failure(2),
-        `${measure('build')} ${q(tools.cmake)} --build ${q(tree)} --parallel ${config.buildJobs} --target ${config.targets.replaceAll(',', ' ')}`,
-        failure(3),
-        `set ${q('WIN16STYLE_CAPTURE_DIR=' + evidence)}`,
-        `${measure('test')} ${q(tools.ctest)} --test-dir ${q(tree)} -R ${q(config.selection)}` +
-        ` -j ${config.testJobs}${config.profile === 'Quick' ? ' -L quick' : ''} --output-on-failure --no-tests=error` +
-        ` --output-junit ${q(path.join(evidence, 'results.xml'))}`,
-        failure(4),
-        `${q(process.execPath)} ${q(path.join(__dirname, 'check_core_binary.js'))} --arch ${arch} --build-root ${q(config.build)}`,
-        failure(5), cacheTo('cache-after.txt'), 'exit /b 0', '',
-    ];
+    const values = {
+        CCACHE_ENV: 'CCACHE_DIR=' + config.cache, CCACHE: tools.ccache, EVIDENCE: evidence,
+        NODE: process.execPath, RUN_TEST: path.join(__dirname, 'run_test.js'),
+        CMAKE: tools.cmake, FRESH: fresh, REPO: repo, TREE: tree,
+        TOOLCHAIN: unix(toolchain), NINJA: tools.ninja, ARCH: arch, CACHE: unix(config.cache),
+        X86_BUILD: unix(path.join(config.build, 'x86')), BUILD_JOBS: config.buildJobs,
+        TARGETS: config.targets.replaceAll(',', ' '), CTEST: tools.ctest, TEST_PATTERN: config.selection,
+        TEST_JOBS: config.testJobs, TEST_LABEL: config.profile === 'Quick' ? ' -L quick' : '',
+        CHECK_CORE: path.join(__dirname, 'check_core_binary.js'), BUILD_ROOT: config.build,
+    };
+    const template = read(path.join(__dirname, 'build_core.cmd.in'));
+    const contentsBatch = template.replace(/@([A-Z_][A-Z0-9_]*)@/g, (_, name) => {
+        assert(Object.hasOwn(values, name) && !/["%\r\n]/.test(values[name]), 'invalid batch variable: ' + name);
+        return values[name];
+    });
     const batch = path.join(evidence, 'build.cmd');
-    fs.writeFileSync(batch, lines.join('\r\n'));
+    fs.writeFileSync(batch, contentsBatch.replace(/\r?\n/g, '\r\n'));
     return batch;
 }
 

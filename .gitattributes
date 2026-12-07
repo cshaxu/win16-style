@@ -15,6 +15,7 @@
 *.rc text eol=lf
 *.rcinc text eol=lf
 *.cmake text eol=lf
+*.cmd.in text eol=lf
 *.exe binary
 *.dll binary
 assets/**/*.theme -text whitespace=trailing-space,space-before-tab,cr-at-eol

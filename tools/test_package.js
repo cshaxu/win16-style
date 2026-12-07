@@ -7,7 +7,6 @@ const { parseArgs } = require('node:util');
 const { requiredTool } = require('./build_core');
 const { headlessRun, ownedCommand } = require('./headless_run');
 const { packageCases } = require('./package_cases');
-const { prepareFixtures } = require('./package_fixtures');
 const { caseSkipped, selectCases } = require('./package_plan');
 const { setPackageProgress } = require('./package_progress');
 const { hash, releaseNames } = require('./package_publication');
@@ -147,7 +146,11 @@ async function main(args) {
             locations.package, '--source-root', locations.source, '--built-root', locations.build, '--task', String(Number(values.task))],
         { encoding: 'utf8', timeout: 30000, windowsHide: true });
         fs.writeFileSync(path.join(scratch, 'package-before.json'), gate);
-        prepareFixtures(locations, names, contract, plan.cases);
+        const fixtures = path.join(scratch, 'package-fixtures.json');
+        writeJson(fixtures, { package: locations.package, build: locations.build, scratch,
+            names, themes: contract.themes, cases: plan.cases.map(({ name }) => name) });
+        execFileSync(locations.cmake, [`-DPLAN=${fixtures}`, '-P', path.join(__dirname, 'package_fixtures.cmake')],
+            { windowsHide: true, timeout: 60000 });
         const { records, progressConflicts, seconds } = await runCases(
             plan.cases, headlessRun(), scratch, jobs);
         const after = packageHashes(locations.package, names);
