@@ -15,7 +15,7 @@ CURRENT 是唯一活动工作权威；本文件拥有顺序，各 proposal 拥�
 
 [脚本精简与迁移](../proposals/script-consolidation.md)已按用户要求准入，活动范围见 [CURRENT](CURRENT.md)。
 
-[CMD 和 CMake 优先的工具审计](../proposals/tooling-cmake-first.md)已按用户要求准入，状态见 [CURRENT](CURRENT.md)。
+[CMD 和 CMake 优先的工具审计](../proposals/tooling-cmake-first.md)已收口，状态见 [CURRENT](CURRENT.md)。
 
 [MSStyles v3／v4 主题加载与应用（Luna／Aero）](../proposals/msstyles-v3-v4.md)
 已按验证范围收口，见 [CURRENT](CURRENT.md)。
