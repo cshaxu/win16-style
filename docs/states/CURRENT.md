@@ -225,24 +225,27 @@ M0 T38 S1 已收口。产品范围为 Win32，正式包与现有 Win32 回归已
 M0 T39 S1 的脚本清单与首批精简已在实际远端 `c00d1b14` 复核。
 [S1 台账](../proposals/script-consolidation.md#s1-处置和验证)记载双宽验证和原基线也存在的绘制断言失败。
 
-## M0 T39 S2 Packet
+M0 T39 S2 的测试入口迁移已在远端 `62f8f24f` 复核，已跟踪 Python 脚本归零。
+[迁移台账](../proposals/script-consolidation.md)记录实测范围、私有桌面排除以及本地用户稿的保留。
+
+## M0 T39 S3 Packet
 
 | Field | Required record |
 | --- | --- |
 | Identifier Mode | Continuation |
 | Admission And Approval | 用户确认关闭 T38 并准入脚本审计及实施。 |
-| Objective | 精简 CTest 驱动及仍在使用的测试适配脚本，保留现有测试合同。 |
+| Objective | 迁移双位宽构建及公共库矩阵入口，保留 Ninja/ccache、失败传播、日志和工具链验证。 |
 | Non-goals | 不变更产品功能、ABI、发布文件集合或已有的 Win32 验证范围。 |
-| Reference Baseline | S1 远端基线 `c00d1b14`，保留用户的对话框测试改动及额外主题目录。 |
+| Reference Baseline | S2 远端基线 `62f8f24f`，保留用户本地的对话框稿及额外主题目录。 |
 | Candidate Proposal | [脚本精简与迁移](../proposals/script-consolidation.md) |
 | Files And ABI Surface | 清单、脚本、测试注册、来源回执和操作文档。 |
 | Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[文档](../rules/DOCUMENT.md)。 |
-| Verification | 双位宽 CTest 和既有驱动合同测试。验证目录隔离、完整参数、原退出码、跳过、耗时和失败行为。 |
-| Expected Markers | 现有驱动合同测试全通过，测试注册和实际标记保持。 |
+| Verification | 同一入口双位宽构建和 ABI 验证，公共库矩阵，原生正负退出码及后台超时对照。 |
+| Expected Markers | 双位宽 JUnit 与 ABI 通过，非零及超时中止后续步骤并记录失败。 |
 | Asset Needs | 复用既有测试资源及正式七件。 |
 | Reporting Requirements | 逐项记录脚本现状、调用方、处置决定和验证。 |
 | Stop Conditions | 仍有唯一有效用例或被现有入口调用的脚本保留到对应迁移验证通过。 |
-| Exit Criteria | CTest 驱动和适用适配脚本完成迁移，既有判定和调用方可验证。 |
+| Exit Criteria | 构建、工具链和公共库矩阵入口完成迁移，旧调用清零，适用断言可复核。 |
 | Original Owner Request | 审计所有脚本，能删则删；PowerShell 和 Python 优先改 CMD 或 CMake，不能满足时有条件转 JavaScript。 |
 | Similar-Issue Sweep | 对照 Git 跟踪文件、CMake、CI、包工具、测试和操作文档，识别模块导入、手工入口与历史引用。 |
 
@@ -270,8 +273,8 @@ M0 T39 S1 的脚本清单与首批精简已在实际远端 `c00d1b14` 复核。
 - Last allocated T36 S: 5
 - Last allocated T37 S: 9
 - Last allocated T38 S: 1
-- Last allocated T39 S: 2
-- Open task: M0 T39 S2。
+- Last allocated T39 S: 3
+- Open task: M0 T39 S3。
 
 ## Technical Baseline
 

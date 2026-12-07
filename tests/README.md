@@ -6,7 +6,7 @@
 [CURRENT](../docs/states/CURRENT.md)，不能以注册数量或旧测试结果声称通过。
 
 ```powershell
-pwsh -NoProfile -File tools/Build-Core.ps1 -TaskRoot t9-package -RunName full-new -TestPattern '^(core|launch|propagate|demo)/.*$' -TimeoutSeconds 600
+node tools/build_core.js --task-root t9-package --run-name full-new --test-pattern '^(core|launch|propagate|demo)/.*$' --timeout-seconds 600
 ```
 
 入口返回隐藏worker PID及结果位置；必须读取最终result.json、逐架构JUnit、
@@ -76,7 +76,7 @@ ERRORLEVEL，case仍失败；不会将自动关掉警告当成功。旧staging�
 
 ## 调度与快速入口
 
-`tools/Build-Core.ps1 -Profile Quick`只构建quick-tests目标；Full保持所有注册测试，
+`node tools/build_core.js --profile Quick` 只构建 quick-tests 目标。Full 保持所有注册测试，
 不是减少覆盖。详见[构建入口](../docs/etc/operations/BUILD.md#快速开发与持久缓存)。
 `-Targets`使用逗号分隔目标，`-BuildJobs`默认8，`-TestJobs`默认4。重UI每例占2
 slots，其他例可并行；私有clipboard使用资源锁并继续如实skip。测试断言/轮数/

@@ -5,7 +5,7 @@ CMake 3.25+、Ninja、Node.js 20+ 和 PowerShell 7。产品及原生测试使用
 MSVC。MSYS2可提供构建工具；选用目标为i686-w64-mingw32 / x86_64-w64-mingw32的
 原生编译器，不能选会引入msys-2.0.dll的MSYS gcc。源码不需要ntvdm64、softpc、Git、驻留服务或系统DLL安装。
 工具自动从PATH、ccache邻接目录及常用MSYS2目录寻找两个编译器；可用
-WIN16STYLE_GCC32 / WIN16STYLE_GCC64环境变量或Build-Core -Gcc32 / -Gcc64
+通过 WIN16STYLE_GCC32 / WIN16STYLE_GCC64 环境变量或 `build_core.js --gcc32 / --gcc64`
 指定。实际路径、目标、版本和编译器哈希写入该次toolchains.json。静态链接GCC
 支持库和线程库，包仅依赖Windows系统DLL（含系统MSVCRT/UCRT），不附带
 libgcc_s、libwinpthread、libstdc++或MSYS运行库DLL。
@@ -18,7 +18,7 @@ pwsh -NoProfile -File tools/Build-Package.ps1 -RunName candidate-new
 命令返回隐藏worker PID、最终result.json和候选路径。须读取最终结果和worker日志，
 不能将PID视为成功。精确scratch为build/t9-package/candidate-new；RunName必须未存在。
 它复制当前源码（含尚未提交的当前文件），按snapshot.json记录全部输入，再在
-clean-source中使用全新build/.ninja双宽构建，复制四文件到candidate，package.json
+clean-source 中使用全新 build/.ninja 双宽构建，复制正式七件到 candidate，package.json
 记录PE/版本/imports/SHA；每个build/test worker预算600秒。候选构建不自动发布。
 
 完整矩阵在该干净树运行，仍需使用新RunName：
@@ -26,7 +26,7 @@ clean-source中使用全新build/.ninja双宽构建，复制四文件到candidat
 ```powershell
 $projectCompilerCache = Join-Path $PWD 'build/.ccache'
 cd build/t9-package/candidate-new/clean-source
-pwsh -NoProfile -File tools/Build-Core.ps1 -CacheRoot $projectCompilerCache -TaskRoot t9-package -RunName full-new -TestPattern '^(core|launch|propagate|demo)/.*$' -TimeoutSeconds 600
+node tools/build_core.js --cache-root $projectCompilerCache --task-root t9-package --run-name full-new --test-pattern '^(core|launch|propagate|demo)/.*$' --timeout-seconds 600
 ```
 
 结果区分passed、passed-with-skips和failed-or-inconclusive；逐架构JUnit摘要列出
@@ -107,11 +107,11 @@ run16s保持Console子系统，交互cmd自然等待启动器；控制台目标�
 开发期优先使用稳定树，只编译quick-tests依赖并运行quick标签：
 
 ```powershell
-pwsh -NoProfile -File tools/Build-Core.ps1 -TaskRoot td-s9-efficiency -RunName quick-new -Profile Quick
+node tools/build_core.js --task-root td-s9-efficiency --run-name quick-new --profile Quick
 # 自选共同目标及测试模式；跨宽fixture仍需先准备双宽输出
-pwsh -NoProfile -File tools/Build-Core.ps1 -TaskRoot td-s9-efficiency -RunName focused-new -Targets ntw16s,core-abi,launch-staging -TestPattern '^(core/abi|launch/staging)$'
+node tools/build_core.js --task-root td-s9-efficiency --run-name focused-new --targets ntw16s,core-abi,launch-staging --test-pattern '^(core/abi|launch/staging)$'
 # 冻结后完整集合（含显式skip的可选后端），不把quick当full
-pwsh -NoProfile -File tools/Build-Core.ps1 -TaskRoot td-s9-efficiency -RunName full-new -Profile Full -TimeoutSeconds 600
+node tools/build_core.js --task-root td-s9-efficiency --run-name full-new --profile Full --timeout-seconds 600
 ```
 
 工具链配置属于build/.ninja/<arch>/toolchain.cmake，不再依赖任务scratch。写入内容
@@ -122,7 +122,7 @@ pwsh -NoProfile -File tools/Build-Core.ps1 -TaskRoot td-s9-efficiency -RunName f
 
 ccache DIR/TEMPDIR/MAXSIZE=5G/BASEDIR写入生成的编译命令，直接cmake/ninja也
 使用同一项目build/.ccache。干净复制树显式共享原项目缓存，保留独立构建目录；
-不清空全局缓存，不使用sloppiness绕过输入检查。-CacheRoot用于受控的干净构建
+默认使用现有编译缓存及其输入检查。`--cache-root` 用于受控的干净构建
 调用。每宽记录cache-before/cache-after以及configure/build/test阶段耗时。
 
 每个 CTest 由 `tools/run_test.js` 将原生命令放到 WIN16STYLE_CAPTURE_DIR 下的唯一

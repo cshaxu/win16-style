@@ -1,26 +1,16 @@
 const assert = require('node:assert/strict');
-const { spawnSync, execFileSync } = require('node:child_process');
+const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { inflateSync } = require('node:zlib');
 const { PeImage, machines, systemCrt } = require('./pe_image');
+const { reparseEntries } = require('./windows_paths');
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const readText = (name) => fs.readFileSync(name, 'utf8');
 const align4 = (value) => Math.ceil(value / 4) * 4;
-
-// libuv does not expose all Windows reparse attributes in lstat. CMD's built-in
-// directory filter reports that attribute, and its command text is constant.
-function reparseEntries(directory) {
-    if (process.platform !== 'win32') return new Set();
-    const cmd = path.join(process.env.SystemRoot, 'System32', 'cmd.exe');
-    const result = spawnSync(cmd, ['/d', '/u', '/c', 'dir /b /a:l'], { cwd: directory, windowsHide: true, timeout: 10000 });
-    if (result.error) throw result.error;
-    assert(result.status === 0 || (result.status === 1 && !result.stdout.length), 'cannot query Windows reparse points');
-    return new Set(result.stdout.toString('utf16le').toLowerCase().split(/\r?\n/).filter(Boolean));
-}
 
 function verifyLayout(packagePath, names) {
     const status = fs.lstatSync(packagePath);

@@ -177,7 +177,7 @@ From the repository root:
 For development, reuse the persistent Ninja trees and build only the quick test targets:
 
 ```powershell
-pwsh -NoProfile -File tools/Build-Core.ps1 -RunName local-quick -Profile Quick
+node tools/build_core.js --run-name local-quick --profile Quick
 ```
 
 Quick tests preserve a focused subset of checks; complete regression and package tests

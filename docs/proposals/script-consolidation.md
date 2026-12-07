@@ -44,12 +44,12 @@
 | `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
 | `tests/tooling/package_progress_lock.ps1` | 包测试进度锁自测 | S4 随进度管理迁移 |
 | `tests/tooling/test_runner.py` | CTest 驱动自测 | S2 改为 Node.js 原生测试 |
-| `tools/Build-Core.ps1` | 双位宽构建入口及包构建调用 | S3 迁移 |
+| `tools/Build-Core.ps1` | 双位宽构建入口及包构建调用 | 保留 CMD 构建链，改用 Node.js 管理后台和证据 |
 | `tools/Build-Package.ps1` | 正式包构建入口 | S4 迁移 |
 | `tools/Publish-Package.ps1` | 正式包原子更新与恢复 | S4 迁移 |
 | `tools/Select-PackageCases.ps1` | 包验证与发布选择 | S4 共用选择器 |
 | `tools/Set-PackageProgress.ps1` | 包测试进度和并发锁 | S4 验证锁的生命周期 |
-| `tools/Test-BuildExitCode.ps1` | 手工构建退出码对照，其中仍读取已退役的 Probe-Toolchain | S3 用实际构建入口覆盖正负非零退出码，再退役 |
+| `tools/Test-BuildExitCode.ps1` | 手工构建退出码对照，其中仍读取已退役的 Probe-Toolchain | 实际构建入口覆盖正负非零退出码后退役 |
 | `tools/Test-GlobalElevated.ps1` | 手工提权的正式托盘用例 | S4 评估是否有等价原生入口 |
 | `tools/Test-GlobalHeadless.ps1` | 手工无桌面的全局用例 | S4 评估和现有测试的重叠 |
 | `tools/Test-Package.ps1` | 包测试公开入口 | S4 迁移 |
@@ -141,3 +141,9 @@
 - 独立包的主题策略用例改用 Node.js 调度。原生 C17 夹具只编辑测试副本中的 Win32 资源，保留记录长度、标志和提交失败处理。调度保留原参数、超时、字节输出、多条结果绑定与临时目录清理。
 - 以 `O:/winnt` 的七件发布版实际通过原已提交用例的双位宽文件、文件夹、打印和查找策略，涵盖客户区尺寸和 ANSI/Unicode 标记。未使用私有桌面。
 - 已跟踪的 Python 脚本归零。用户的同路径未提交 Python 原稿保持原字节，留在本地作为未跟踪文件。
+
+## S3 双位宽构建入口
+
+- Node.js 负责参数、工具链发现、后台 PID 与结果汇总，每种架构的 CMake、Ninja、CTest 和 ABI 门禁继续由生成的 CMD 文件顺序执行。C17 引导程序在同一工作区编译后创建 Windows Job Object，为整个 CMD 进程树提供原子所有权与超时收尾。
+- 双位宽前台和后台入口均通过构建及 ABI 测试。正、负非零配置退出均在构建前被拒绝，原来读取旧路径的退出码辅助脚本退役。超时替身验证了整个所属进程树退出并记录失败或无结论。
+- 打包构建已调用新入口。剩余 PowerShell 10 个、已跟踪 Python 0 个。当前阶段未替换正式发布件。
