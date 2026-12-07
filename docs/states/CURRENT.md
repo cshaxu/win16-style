@@ -235,10 +235,31 @@ M0 T39 S4 和 T39 已收口。双位宽干净候选、七件预检、发布回�
 Git 跟踪的 Python 与 PowerShell 均归零。实际范围、管理员和完整包矩阵的未运行项、
 保留的本地文件以及发布摘要对照见 [S4 收口记录](../proposals/script-consolidation.md#收口记录)。
 
+## M0 T40 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New |
+| Admission And Approval | 用户准入新 T，先迁移发布时的临时 C 工具，再审计其余工具。 |
+| Objective | 使用 CMake 执行无覆盖移动，保留发布事务并完成 CMD/CMake 优先审计。 |
+| Non-goals | 产品源码、发布件、原生测试夹具、桌面和测试权限配置均不在范围内。 |
+| Reference Baseline | `dd6ca1ef` 的发布工具及 T38 正式七件。 |
+| Candidate Proposal | [CMD 和 CMake 优先的工具审计](../proposals/tooling-cmake-first.md) |
+| Files And ABI Surface | 发布工具、操作文档、工具审计台账。产品 ABI 不变。 |
+| Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[文档](../rules/DOCUMENT.md)。 |
+| Verification | 仓库内独立两处目录验证移动、冲突、成功和中途回滚，真实发布目录只读校验。 |
+| Expected Markers | 无覆盖失败、字节恢复、退役备份及发布前后摘要均与合同一致。 |
+| Asset Needs | 复用正式包作只读对照，使用自建临时发布夹具。 |
+| Reporting Requirements | 逐项给出工具保留理由、可迁移项和未运行范围，保留失败证据。 |
+| Stop Conditions | 替代方式覆盖目标或无法恢复时保留既有事务语义并记录。 |
+| Exit Criteria | 发布已不用临时 C 编译，场景实测通过，工具审计和远端复核完成。 |
+| Original Owner Request | 用 CMake 替换发布时临时编译的 C 工具并实测无覆盖、冲突和回滚，其余工具按 CMD/CMake 优先审计，先保留原生测试夹具。 |
+| Similar-Issue Sweep | 检查基线脚本、CI、发布模块、构建入口和 Job 所有权的生产调用方。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
-- Last allocated T: 39
+- Last allocated T: 40
 - Last allocated Td S: 21
 - Last allocated T18 S: 64
 - Last allocated T19 S: 3
@@ -260,7 +281,8 @@ Git 跟踪的 Python 与 PowerShell 均归零。实际范围、管理员和完�
 - Last allocated T37 S: 9
 - Last allocated T38 S: 1
 - Last allocated T39 S: 4
-- Open task: 当前无活动任务包。M0 T39 已完成。
+- Last allocated T40 S: 1
+- Open task: M0 T40 S1。
 
 ## Technical Baseline
 

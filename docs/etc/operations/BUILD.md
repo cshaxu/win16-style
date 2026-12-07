@@ -66,8 +66,9 @@ RCDATA 3为四产物的项目LICENSE，RCDATA 4为两个DLL的完整MinHook/HDE 
 node tools/publish_package.js --package build/t9-package/candidate-new/candidate --build-result build/t9-package/candidate-new/result.json --run-name publish-new
 ```
 
-`--validate-only`只检查干净构建、包身份与目标路径。正式发布保存两处旧文件和
-摘要，失败记录为 incomplete。发布后从 `O:/winnt` 直接运行相关探针，并核对两处发布
+`--validate-only`只检查干净构建、包身份与目标路径。正式发布通过 CMake 无覆盖移动
+保存两处旧文件并部署新文件。失败时逆序恢复，结果记录原始错误及回滚错误。发布阶段无需额外
+编译辅助程序。发布后从 `O:/winnt` 直接运行相关探针，并核对两处发布
 文件与包的摘要；下面的同包回归随后执行，失败不能标为通过或收口。
 
 同包运行验证使用独立观察/控制器，将候选包作为实际参数；默认执行脚本登记的

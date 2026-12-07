@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { writeJson } = require('./package_worker');
 const { assertRegularPath } = require('./windows_paths');
-const { requiredTool, resolveCompiler } = require('./build_core');
+const { requiredTool } = require('./build_core');
 
 const hash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const currentHash = (file) => fs.lstatSync(file, { throwIfNoEntry: false }) ? hash(file) : null;
@@ -49,23 +49,14 @@ function planPublication(destinations, scratch, contract, baseline, tested) {
     return records;
 }
 
-function exclusiveMove(scratch) {
-    // libuv rename on Windows can overwrite the destination. MoveFileW
-    // preserves the same-volume, no-replace semantics of the old publisher.
-    const ccache = requiredTool('ccache.exe');
-    const compiler = resolveCompiler(process.env.WIN16STYLE_GCC64, 'x86_64-w64-mingw32', ccache);
-    const source = path.join(__dirname, '../tests/lib-win32/process_job.c');
-    const executable = path.join(scratch, 'publish-move.exe');
-    const env = { ...process.env, CCACHE_DIR: path.resolve(__dirname, '../build/.ccache') };
-    execFileSync(ccache, [compiler, '-std=c17', '-Wall', '-Wextra', '-Werror', '-municode', source, '-o', executable],
-        { env, windowsHide: true, timeout: 30000 });
-    return (from, to) => execFileSync(executable, ['--move-new', from, to], { windowsHide: true, timeout: 15000 });
-}
-
 function publish(packagePath, destinations, scratch, contract, tested, records, evidence) {
+    const cmake = requiredTool('cmake.exe');
+    const moveScript = path.join(__dirname, 'move_without_replace.cmake');
+    const moveNew = (from, to) => execFileSync(cmake, [
+        `-DSOURCE=${from}`, `-DDESTINATION=${to}`, '-P', moveScript,
+    ], { windowsHide: true, timeout: 15000 });
     fs.mkdirSync(path.dirname(scratch), { recursive: true });
     fs.mkdirSync(scratch);
-    const moveNew = exclusiveMove(scratch);
     const receipt = path.join(scratch, 'result.json');
     for (const record of records) {
         if (!record.expected) continue;
