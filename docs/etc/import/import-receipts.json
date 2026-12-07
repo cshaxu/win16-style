@@ -2153,10 +2153,10 @@
       "notice": "Project-authored C17/Python native integration fixture, MIT"
     },
     {
-      "path": "tests/run16s-exe/wait.py",
+      "path": "tests/run16s-exe/wait_contract.c",
       "source": null,
       "source_blob": null,
-      "sha256": "0c67e9ab553b7eccd0d6ba7b8874ecfd345897dd216011941aca4850dd0269c3",
+      "sha256": "01c6acbaba4cde857dfd121c4b8f3677e9e9d53d25711aae940114b1feb9e799",
       "disposition": "authored",
       "review": "T6 S3 held native CUI/GUI target and actual cmd/event/console-membership wait contract; explicit same-batch DLL staging and failure stdout/stderr capture; console membership is authoritative in headless contexts with NULL console HWND; check parent liveness before membership; M0 T25 S1: style selection and experimental Windows 2000 integration; T25 S2 shared runtime extraction",
       "notice": "Project-authored C17/Python native integration fixture, MIT"

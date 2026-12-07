@@ -1195,9 +1195,12 @@ if(BUILD_TESTING)
     add_executable(wait-gui-target WIN32 tests/run16s-exe/wait_target.c)
     target_compile_definitions(wait-gui-target PRIVATE WAIT_GUI)
     target_link_options(wait-gui-target PRIVATE -municode)
-    add_test(NAME launch/wait COMMAND ${test_driver} --name launch/wait -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/wait.py
-      $<TARGET_FILE:run16s>
-      ${WIN16STYLE_X86_BUILD}/wait-target.exe $<TARGET_FILE:wait-target> $<TARGET_FILE:wait-gui-target>)
+    plain_test(wait-contract tests/run16s-exe/wait_contract.c)
+    add_test(NAME launch/wait COMMAND ${test_driver} --name launch/wait --
+      ${CMAKE_COMMAND} "-DWAIT_CONTRACT=$<TARGET_FILE:wait-contract>" "-DLAUNCHER=$<TARGET_FILE:run16s>"
+      "-DSHARED32=${WIN16STYLE_X86_BUILD}/ntwshk32.dll" "-DSHARED64=$<TARGET_FILE:ntwshk>"
+      "-DTARGET32=${WIN16STYLE_X86_BUILD}/wait-target.exe" "-DTARGET64=$<TARGET_FILE:wait-target>"
+      "-DTARGET_GUI=$<TARGET_FILE:wait-gui-target>" -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/wait_contract.cmake)
     set_tests_properties(launch/wait PROPERTIES TIMEOUT 190 RUN_SERIAL TRUE)
   endif()
   add_executable(launch-unwind tests/lib-win32/process-hook/unwind.c ${process_hook_root}/unwind.c)

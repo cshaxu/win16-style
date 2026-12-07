@@ -39,7 +39,7 @@
 | `tests/run16s-exe/long_path.py` | CTest 和包测试的长路径用例 | S2 改用 CMake；保留扩展路径、实际进入和原退出码 |
 | `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
 | `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
-| `tests/run16s-exe/wait.py` | CTest 启动等待契约 | S2 保持进程观察和超时语义 |
+| `tests/run16s-exe/wait.py` | CTest 启动等待契约 | CMake 预置双位宽包，原生夹具验证进程与事件 |
 | `tests/run16s-exe/window_band.py` | CTest 的窗口层级 | S2 改用 CMake，双侧跳过由 CTest 消费 |
 | `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
 | `tests/tooling/package_progress_lock.ps1` | 包测试进度锁自测 | S4 随进度管理迁移 |
@@ -129,3 +129,9 @@
 - `O:/winnt` 的七件发布副本和本机双位宽构建的七件副本，均已与旧 Python 校验器逐字段对照。两个版本均给出相同的文件摘要、导入清单、24 个 PNG 及 13 个掩模验证结果。
 - 在副本上分别验证了错误版本、混合构建、额外文件、目录联接及内嵌 PNG 损坏的拒绝路径。现行 Build-Core 双位宽增量执行通过，两个 `core/abi` 用例均通过。未执行发布写入。
 - 剩余 Python 2 个、PowerShell 12 个。
+
+## 启动等待契约
+
+- CTest 用 CMake 预置两种位宽的候选 DLL 和 Win16 主题。等待测试需要 Win32 命名事件、进程句柄及共享控制台成员查询，交由编译后的原生夹具执行，包测试复用同一夹具。
+- 从 `O:/winnt` 实测 x86/x64 控制台目标均等待释放并传回 42，GUI 目标仍运行时启动命令已返回 0。CTest 同样通过。失败日志、进程身份和原有超时保留，未创建私有桌面。
+- 剩余 Python 1 个、PowerShell 12 个。
