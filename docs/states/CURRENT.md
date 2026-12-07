@@ -231,26 +231,9 @@ M0 T39 S2 的测试入口迁移已在远端 `62f8f24f` 复核，已跟踪 Python
 M0 T39 S3 已完成双位宽构建入口与公共库矩阵迁移。公共库原生矩阵 13 项均通过。
 [迁移台账](../proposals/script-consolidation.md#s3-双位宽构建入口)记录验证边界。
 
-## M0 T39 S4 Packet
-
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 用户确认关闭 T38 并准入脚本审计及实施。 |
-| Objective | 迁移打包、发布和包回归，清理剩余脚本并终审调用方。 |
-| Non-goals | 不变更产品功能、ABI、发布文件集合或已有的 Win32 验证范围。 |
-| Reference Baseline | S2 远端基线 `62f8f24f`，保留用户本地的对话框稿及额外主题目录。 |
-| Candidate Proposal | [脚本精简与迁移](../proposals/script-consolidation.md) |
-| Files And ABI Surface | 清单、脚本、测试注册、来源回执和操作文档。 |
-| Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[文档](../rules/DOCUMENT.md)。 |
-| Verification | 双位宽干净快照、候选身份、发布预检和回滚、用例计划及适用原生回归；不启动私有桌面。 |
-| Expected Markers | 双位宽候选七件摘要一致，负例和回滚复验，逐项记录跳过。 |
-| Asset Needs | 复用既有测试资源及正式七件。 |
-| Reporting Requirements | 逐项记录脚本现状、调用方、处置决定和验证。 |
-| Stop Conditions | 仍有唯一有效用例或被现有入口调用的脚本保留到对应迁移验证通过。 |
-| Exit Criteria | 每个剩余脚本均有处置记录，现行入口和文档同步，适用断言及远端可复核。 |
-| Original Owner Request | 审计所有脚本，能删则删；PowerShell 和 Python 优先改 CMD 或 CMake，不能满足时有条件转 JavaScript。 |
-| Similar-Issue Sweep | 对照 Git 跟踪文件、CMake、CI、包工具、测试和操作文档，识别模块导入、手工入口与历史引用。 |
+M0 T39 S4 和 T39 已收口。双位宽干净候选、七件预检、发布回滚对照和 8 项冻结包回归通过。
+Git 跟踪的 Python 与 PowerShell 均归零。实际范围、管理员和完整包矩阵的未运行项、
+保留的本地文件以及发布摘要对照见 [S4 收口记录](../proposals/script-consolidation.md#收口记录)。
 
 ## Identifier State
 
@@ -277,7 +260,7 @@ M0 T39 S3 已完成双位宽构建入口与公共库矩阵迁移。公共库原�
 - Last allocated T37 S: 9
 - Last allocated T38 S: 1
 - Last allocated T39 S: 4
-- Open task: M0 T39 S4。
+- Open task: 当前无活动任务包。M0 T39 已完成。
 
 ## Technical Baseline
 

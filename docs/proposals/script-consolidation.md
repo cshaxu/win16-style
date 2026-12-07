@@ -170,3 +170,43 @@ CMake 与 CMD 继续承担工具链执行和静态门禁。上述调度需保留
 另验证空参数、引号、反斜杠、Unicode、精确环境跳过、超时和缺少标记。
 管理员入口均实测非管理员退出 77。完整集成和管理员私有桌面路径本次未执行。
 发布事务在独立目录上验证成功、冲突拒绝和中途失败回滚。
+
+### 保留的 JavaScript
+
+这些文件均使用 Node.js 标准库。模块与调用它的入口共用进程及数据契约。
+
+| 文件 | 保留理由 |
+| --- | --- |
+| `tests/lib-win32/verify_matrix.js` | 保留矩阵逐例参数、超时、状态和日志。 |
+| `tests/ntw16s-dll/virtual_print.js` | 有界等待文件与 PDF 检查，并返回退出 77。 |
+| `tests/run16s-exe/cli_failures.js` | 保留空参数、Unicode、原始参数尾串和双输出流。 |
+| `tests/run16s-exe/theme_dialog_policy.js` | 复用原生资源夹具，编排多个策略、进程与输出。 |
+| `tests/tooling/package_case_selection.js` | 覆盖真实选择器及精确跳过条件。 |
+| `tests/tooling/package_progress_lock.js` | 覆盖真实写入接口与原生共享锁。 |
+| `tests/tooling/test_runner.js` | 对驱动实测参数、退出码、环境和时限。 |
+| `tools/build_core.js` | 后台启动、工具链解析、结果回执。构建步骤由 CMD 执行。 |
+| `tools/build_package.js` | 双宽干净快照、来源哈希、依赖流和候选身份。 |
+| `tools/check_core_binary.js` | 双宽 PE、导入、导出及版本资源核对。 |
+| `tools/check_package.js` | 七件目录、资源、构建身份和摘要核对。 |
+| `tools/package_cases.js` | 将同一清单装入实际路径，供预览与回归共用。 |
+| `tools/package_fixtures.js` | 在有所有权的临时目录内准备和核对选定夹具。 |
+| `tools/package_plan.js` | 同一规则校验用例规划、发布覆盖与精确跳过。 |
+| `tools/package_progress.js` | 为原生共享锁接口统一编码 JSON 和处理退出码。 |
+| `tools/package_publication.js` | 两处发布的分阶段部署、摘要与回滚。 |
+| `tools/package_worker.js` | 打包、发布、回归共用后台工作目录和结果。 |
+| `tools/pe_image.js` | 共用 PE 和嵌入图像二进制读取。 |
+| `tools/publish_package.js` | 验证证据、候选身份、发布位置和模式。 |
+| `tools/run_test.js` | CTest 子进程的原生参数、输出与退出值传递。 |
+| `tools/test_global.js` | 共用管理员令牌边界、两宽检查与 ETW 结果。 |
+| `tools/test_package.js` | 并行调度、进程树边界和七件前后摘要。 |
+| `tools/verify_governance.js` | 保留结构化治理规则及预期拒绝原因。 |
+| `tools/verify_source_manifest.js` | 处理 Git 二进制对象、来源回执及精确负例。 |
+| `tools/windows_paths.js` | 共用路径祖先类型和 Windows 重解析点检查。 |
+
+### 收口记录
+
+- 最终干净快照完成 x86/x64 MinGW、Ninja、ccache 构建和 ABI 门禁。原生经典主题门禁、过程与样式归档边界、来源和治理检查均通过。依赖追踪分别确认 1,354 和 1,508 项输入。前次沙箱触发的绘制断言及旧调度的 Ninja 输出缓冲上限均有实际对照。
+- 最终同批候选通过七件身份、文件来源及发布退役路径预检，同一冻结树下 8 项非私有桌面回归通过。完整包计划和管理员私有桌面测试保留，未计入通过项。上游对照在当前树仍报告任务前已有的 `payload.c` 差异。
+- 四份主题与现行发布逐字节一致。三个 PE 的加载字节在排除 COFF 时间戳及符号索引、PE 校验和、导出目录时间戳后与现行发布一致。两处现行七件均与 T38 发布清单一致。
+- Git 跟踪的 Python 由 27 个减至 0，PowerShell 由 15 个减至 0。现行脚本余 13 个独立 CMake 脚本及 25 个 JavaScript 文件，CI 使用 CMD。本地 Python 草稿和三个附加主题目录保留。正式安装不作替换。
+- 本轮约 844 MB 临时干净树、候选和探针已清理。保留稳定 `build/.ninja`、`build/.ccache` 及其他任务的文件。
