@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.25)
+
+if(NOT DEFINED ROOT)
+  get_filename_component(ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+endif()
+
+function(verify_resource relative_path expected)
+  set(path "${ROOT}/${relative_path}")
+  file(SHA256 "${path}" actual)
+  if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Original resource bytes differ: ${relative_path}")
+  endif()
+endfunction()
+
+set(resources "src/lib-win32-style/appearance/win3x/resources")
+verify_resource("${resources}/combo_glyph.h" 75b05a50bf02bbc8fcbd6c6f84948fcdbf82fa7f0fbbfc590a6e4eb94c3ffe34)
+verify_resource("${resources}/control_glyphs.h" 75031b93af2382f8ce1f47d971f32efdfe00cb7000e0db09ef878a1b50adff83)
+verify_resource("${resources}/frame_buttons.h" e7a472d76858c3d01fb1501a34d958ccd8337c8d8ccc36893c17ef9222bac0c5)
+verify_resource("${resources}/menu_glyphs.h" 03922a10b6a7b46e1792852b93f1e1590d45546a57a63cead41fb7b0f0eefa4e)
+verify_resource("${resources}/scroll_glyphs.h" a748e7d89d52abf6225403244971da442c5b391ab877d1f248ddf2ca96001d40)
+verify_resource("src/ntw16s-dll/resources.md" 211d1d1d85e65bef001990fb229bd5959e272e1992b95d9086acc7c67716b6a7)
+message("Original resource identity PASS: 5 headers and original provenance, byte-exact")

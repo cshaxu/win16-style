@@ -1,0 +1,82 @@
+# 脚本精简与迁移
+
+用户确认关闭 T38 后准入。以 `f058af2c` 冻结清单。每项按实际调用方判断，优先删除，再选 CMake 或 CMD。涉及复杂的进程编排、跨机器一致的参数转义或二进制结构解析时，先评估 CMake 和 CMD，记录无法等价实现的具体行为后才使用 JavaScript。保留现有行为、诊断、失败退出和超时。一次性研究脚本从正常工具树退役，历史由 Git 保存。
+
+| 顺序 | 范围 | 完成标准 |
+| --- | --- | --- |
+| S1 | 清单、历史研究脚本、单步骤判定 | 核对当前引用，退役无现行职责的脚本，保留并复验已有断言。 |
+| S2 | CTest 驱动与原生测试适配 | 保持实际测试的参数、退出码、超时和跳过语义，核对双位宽测试清单和结果。 |
+| S3 | 构建、依赖与来源检查、CI | 保持 Ninja/ccache、源与资源指纹、ABI 门禁和故障退出；有代表性的正负例。 |
+| S4 | 打包、发布、包回归和最终清扫 | 验证快照身份、双位宽、七件、发布与恢复、并行隔离；删除旧入口、更新操作文档，核对剩余解释器依赖。 |
+
+## 冻结清单
+
+以 Git 跟踪文件为单位，覆盖 15 个 PowerShell、27 个 Python、4 个 CMake 文件及 1 个工作流。两项带 shebang 的文件已计入 Python。清单里的拟迁移项须在替代调用方验证后才删除。
+
+| 文件 | 当前职责和入口 | 处置 |
+| --- | --- | --- |
+| `CMakeLists.txt` | 主构建与 CTest | 保留，收敛解释器依赖 |
+| `tests/lib-win32/CMakeLists.txt` | 公共库测试 | 保留 |
+| `tests/lib-win32/process-hook/portable/CMakeLists.txt` | 可移植测试构建 | 保留 |
+| `tools/build_cache.cmake` | Ninja 工具链缓存配置 | 保留 |
+| `.github/workflows/governance.yml` | 仓库治理和来源 CI | 保留工作流，迁移步骤 |
+| `tests/demo-exe/boundary.py` | CTest 及包测试的 demo 对照 | S2/S4 共用判定 |
+| `tests/integration/vb5_checklist_compare.py` | 可选 VB5 外部样本研究 | 退役 |
+| `tests/integration/vb5_custom_compare.py` | 可选 VB5 外部样本研究 | 退役 |
+| `tests/integration/vb5_picture_compare.py` | 可选 VB5 外部样本研究 | 退役 |
+| `tests/integration/vb5_sorted_compare.py` | 可选 VB5 外部样本研究 | 退役 |
+| `tests/integration/vb6_sorted_combo_compare.py` | 可选 VB6 外部样本研究 | 退役 |
+| `tests/integration/vb_disabled_picture_compare.py` | 可选 VB6 外部样本研究 | 退役 |
+| `tests/integration/vb_picture_compare.py` | 可选外部样本及上述脚本共享读图 | 同组退役 |
+| `tests/lib-win32/process-hook/verify-upstream.py` | 公共库 README 的上游差异验证 | S3 核对与仓库来源工具复用 |
+| `tests/lib-win32/verify-matrix.ps1` | 公共库 README 的工具链矩阵入口 | S3 收敛构建入口 |
+| `tests/ntw16s-dll/painter_negative.py` | CTest 泄漏拒绝对照 | S1 迁入 CMake |
+| `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2/S4 迁移 |
+| `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 验证环境控制与恢复再迁移 |
+| `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
+| `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2/S4 共用判定 |
+| `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | S2/S4 共用判定 |
+| `tests/run16s-exe/long_path.py` | 长路径整合测试 | S2/S4 验证 Unicode 与清理 |
+| `tests/run16s-exe/shell_handle.py` | CTest 和包测试的 Shell 句柄 | S2/S4 共用判定 |
+| `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
+| `tests/run16s-exe/wait.py` | CTest 启动等待契约 | S2 保持进程观察和超时语义 |
+| `tests/run16s-exe/window_band.py` | CTest 和包测试的窗口层级 | S2/S4 共用判定 |
+| `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
+| `tests/tooling/package_progress_lock.ps1` | 包测试进度锁自测 | S4 随进度管理迁移 |
+| `tests/tooling/test_runner.py` | CTest 驱动自测 | S2 随驱动迁移 |
+| `tools/Build-Core.ps1` | 双位宽构建入口及包构建调用 | S3 迁移 |
+| `tools/Build-Package.ps1` | 正式包构建入口 | S4 迁移 |
+| `tools/Publish-Package.ps1` | 正式包原子更新与恢复 | S4 迁移 |
+| `tools/Select-PackageCases.ps1` | 包验证与发布选择 | S4 共用选择器 |
+| `tools/Set-PackageProgress.ps1` | 包测试进度和并发锁 | S4 验证锁的生命周期 |
+| `tools/Test-BuildExitCode.ps1` | 手工构建退出码对照，其中仍读取已退役的 Probe-Toolchain | S3 用实际构建入口覆盖正负非零退出码，再退役 |
+| `tools/Test-GlobalElevated.ps1` | 手工提权的正式托盘用例 | S4 评估是否有等价原生入口 |
+| `tools/Test-GlobalHeadless.ps1` | 手工无桌面的全局用例 | S4 评估和现有测试的重叠 |
+| `tools/Test-Package.ps1` | 包测试公开入口 | S4 迁移 |
+| `tools/Test-Vb6-BoundData.ps1` | 手工 VB6 数据绑定实测 | S2 核对现有原生用例的覆盖 |
+| `tools/Verify-Governance.ps1` | CI 和构建文档治理 | S3 迁移，保持负例 |
+| `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | S3 核对 objdump/CMake 与二进制解析需要 |
+| `tools/check_package.py` | 构建、发布和测试的整包契约 | S4 随正式包入口迁移 |
+| `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | S3 评估并整合重复边界检查 |
+| `tools/check_style_boundary.py` | 构建的样式依赖边界 | S3 同上 |
+| `tools/run_test.py` | CTest 主驱动 | S2 保持输出、退出码和跳过语义 |
+| `tools/verify_resource_identity.py` | 构建的资源身份 | S1 提前迁入 CMake，打包调用更新，六个实际改字节负例单独执行 |
+| `tools/verify_source_manifest.py` | 构建和 CI 的来源审计 | S3 迁移，逐项保留验证及已有负例 |
+
+完整任务收口前复查所有现行入口、工作流和文档。每个 JavaScript 脚本单列使用理由。当前发布契约、二进制与主题资源独立于脚本迁移。历史记录保留其真实旧命令。
+
+## S1 处置和验证
+
+- 七个 VB 比较器只处理 T18 的可选外部样本。用 `git grep` 核对 CMake、包工具、测试和现行文档后，仅找到同组脚本互相导入。原有 VB 原生夹具和测试注册保留。
+- `separate_paths.py` 无现行调用方，要求启动器接收两个样式 DLL 和两个共享 DLL，当前正式包无法满足其旧输入。现有包里的后代传播用例保留。
+- 绘制泄漏负例的 CMake 替代仍断言退出状态 1、实际引入泄漏和绘制检查拒绝。x86 及 x64 的正常绘制和泄漏负例各通过两项。
+- CMake 资源验证使用原有六个 SHA-256，经实际打包入口调用。原样文件通过，在独立临时目录逐份追加一个字节，六个改动文件均被拒绝。未改动原图及来源说明。
+- 来源清单通过，原有 23 项拒绝用例、CRLF 负例和 9 项第三方来源用例均通过。删除的当前来源回执只涉及项目自写脚本。治理自测通过 13 个负例。
+- Python 净减少 10 个，剩余 17 个。PowerShell 15 个进入后续迁移。S1 保留了用户已有的主题对话框测试修改和三个额外主题目录。
+- 双位宽干净 Ninja/ccache 构建和 ABI 检查通过，x86 命中 967、x64 命中 1052，两宽均为 0 未命中。干净树复跑泄漏负例，两宽各通过一次。七件副本单独通过现有包契约检查。四个主题与发布版逐字节相同；三个 PE 的加载映像在排除链接时间戳、校验和与 COFF 调试符号数据后相同。两处已发布七件均仍匹配 T38 发布摘要，本阶段未替换发布件。
+- 默认整包构建流程因 `core-style-classic-theme` 的 `rendered` 断言退出 1。对同样字节的主题，T38 缓存基线与干净构建都在同一行失败，保留原检查。本阶段只声明双宽编译、脚本回归和独立包契约通过。
+
+## 迁移约束
+
+- 测试驱动返回实际子进程退出码，现有测试包含 77 和 42。仓库最低 CMake 为 3.25，`cmake_language(EXIT)` 从 3.29 才可用。候选替代须同时核对退出码、独立工作目录、空参数和原样输出。处置前比较 CMD 转发与直接调用子进程的少量 JavaScript。
+- CMD 可作为固定工具的薄入口。当前构建脚本已生成 CMD 命令供 Ninja 和 CTest 执行，迁移应先复用它。包测试的并行进程、逐例超时、快照和锁属于独立的迁移验证范围。

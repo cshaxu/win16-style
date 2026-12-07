@@ -1436,7 +1436,7 @@
       "path": "src/ntw16s-dll/README.md",
       "source": null,
       "source_blob": null,
-      "sha256": "e1f4088757742fd98122a4e76f0e0ea3e11a977245b7b4899dc2d91499571f59",
+      "sha256": "1a483cf7737efe6e6ba2560fec4fbec2140b7d2b1f0dea42b7329c2a0e46e1dc",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T6 S2 original resources restored per owner request; T17 S3 exact runtime-owned plain VB6 CheckBox; reuse existing glyph/font painter, preserve native Value/events; unsupported graphical variants and live transition retire to native; independent C non-superclass regression and optional actual Actor observer; no external code or original resources changed; T17 S4 actual original-author VB5/6 intrinsic observations: exact runtime50 Command/Check/Option/Frame/Edit and runtime60 Option, existing glyph/font/DC scope; own native observer and C grouping/wrong-runtime negatives; no external implementation or resources copied; T17 S5 wrapper support and explicit native-child font lifetime contract; notices and original resources retained; T17 S7 exact VB5 file-list roles and bounded owner-draw DC ownership; self-contained dual-width text/image/input/resource tests and optional authentic sample witness; no external implementation or original resources changed; T17 S8 exact observed VB6 FileListBox/DirListBox roles, dual-version file protocol models and authentic private-activation witness; native image/font/data ownership and original notices preserved; T17 S9 exact runtime PictureBox label-only scope and owned native test witness; no external code/resources copied; T17 S10 exact runtime graphical CommandButton ODT_BUTTON/DC primitive scope, preserved native API semantics and self-contained C/optional real observations; no external code/resources copied; T23 S1 standard Notepad propagation documentation",
       "notice": "Project-authored, repository MIT"
@@ -1883,10 +1883,10 @@
       "notice": "Project-authored fixed-source fixture; original comments retained"
     },
     {
-      "path": "tests/ntw16s-dll/painter_negative.py",
+      "path": "tests/ntw16s-dll/painter_negative.cmake",
       "source": null,
       "source_blob": null,
-      "sha256": "46cabf843c3035c1d81da9871c7abf2bbe25071eb8281650fbed71d3d053d062",
+      "sha256": "615986c97704919342fe4afceec9bf96fa3d33cab4f989f8e5cfe28a5d9887cc",
       "disposition": "authored",
       "review": "T6 S1 explicit deliberate-leak rejection; docs/history/M0-T6-S1-package.md",
       "notice": "Project-authored fixture, repository MIT"
@@ -2889,42 +2889,6 @@
       "notice": "Project-authored C17 native test; no external source or resources copied",
       "review": "T18 S64 VB6 checklist public protocol model and bounded pixel/state/negative cases; fixture is not an actual VB runtime; T18 S64 disabled checkbox list state and matching source offsets; T18 S64 reentrant window state and parent revalidation, disable/style negative and reparent lifecycle model; T18 S64 P19 scoped VB6 checkbox list text and retirement witness; T18 S64 P22 mixed-script fallback witness; T18 S64 P23 real VB5 checkbox list; T18 S64 P55 witnessed VB6 144 DPI geometry; T18 S64 P57 witnessed VB5 144 DPI geometry; T26 S2 mechanical path/include relocation",
       "sha256": "6a00b823e0c889bcfe4bef17de0b419dc79450c85c74a892cd5e25c60653dee7"
-    },
-    {
-      "path": "tests/integration/vb5_picture_compare.py",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a0f6a1bd4377dbb22bea1ab6b260eb980466a21815443a24f35611c3af8035f6",
-      "disposition": "authored",
-      "review": "T18 S64 P25 optional real VB5 picture-state pixel comparator; T18 S64 P26 pressed-state image witness",
-      "notice": "Project-authored test; optional external sample not redistributed or required"
-    },
-    {
-      "path": "tests/integration/vb5_checklist_compare.py",
-      "source": null,
-      "source_blob": null,
-      "sha256": "397b77e43c4a14edc056dd6c6ce67ff4dd74da35647412bd499a8610505d80ca",
-      "disposition": "authored",
-      "review": "T18 S64 P27 optional real VB5 checklist original glyph pixel comparison",
-      "notice": "Project-authored test; optional research sample is not redistributed or required"
-    },
-    {
-      "path": "tests/integration/vb5_sorted_compare.py",
-      "source": null,
-      "source_blob": null,
-      "sha256": "133a056c9ea727abfe7c45a0193745e0f890ea068f55f67f55fca8b8742df593",
-      "disposition": "authored",
-      "review": "T18 S64 P28 optional VB5 sorted list capture comparison",
-      "notice": "Project-authored test; optional external sample not redistributed or required"
-    },
-    {
-      "path": "tests/integration/vb6_sorted_combo_compare.py",
-      "source": null,
-      "source_blob": null,
-      "sha256": "3628edbe7c7d78c0eeced4d9a063b1e5ab8ab62164e6d6609db2cccd0cb10d74",
-      "disposition": "authored",
-      "review": "T18 S64 P29 optional real VB6 sorted combo list capture comparison",
-      "notice": "Project-authored test; optional external sample not redistributed or required"
     },
     {
       "path": "tests/ntw16s-dll/vb_mdi.c",
@@ -6045,15 +6009,6 @@
       "source": null,
       "source_blob": null,
       "sha256": "231bafb2305af1023444d1def0b7db208e9d11a97520fe6cbab60cb9c0cd331e",
-      "disposition": "authored",
-      "review": "T25 S2 shared runtime and native verification",
-      "notice": "Project-authored; no imported artwork"
-    },
-    {
-      "path": "tests/ntwshk-dll/separate_paths.py",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a1c1e39bfe5ecde3027d9c76d86b42e0af1cfc2494a5dd13d3844d602d860c4f",
       "disposition": "authored",
       "review": "T25 S2 shared runtime and native verification",
       "notice": "Project-authored; no imported artwork"

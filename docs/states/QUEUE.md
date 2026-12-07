@@ -13,6 +13,8 @@ CURRENT 是唯一活动工作权威；本文件拥有顺序，各 proposal 拥�
 
 [Win32 范围整理](../proposals/win32-only.md)已按用户要求准入，活动范围见 [CURRENT](CURRENT.md)。
 
+[脚本精简与迁移](../proposals/script-consolidation.md)已按用户要求准入，活动范围见 [CURRENT](CURRENT.md)。
+
 [MSStyles v3／v4 主题加载与应用（Luna／Aero）](../proposals/msstyles-v3-v4.md)
 已按验证范围收口，见 [CURRENT](CURRENT.md)。
 

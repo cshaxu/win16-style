@@ -87,7 +87,7 @@ pwsh -NoProfile -File tools/Test-Package.ps1 -RunName package-test-new -Package 
 `passed-focused-with-skips`，并列出请求、执行和未运行的用例；它不能与
 `-FullIntegration`同时使用，也不能替代T收口的完整集成与独立core矩阵。
 
-原图形资源检查：`python tools/verify_resource_identity.py --self-test`。两DLL须包含
+原图形资源检查运行 `cmake -P tools/verify_resource_identity.cmake`。两DLL须包含
 全部18个原始栅格表及RCDATA5完整来源说明；禁止构建时生成替代图形。
 
 run16s保持Console子系统，交互cmd自然等待启动器；控制台目标默认同步，GUI目标

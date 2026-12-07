@@ -16,7 +16,7 @@ scroll_glyphs.h；禁止自绘近似、重采样后回写、生成器覆盖或�
 历史自编替代方案已被用户否决，历史交付记录保留但不再作为当前外观完成依据。
 其他源码保留原有声明；当前MinHook/HDE遵循独立固定清单及完整BSD声明。
 
-以tools/verify_resource_identity.py校验五头及原说明的固定摘要；来源清单和
+以 `tools/verify_resource_identity.cmake` 校验五个头文件及原说明的固定摘要。来源清单和
 回执拒绝replace或修改后假称retain。包校验同时核对两DLL内18个原始栅格表，
 不能只看文件名或生成器自己比对自己。窗口布局、字体及DPI行为另按实际绘制
 验收，不把资源相同扩张为所有运行环境像素完全相同。

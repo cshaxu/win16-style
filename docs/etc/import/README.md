@@ -33,4 +33,4 @@ TsudaKageyu/minhook v1.3.4 commit c3fcafdc10146beb5919319d0683e44e3c30d537。
 新后端已在T6 S1完成整包构建，旧Detours已退休；当前交付与验证以CURRENT为准。
 
 T6 S2用户否决五资源自绘替代，要求原样保留固定来源资源；五头和原resources.md
-使用retain，字节身份由tools/verify_resource_identity.py与清单/回执共同核验。
+使用 retain，字节身份由 `tools/verify_resource_identity.cmake` 与清单和回执共同核验。

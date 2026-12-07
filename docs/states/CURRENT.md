@@ -222,10 +222,31 @@ M0 T37 质量修复已逐项复核。结构调整、重复消除、短路证据�
 
 M0 T38 S1 已收口。产品范围为 Win32，正式包与现有 Win32 回归已验证。见 [T38 S1 交付](../history/M0-T38-S1-win32-only.md)。
 
+## M0 T39 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New |
+| Admission And Approval | 用户确认关闭 T38 并准入脚本审计及实施。 |
+| Objective | 冻结脚本清单，退役已确认的一次性脚本，并用 CMake 接管可直接表达的原有测试判定。 |
+| Non-goals | 不变更产品功能、ABI、发布文件集合或已有的 Win32 验证范围。 |
+| Reference Baseline | T38 远端基线 `f058af2c`，保留用户的对话框测试改动及额外主题目录。 |
+| Candidate Proposal | [脚本精简与迁移](../proposals/script-consolidation.md) |
+| Files And ABI Surface | 清单、脚本、测试注册、来源回执和操作文档。 |
+| Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[文档](../rules/DOCUMENT.md)。 |
+| Verification | 检查当前调用方和历史引用，双位宽复验迁移的测试，保留其失败判定及超时，用源码检查和双宽回归完成交付。 |
+| Expected Markers | 原有 deliberate-leak 拒绝标记、来源清单与文档治理通过。 |
+| Asset Needs | 复用既有测试资源及正式七件。 |
+| Reporting Requirements | 逐项记录脚本现状、调用方、处置决定和验证。 |
+| Stop Conditions | 仍有唯一有效用例或被现有入口调用的脚本保留到对应迁移验证通过。 |
+| Exit Criteria | S1 清单逐项可追溯，已退役脚本没有现行入口，替代检查与原检查语义相同。 |
+| Original Owner Request | 审计所有脚本，能删则删；PowerShell 和 Python 优先改 CMD 或 CMake，不能满足时有条件转 JavaScript。 |
+| Similar-Issue Sweep | 对照 Git 跟踪文件、CMake、CI、包工具、测试和操作文档，识别模块导入、手工入口与历史引用。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
-- Last allocated T: 38
+- Last allocated T: 39
 - Last allocated Td S: 21
 - Last allocated T18 S: 64
 - Last allocated T19 S: 3
@@ -246,7 +267,8 @@ M0 T38 S1 已收口。产品范围为 Win32，正式包与现有 Win32 回归已
 - Last allocated T36 S: 5
 - Last allocated T37 S: 9
 - Last allocated T38 S: 1
-- Open task: 当前无活动任务包。M0 T38 已完成。
+- Last allocated T39 S: 1
+- Open task: M0 T39 S1。M0 T38 已按用户确认收口。
 
 ## Technical Baseline
 

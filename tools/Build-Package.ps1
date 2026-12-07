@@ -52,7 +52,7 @@ try{
         if($LASTEXITCODE){throw 'Public style boundary gate failed'}
         & python (Join-Path $clean 'tools/verify_source_manifest.py') --self-test
         if($LASTEXITCODE){throw 'Snapshot source gate failed'}
-        & python (Join-Path $clean 'tools/verify_resource_identity.py') --self-test
+        & cmake -P (Join-Path $clean 'tools/verify_resource_identity.cmake')
         if($LASTEXITCODE){throw 'Snapshot glyph gate failed'}
         & (Join-Path $clean 'tools/Verify-Governance.ps1') -SelfTest
         & (Join-Path $clean 'tools/Build-Core.ps1') -Worker -TaskRoot "t$Task-package" -RunName clean-build -TestPattern '^core/abi$' -CacheRoot (Join-Path $repo 'build/.ccache') -TimeoutSeconds 600

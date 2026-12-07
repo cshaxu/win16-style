@@ -16,7 +16,7 @@ Upstream core files are pinned in the import manifest and individually receipted
 The five graphical resource headers and resources.md are byte-exact from the
 same pinned ntvdm64 commit. Original resource notices and provenance are retained;
 these are not project-authored or relicensed artwork. Both DLLs embed the original
-provenance as RCDATA5. tools/verify_resource_identity.py rejects any substitution;
+provenance as RCDATA5. `tools/verify_resource_identity.cmake` rejects any substitution;
 package verification checks all 18 compiled atlas tables in each DLL.
 No resource generation or source rewriting occurs at build time. Source artwork
 identity is separate from host font, palette and DPI behavior.
