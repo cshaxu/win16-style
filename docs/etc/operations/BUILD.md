@@ -12,8 +12,13 @@ libgcc_s、libwinpthread、libstdc++或MSYS运行库DLL。
 从仓库根运行：
 
 ```powershell
+cmake -P tools/headless_run.cmake
 node tools/build_package.js --run-name candidate-new
 ```
+
+第一条命令固定并校验 headless-run v2.0.0，可复用缓存。同一 SHA-256 的离线副本
+可通过 `WIN16STYLE_HEADLESS_RUN` 指定。第三方工具负责构建和测试的进程监督。
+CMake 调用 Node.js 生成经典主题资源后用既有 `windres` 和链接步骤组装主题。
 
 命令返回隐藏worker PID、最终result.json和候选路径。须读取最终结果和worker日志，
 不能将PID视为成功。精确scratch为build/t9-package/candidate-new；RunName必须未存在。

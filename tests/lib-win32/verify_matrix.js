@@ -3,6 +3,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
+const { headlessRun, ownedCommand } = require('../../tools/headless_run');
 
 async function main() {
     const { values } = parseArgs({ options: {
@@ -14,7 +15,7 @@ async function main() {
     const logs = path.resolve(values['log-root']);
     fs.mkdirSync(logs, { recursive: true });
     const fixture = (arch, file) => path.join(trees[arch], file);
-    const owner = fixture('x64', 'shared-process-job.exe');
+    const owner = headlessRun();
 
     async function run(label, exe, args) {
         const output = path.join(logs, label + '.stdout');
@@ -25,7 +26,7 @@ async function main() {
         let worker;
         try {
             err = fs.openSync(error, 'w');
-            worker = spawn(owner, ['60', '--exec', exe, ...args], {
+            worker = spawn(owner, ownedCommand(60, exe, args), {
                 cwd: path.dirname(exe), windowsHide: true, stdio: ['ignore', out, err],
             });
         } finally {

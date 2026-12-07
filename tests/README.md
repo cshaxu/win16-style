@@ -1,6 +1,7 @@
 # Product verification
 
 当前构建使用独立 x86/x64 MinGW-w64 GCC、Ninja、ccache、CMake 和 Node.js 20+。
+首次运行构建和测试入口前，用 `cmake -P tools/headless_run.cmake` 准备固定的进程监督器。
 不需要C++、MSVC、来源仓库、NTVDM或系统样式DLL安装。配置与独立包步骤见
 [构建说明](../docs/etc/operations/BUILD.md)；当前验证状态见
 [CURRENT](../docs/states/CURRENT.md)，不能以注册数量或旧测试结果声称通过。

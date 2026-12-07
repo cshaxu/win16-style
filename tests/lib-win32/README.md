@@ -17,7 +17,8 @@ it as a standalone project. Build `shared-win32-tests`, then run CTest with
 | process-launch | Attribute construction/failure cleanup, raw argument tails, suspended creation, exit and launch failure |
 | process-hook | Staging, packet validation, unwind, batching, propagation, late-guard races and cross-width payload installation |
 
-After building both architectures, run `node tests/lib-win32/verify_matrix.js
+After building both architectures, install the pinned supervisor with
+`cmake -P tools/headless_run.cmake` from the repository root, then run `node tests/lib-win32/verify_matrix.js
 --x86 <test-output> --x64 <test-output> --log-root <task-evidence>`. It checks all four caller/target
 width pairs, invalid payload rejection, process access and low-address
 exhaustion using only its own fixture processes. Its deadlines bound tests,

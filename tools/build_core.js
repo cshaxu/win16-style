@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { execFileSync, spawn, spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
+const { headlessRun, ownedCommand } = require('./headless_run');
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
@@ -167,7 +168,7 @@ function withLogs(directory, name, start) {
 
 function runArchitecture(supervisor, batch, evidence, arch, timeout) {
     const child = withLogs(evidence, 'run', (stdio) => spawn(supervisor,
-        [String(timeout), batch], { stdio, windowsHide: true, cwd: repo }));
+        ownedCommand(timeout, batch), { stdio, windowsHide: true, cwd: repo }));
     writeJson(path.join(evidence, 'process.json'), { architecture: arch, pid: child.pid, timeout_seconds: timeout });
     return new Promise((resolve, reject) => {
         child.once('error', reject);
@@ -208,12 +209,7 @@ async function buildCore(config) {
     const tools = { cmake: requiredTool('cmake.exe'), ninja: requiredTool('ninja.exe'), ccache: requiredTool('ccache.exe') };
     tools.ctest = unix(path.join(path.dirname(tools.cmake), 'ctest.exe'));
     const compilers = Object.fromEntries(architectures.map((arch) => [arch, resolveCompiler(config.gcc[arch], triple[arch], tools.ccache)]));
-    const supervisor = path.join(scratch, 'build-timeout.exe');
-    assertRegularPath(supervisor, false);
-    execFileSync(tools.ccache, [compilers.x64, '-std=c17', '-Wall', '-Wextra', '-Werror', '-municode',
-        path.join(repo, 'tests/lib-win32/process_job.c'), '-o', supervisor], {
-        env: { ...process.env, CCACHE_DIR: cache }, cwd: repo, timeout: 30000, windowsHide: true,
-    });
+    const supervisor = headlessRun();
     const toolchains = [];
     const tests = [];
     for (const name of ['run.log', 'run.err']) fs.writeFileSync(path.join(scratch, name), '');

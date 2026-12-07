@@ -76,7 +76,7 @@ T29 将两个年代已交付的可用主题数据迁入两对外部文件，双�
 
 - [S3 读写证据](M0-T29-S3-msstyles-v4.md)核对本机出货 Aero/Aero Lite 的类表、
   变体和属性字节往返，并验证截断、越界、错误引用和必需扩展拒绝。生成器从
-  [主题源](../../tools/theme/classic_source.h)产生描述与资源。发布的两个 PE
+  [当时的主题源](https://github.com/cshaxu/win16-style/blob/be950f0aaab7a31ace627af1f2a017753e1a274f/tools/theme/classic_source.h)产生描述与资源。发布的两个 PE
   均为只读数据容器，包含标准类、变体及部件属性。标题布局、滚动、菜单及对话框
   中已采纳的额外度量使用有版本的扩展，解释由本项目运行时负责。Windows 个性化
   的签名接受与安装路径属于 S2 明示排除项，本任务未做系统主题安装。

@@ -170,7 +170,7 @@ On x64 Windows, prepare:
 
 - Native x86 and x64 MinGW-w64 GCC toolchains, with matching resource tools.
 - CMake 3.25 or later, Ninja, and ccache.
-- Node.js 20 or later.
+- Node.js 20 or later. Install the pinned build/test supervisor with `cmake -P tools/headless_run.cmake`.
 
 From the repository root:
 

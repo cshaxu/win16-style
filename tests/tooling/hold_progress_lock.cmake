@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.25)
+
+file(LOCK "${TARGET}" GUARD PROCESS TIMEOUT 1)
+file(WRITE "${READY}" "")
+foreach(attempt RANGE 1 100)
+    if(EXISTS "${RELEASE}")
+        return()
+    endif()
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E sleep 0.1 COMMAND_ERROR_IS_FATAL ANY)
+endforeach()
+message(FATAL_ERROR "Timed out waiting to release the progress test lock")

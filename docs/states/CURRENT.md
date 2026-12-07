@@ -239,10 +239,31 @@ M0 T40 S1 和 T40 已收口。无覆盖移动改用 CMake，发布阶段无需�
 远端 `544b577a` 已复核，目标冲突、竞争写入和两处回滚均通过。原生夹具保留，
 两处正式七件摘要与现行发布一致。见 [工具审计与实测](../proposals/tooling-cmake-first.md)。
 
+## M0 T41 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New |
+| Admission And Approval | 用户选定 headless-run 并要求移除现行自编 C 工具。 |
+| Objective | 迁移进程监督及经典主题生成，撤除两个 C 工具的构建和源码。 |
+| Non-goals | 现有产品源码、原生测试夹具、正式七件契约及兄弟仓库保持现有范围。 |
+| Reference Baseline | `be950f0a`，现行 T38 七件发布摘要。 |
+| Candidate Proposal | [移除项目自编宿主工具](../proposals/headless-run-and-theme-tools.md) |
+| Files And ABI Surface | 构建、主题源及测试调度工具。运行时 ABI 与资源协议按现行基线。 |
+| Applicable Rules | [执行](../rules/EXECUTION.md)、[编码](../rules/CODING.md)、[来源](../etc/operations/source-policy.md)。 |
+| Verification | 进程树及参数实测、文件锁、主题逐字节比较、双位宽干净候选和适用回归。 |
+| Expected Markers | 固定供应摘要、真实清理能力、46 个中间文件和七件包验证。 |
+| Asset Needs | 固定 headless-run v2.0.0，缓存至忽略的 build 目录。 |
+| Reporting Requirements | 逐项记录替代后的实际行为、验证和未运行项。 |
+| Stop Conditions | 供应摘要、进程所有权或主题基线不符时停止该步骤并排查。 |
+| Exit Criteria | 产品和测试的工具入口不再编译自编 C 工具，适用门禁及远端复核完成。 |
+| Original Owner Request | 本项目使用 headless-run 并消除所有本地 C 工具。 |
+| Similar-Issue Sweep | 检查 CMake、构建入口、包测试注册、共享矩阵、管理员测试及旧版发布移动入口。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
-- Last allocated T: 40
+- Last allocated T: 41
 - Last allocated Td S: 21
 - Last allocated T18 S: 64
 - Last allocated T19 S: 3
@@ -265,7 +286,8 @@ M0 T40 S1 和 T40 已收口。无覆盖移动改用 CMake，发布阶段无需�
 - Last allocated T38 S: 1
 - Last allocated T39 S: 4
 - Last allocated T40 S: 1
-- Open task: 当前无活动任务包。M0 T40 已完成。
+- Last allocated T41 S: 1
+- Open task: M0 T41 S1。
 
 ## Technical Baseline
 

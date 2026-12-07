@@ -7,6 +7,7 @@ const path = require('node:path');
 const { parseArgs } = require('node:util');
 const { launchWorker, packageScratch, readJson, writeJson } = require('./package_worker');
 const { assertRegularPath, descendants, reparseEntries } = require('./windows_paths');
+const { headlessRun } = require('./headless_run');
 
 const repo = path.resolve(__dirname, '..');
 const arches = ['x86', 'x64'];
@@ -50,8 +51,8 @@ function copySnapshot(clean) {
     return snapshot;
 }
 
-function run(cwd, exe, args, label, { timeout = 30000, capture = false, output } = {}) {
-    const result = spawnSync(exe, args, { cwd, timeout, windowsHide: true, encoding: 'utf8',
+function run(cwd, exe, args, label, { timeout = 30000, capture = false, output, env } = {}) {
+    const result = spawnSync(exe, args, { cwd, timeout, windowsHide: true, encoding: 'utf8', env,
         stdio: output === undefined ? (capture ? 'pipe' : 'inherit') : ['ignore', output, 'inherit'] });
     if (result.error) throw result.error;
     assert(result.status === 0, `${label} (exit ${result.status})${result.stderr ? ': ' + result.stderr.trim() : ''}`);
@@ -131,7 +132,9 @@ async function build(scratch, task) {
     const buildRun = path.join(clean, 'build', taskRoot, 'clean-build');
     run(clean, process.execPath, [path.join(clean, 'tools/build_core.js'), '--worker', '--task-root', taskRoot,
         '--run-name', 'clean-build', '--test-pattern', '^core/abi$', '--cache-root', path.join(repo, 'build/.ccache'),
-        '--timeout-seconds', '600'], 'clean build worker failed', { timeout: 1230000 });
+        '--timeout-seconds', '600'], 'clean build worker failed', {
+        timeout: 1230000, env: { ...process.env, WIN16STYLE_HEADLESS_RUN: headlessRun() },
+    });
     const result = readJson(path.join(buildRun, 'result.json'));
     assert(result.status === 'passed' && result.exit_code === 0, 'clean build failed');
     const tree = path.join(clean, 'build/.ninja');

@@ -5,6 +5,7 @@ const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { parseArgs } = require('node:util');
 const { requiredTool } = require('./build_core');
+const { headlessRun, ownedCommand } = require('./headless_run');
 const { packageCases } = require('./package_cases');
 const { prepareFixtures } = require('./package_fixtures');
 const { caseSkipped, selectCases } = require('./package_plan');
@@ -41,7 +42,7 @@ function startCase(supervisor, scratch, spec, cost) {
     let child;
     try {
         err = fs.openSync(stderr, 'wx');
-        child = spawn(supervisor, [String(spec.seconds), '--exec', spec.command, ...spec.arguments], {
+        child = spawn(supervisor, ownedCommand(spec.seconds, spec.command, spec.arguments), {
             cwd: directory, stdio: ['ignore', out, err], windowsHide: true,
             env: { ...process.env, WIN16STYLE_CAPTURE_DIR: directory },
         });
@@ -79,7 +80,7 @@ async function runCases(cases, supervisor, scratch, jobs) {
             if (elapsed(lastProgress) >= 1) {
                 const progress = [...running].map(({ spec, child, start }) =>
                     ({ name: spec.name, pid: child.pid, seconds: elapsed(start), budget: spec.seconds }));
-                if (!setPackageProgress(supervisor, path.join(scratch, 'progress.json'), progress)) ++progressConflicts;
+                if (!setPackageProgress(path.join(scratch, 'progress.json'), progress)) ++progressConflicts;
                 lastProgress = performance.now();
             }
             for (const entry of running) {
@@ -148,7 +149,7 @@ async function main(args) {
         fs.writeFileSync(path.join(scratch, 'package-before.json'), gate);
         prepareFixtures(locations, names, contract, plan.cases);
         const { records, progressConflicts, seconds } = await runCases(
-            plan.cases, path.join(locations.build, 'x64/shared-tests/shared-process-job.exe'), scratch, jobs);
+            plan.cases, headlessRun(), scratch, jobs);
         const after = packageHashes(locations.package, names);
         assert.deepEqual(after, before, 'package changed during testing');
         const skipped = records.filter((item) => item.skipped).map((item) => item.name);

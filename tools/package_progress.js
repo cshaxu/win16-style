@@ -1,11 +1,20 @@
-const { spawnSync } = require('node:child_process');
+const fs = require('node:fs');
 
-function setPackageProgress(supervisor, name, value) {
-    const child = spawnSync(supervisor, ['--write-progress', name, JSON.stringify(value, null, 2) + '\n'],
-        { windowsHide: true, encoding: 'utf8', timeout: 10000 });
-    if (child.error) throw child.error;
-    if (child.status === 77) return false;
-    if (child.status !== 0) throw new Error('progress update failed: ' + (child.stderr.trim() || child.status));
+function setPackageProgress(name, value) {
+    const flags = fs.existsSync(name) ? 'r+' : 'wx';
+    const bytes = Buffer.from(JSON.stringify(value, null, 2) + '\n');
+    let file;
+    try {
+        file = fs.openSync(name, flags);
+        // Opening with truncation can empty a file before a Windows byte lock rejects the write.
+        fs.writeFileSync(file, bytes);
+        fs.ftruncateSync(file, bytes.length);
+    } catch (error) {
+        if (error.code === 'EBUSY') return false;
+        throw error;
+    } finally {
+        if (file !== undefined) fs.closeSync(file);
+    }
     return true;
 }
 

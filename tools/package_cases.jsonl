@@ -266,7 +266,7 @@
 ["native-menu-keyboard-x86","${build}\\x64\\dialog-test-driver.exe",["--private","--direct","${build}\\x86\\menu-initial.exe","keyboard-native"],["MENU_INITIAL bits=32 draws=0 idle=1","MENU_INPUT mode=keyboard-native","DIALOG_DRIVER exit=0"],20]
 ["native-menu-keyboard-x64","${build}\\x64\\dialog-test-driver.exe",["--private","--direct","${build}\\x64\\menu-initial.exe","keyboard-native"],["MENU_INITIAL bits=64 draws=0 idle=1","MENU_INPUT mode=keyboard-native","DIALOG_DRIVER exit=0"],20]
 ["demo-system-menu","${build}\\x64\\dialog-test-driver.exe",["--private","--direct","${build}\\x64\\demo-system-menu.exe","${package}\\run16s.exe","${build}\\x64\\demo.exe"],["DEMO_SYSTEM blue_pixels=","NOTEPAD_TEST main=1 find=1","DIALOG_DRIVER exit=0"],30]
-["progress-sharing","${node}",["${source}\\tests\\tooling\\package_progress_lock.js","${build}\\x64\\shared-tests\\shared-process-job.exe"],["PACKAGE_PROGRESS_LOCK PASS old-fails locked-skip recovered nonsharing-fails"]]
+["progress-sharing","${node}",["${source}\\tests\\tooling\\package_progress_lock.js","${cmake}"],["PACKAGE_PROGRESS_LOCK PASS old-fails locked-skip recovered nonsharing-fails"]]
 ["plan-selection","${node}",["${source}\\tests\\tooling\\package_case_selection.js"],["PACKAGE_PLAN PASS default focused unknown duplicate empty missing-required rejected"]]
 ["abi-x86","${build}\\x86\\core-abi.exe",["${build}\\x86\\ntw16s32.dll"],["ABI PASS width=32"]]
 ["abi-x64","${build}\\x64\\core-abi.exe",["${build}\\x64\\ntw16s64.dll"],["ABI PASS width=64"]]

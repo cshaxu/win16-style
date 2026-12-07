@@ -4,6 +4,8 @@ const { randomUUID } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
+const { headlessRun, ownedCommand } = require('./headless_run');
+const { systemExecutable } = require('./windows_paths');
 
 function command(executable, args, env = process.env) {
     const child = spawnSync(executable, args, { env, timeout: 90000, encoding: 'utf8', windowsHide: true });
@@ -26,20 +28,23 @@ function main() {
         : !mediumOnly && owner === undefined, 'elevated mode requires a valid --medium-token-owner-pid');
     const build = fs.realpathSync(values['build-root']);
     const x64 = (file) => path.join(build, 'x64', file);
-    const supervisor = x64('shared-tests/shared-process-job.exe');
-    const token = command(supervisor, ['--is-admin']);
-    if (token.code === 77) {
+    const token = command(systemExecutable('whoami.exe'), ['/groups', '/fo', 'csv', '/nh']);
+    assert.equal(token.code, 0, token.output);
+    const groups = [...token.output.matchAll(/"(S-1-[\d-]+)"/g)].map((match) => match[1]);
+    const integrity = groups.find((sid) => sid.startsWith('S-1-16-'));
+    assert(integrity, 'whoami did not report the token integrity SID');
+    if (!groups.includes('S-1-5-32-544') || Number(integrity.split('-').at(-1)) < 12288) {
         console.log(`GLOBAL ${elevated ? 'ELEVATED' : 'HEADLESS'} SKIP: administrator token required`);
         return 77;
     }
-    assert.equal(token.code, 0, token.output);
+    const supervisor = headlessRun();
     const driver = x64('dialog-test-driver.exe');
     const broker = x64('global-cross-origin.exe');
     const launcher = path.join(fs.realpathSync(values.package), 'run16s.exe');
     const failures = [];
     function checked(name, executable, args, markers, env) {
         if (elevated) console.log('BEGIN ' + name);
-        const { code, output } = command(supervisor, ['85', '--exec', executable, ...args], env);
+        const { code, output } = command(supervisor, ownedCommand(85, executable, args), env);
         process.stdout.write(output);
         const missing = markers.find((marker) => !output.includes(marker));
         if (code !== 0 || missing) {

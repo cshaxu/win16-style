@@ -291,11 +291,11 @@ target_include_directories(style-msstyles PUBLIC src)
 target_compile_definitions(style-msstyles PRIVATE _WIN32_WINNT=0x0A00)
 target_link_libraries(style-msstyles PRIVATE style-bitmap ole32 uuid user32 gdi32)
 target_link_libraries(win2k-window PRIVATE style-msstyles)
-add_executable(classic-theme-compiler EXCLUDE_FROM_ALL tools/theme/classic_build.c tools/theme/legacy_image.c)
-target_include_directories(classic-theme-compiler PRIVATE src)
-target_link_libraries(classic-theme-compiler PRIVATE style-msstyles windowscodecs ole32 uuid)
+find_program(theme_node node REQUIRED)
+set(classic_theme_dir "${CMAKE_CURRENT_SOURCE_DIR}/tools/theme")
+set(legacy_glyph_dir "${CMAKE_CURRENT_SOURCE_DIR}/src/lib-win32-style/appearance/win3x/resources")
 set(classic_theme_artifacts)
-set(classic_theme_rc "${CMAKE_CURRENT_SOURCE_DIR}/tools/theme/classic_resources.rc")
+set(classic_theme_rc "${classic_theme_dir}/classic_resources.rc")
 foreach(stem IN ITEMS Win16 Win2K)
   set(out "${CMAKE_BINARY_DIR}/${stem}")
   unset(image_flag)
@@ -321,10 +321,11 @@ foreach(stem IN ITEMS Win16 Win2K)
     OUTPUT "${theme_object}" "${out}/${stem}.theme"
     BYPRODUCTS "${out}/cmap.bin" "${out}/bcmap.bin" "${out}/vmap.bin"
       "${out}/rmap.bin" "${out}/normal.bin" "${out}/classic.bin" "${out}/fonts.rcinc" "${out}/arrows.bin" "${out}/combo-arrow.bin" "${out}/calendar-font.bin" ${image_files}
-    COMMAND "$<TARGET_FILE:classic-theme-compiler>" "${stem}"
+    COMMAND "${theme_node}" "${classic_theme_dir}/classic_theme.js" "${stem}"
     COMMAND "${CMAKE_RC_COMPILER}" ${image_flag} -I "${out}" -I "${CMAKE_CURRENT_SOURCE_DIR}/src" -i "${classic_theme_rc}" -O coff -o theme.res.o
-    DEPENDS classic-theme-compiler "${classic_theme_rc}" ${dialog_resources}
-      "${CMAKE_CURRENT_SOURCE_DIR}/tools/theme/legacy_image.h"
+    DEPENDS "${classic_theme_dir}/classic_theme.js" "${classic_theme_dir}/classic_themes.json"
+      "${classic_theme_dir}/legacy_png.json" "${classic_theme_rc}" ${dialog_resources}
+      "${legacy_glyph_dir}/scroll_glyphs.h" "${legacy_glyph_dir}/combo_glyph.h"
     WORKING_DIRECTORY "${out}"
     VERBATIM)
   set_source_files_properties("${theme_object}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
