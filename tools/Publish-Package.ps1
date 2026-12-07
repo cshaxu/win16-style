@@ -29,7 +29,7 @@ if($BuildResult){
     if($tested.status -notin @('passed','passed-with-skips','passed-focused','passed-focused-with-skips')){throw 'Only a passed actual-package result may be published'}
     Assert-PackageCoverage -Result $tested
 }
-$verified=& python -B (Join-Path $repo 'tools/check_package.py') @gate
+$verified=& node (Join-Path $repo 'tools/check_package.js') @gate
 if($LASTEXITCODE){throw 'Package identity gate failed'}
 $manifest=($verified -join "`n") | ConvertFrom-Json -AsHashtable
 $baseline=Get-Content -LiteralPath (Join-Path $repo 'docs/etc/release.json') -Raw | ConvertFrom-Json -AsHashtable

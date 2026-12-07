@@ -104,7 +104,7 @@ try{
             }
             $inputs | Sort-Object | Set-Content (Join-Path $scratch "$arch-deps.txt") -Encoding utf8
         }
-        $verification=& python (Join-Path $clean 'tools/check_package.py') $candidate --source-root $clean --built-root $tree --task $Task
+        $verification=& node (Join-Path $clean 'tools/check_package.js') $candidate --source-root $clean --built-root $tree --task $Task
         if($LASTEXITCODE){throw 'Candidate package gate failed'}
         $verification | Set-Content (Join-Path $scratch 'package.json') -Encoding utf8
     }finally{Pop-Location}

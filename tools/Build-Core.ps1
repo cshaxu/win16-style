@@ -118,7 +118,7 @@ try{
         $commands.Add('set "WIN16STYLE_CAPTURE_DIR='+$evidence+'"')
         $commands.Add($measure+(Join-Path $evidence 'test-time.json')+'" -- "'+$ctest+'" --test-dir "'+$tree+'" -R "'+$TestPattern+'"'+$label+' -j '+$TestJobs+' --output-on-failure --no-tests=error --output-junit "'+(Join-Path $evidence 'results.xml')+'"')
         $commands.Add('if not "%errorlevel%"=="0" exit /b 4')
-        $commands.Add('python "'+(Join-Path $repo 'tools/check_core_binary.py')+'" --arch '+$arch+' --build-root "'+$build+'"')
+        $commands.Add('"'+$node+'" "'+(Join-Path $repo 'tools/check_core_binary.js')+'" --arch '+$arch+' --build-root "'+$build+'"')
         $commands.Add('if not "%errorlevel%"=="0" exit /b 5')
         $commands.Add('"'+$cache+'" --print-stats > "'+(Join-Path $evidence 'cache-after.txt')+'"')
         $commands.Add('exit /b 0');$batch=Join-Path $evidence 'build.cmd'

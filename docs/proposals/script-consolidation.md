@@ -55,8 +55,8 @@
 | `tools/Test-Package.ps1` | 包测试公开入口 | S4 迁移 |
 | `tools/Test-Vb6-BoundData.ps1` | 一次性 T18 外部 VB6 数据样本封装 | S2 退役，保留原生观察器及历史证据 |
 | `tools/Verify-Governance.ps1` | CI 和构建文档治理 | 改用 Node.js 标准库，保持 13 个负例 |
-| `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | S3 核对 objdump/CMake 与二进制解析需要 |
-| `tools/check_package.py` | 构建、发布和测试的整包契约 | S4 随正式包入口迁移 |
+| `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | 与发布包校验共用 Node.js PE 读取器 |
+| `tools/check_package.py` | 构建、发布和测试的整包契约 | 改用 Node.js，保留 PE、版本、资源与包结构验证 |
 | `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | 已并入 CMake 公共边界检查 |
 | `tools/check_style_boundary.py` | 构建的样式依赖边界 | 已并入 CMake 公共边界检查 |
 | `tools/run_test.py` | CTest 主驱动 | S2 自动隔离及测时入口改为 JavaScript |
@@ -122,3 +122,10 @@
 - CLI 失败矩阵改用 Node.js。测试需同时发送带引号、尾部反斜杠、空字符串和 Unicode 的参数，并保持标准输入、两个输出流及退出码。CMD 会重新解释元字符，CMake 3.25 的命令参数汇集会丢掉空参数。进程库仍由既有 C 夹具用原生快照查询，避免依赖当前会话无法运行的 tasklist。
 - 双位宽夹具重新编译。发布版实际通过两套主题的 6 项回滚检查和 4 项双位宽输入输出检查，CTest `launch/cli-failures` 亦通过。临时包未部署至发布位置。
 - 剩余 Python 4 个、PowerShell 12 个。用户工作区的主题对话框测试修改未纳入本批。
+
+## PE 与正式包校验
+
+- 构建、打包、发布、包测试改用共用的 Node.js PE 读取器。Demo 的静态边界仍使用 CMake 和 objdump。正式包还需遍历版本与资源目录、解压 PNG、比较调色板像素和掩模；CMD 和 CMake 3.25 无等价的二进制及压缩数据处理接口。Windows 额外使用固定的 CMD 目录属性查询，继续拒绝重解析点。
+- `O:/winnt` 的七件发布副本和本机双位宽构建的七件副本，均已与旧 Python 校验器逐字段对照。两个版本均给出相同的文件摘要、导入清单、24 个 PNG 及 13 个掩模验证结果。
+- 在副本上分别验证了错误版本、混合构建、额外文件、目录联接及内嵌 PNG 损坏的拒绝路径。现行 Build-Core 双位宽增量执行通过，两个 `core/abi` 用例均通过。未执行发布写入。
+- 剩余 Python 2 个、PowerShell 12 个。

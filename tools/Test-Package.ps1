@@ -57,7 +57,7 @@ function Pair([scriptblock]$factory) {
 try{
     New-Item -ItemType Directory -Force -Path $scratch | Out-Null
     $before=Package-Hashes
-    $verification=& python (Join-Path $SourceRoot 'tools/check_package.py') $Package --source-root $SourceRoot --built-root $BuildRoot --task $Task
+    $verification=& node (Join-Path $SourceRoot 'tools/check_package.js') $Package --source-root $SourceRoot --built-root $BuildRoot --task $Task
     if($LASTEXITCODE){throw 'Package/source/build identity gate failed'}
     $verification|Set-Content (Join-Path $scratch 'package-before.json') -Encoding utf8
     $python=(Get-Command python.exe -ErrorAction Stop).Source
