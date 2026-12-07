@@ -60,7 +60,6 @@ try{
     $verification=& node (Join-Path $SourceRoot 'tools/check_package.js') $Package --source-root $SourceRoot --built-root $BuildRoot --task $Task
     if($LASTEXITCODE){throw 'Package/source/build identity gate failed'}
     $verification|Set-Content (Join-Path $scratch 'package-before.json') -Encoding utf8
-    $python=(Get-Command python.exe -ErrorAction Stop).Source
     $cmake=(Get-Command cmake.exe -ErrorAction Stop).Source
     $node=(Get-Command node.exe -ErrorAction Stop).Source
     $run=Join-Path $Package 'run16s.exe'
@@ -370,7 +369,7 @@ try{
         (Case 'console-rebind-32' (Join-Path $x86 'console-rebind-unit.exe') @() @('CONSOLE REBIND PASS restored=1 no_console=1')),
         (Case 'console-rebind-64' (Join-Path $x64 'console-rebind-unit.exe') @() @('CONSOLE REBIND PASS restored=1 no_console=1')),
         (Case 'legacy-rejection' (Join-Path $x64 'legacy-rejection.exe') @($run) @('LEGACY REJECTION PASS 4 cases stderr193 exit4 no_retry_ui exact_owned_processes') 100),
-        (Case 'theme-dialog-policy' $python @('-B',(Join-Path $SourceRoot 'tests/run16s-exe/theme_dialog_policy.py'),$Package,$dialogDriver,(Join-Path $x86 'com-dialog-target.exe'),(Join-Path $x64 'com-dialog-target.exe'),(Join-Path $x86 'ntw2ks-frame-target.exe'),(Join-Path $x64 'ntw2ks-frame-target.exe')) @('DIALOG POLICY PASS') 180),
+        (Case 'theme-dialog-policy' $node @((Join-Path $SourceRoot 'tests/run16s-exe/theme_dialog_policy.js'),$Package,$dialogDriver,(Join-Path $x64 'theme-dialog-resource.exe'),(Join-Path $x86 'com-dialog-target.exe'),(Join-Path $x64 'com-dialog-target.exe'),(Join-Path $x86 'ntw2ks-frame-target.exe'),(Join-Path $x64 'ntw2ks-frame-target.exe')) @('DIALOG POLICY PASS') 180),
         (Case 'cli' $cmake @("-DLAUNCHER=$run",'-P',(Join-Path $SourceRoot 'tests/run16s-exe/cli.cmake')) @('CLI PASS')),
         (Case 'automatic' (Join-Path $x64 'launch-automatic.exe') (@('--private-worker')+$pair) @('LAUNCH MATRIX PASS')),
         (Case 'propagation' (Join-Path $x64 'propagate-basic.exe') (@('--private-worker')+$tree) @('PROPAGATION BASIC PASS') 320),

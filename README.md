@@ -170,7 +170,7 @@ On x64 Windows, prepare:
 
 - Native x86 and x64 MinGW-w64 GCC toolchains, with matching resource tools.
 - CMake 3.25 or later, Ninja, and ccache.
-- Node.js 20 or later, Python 3, and PowerShell 7.
+- Node.js 20 or later and PowerShell 7.
 
 From the repository root:
 

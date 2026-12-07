@@ -38,7 +38,7 @@
 | `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | 改用 JavaScript 传递参数和字节流，复用 C 夹具查进程 |
 | `tests/run16s-exe/long_path.py` | CTest 和包测试的长路径用例 | S2 改用 CMake；保留扩展路径、实际进入和原退出码 |
 | `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
-| `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
+| `tests/run16s-exe/theme_dialog_policy.py` | 包测试的主题对话框策略 | 改用 Node.js 和原生资源编辑夹具，保留未提交旧稿 |
 | `tests/run16s-exe/wait.py` | CTest 启动等待契约 | CMake 预置双位宽包，原生夹具验证进程与事件 |
 | `tests/run16s-exe/window_band.py` | CTest 的窗口层级 | S2 改用 CMake，双侧跳过由 CTest 消费 |
 | `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
@@ -135,3 +135,9 @@
 - CTest 用 CMake 预置两种位宽的候选 DLL 和 Win16 主题。等待测试需要 Win32 命名事件、进程句柄及共享控制台成员查询，交由编译后的原生夹具执行，包测试复用同一夹具。
 - 从 `O:/winnt` 实测 x86/x64 控制台目标均等待释放并传回 42，GUI 目标仍运行时启动命令已返回 0。CTest 同样通过。失败日志、进程身份和原有超时保留，未创建私有桌面。
 - 剩余 Python 1 个、PowerShell 12 个。
+
+## 主题对话框策略
+
+- 独立包的主题策略用例改用 Node.js 调度。原生 C17 夹具只编辑测试副本中的 Win32 资源，保留记录长度、标志和提交失败处理。调度保留原参数、超时、字节输出、多条结果绑定与临时目录清理。
+- 以 `O:/winnt` 的七件发布版实际通过原已提交用例的双位宽文件、文件夹、打印和查找策略，涵盖客户区尺寸和 ANSI/Unicode 标记。未使用私有桌面。
+- 已跟踪的 Python 脚本归零。用户的同路径未提交 Python 原稿保持原字节，留在本地作为未跟踪文件。
