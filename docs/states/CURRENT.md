@@ -239,7 +239,7 @@ M0 T40 S1 和 T40 已收口。无覆盖移动改用 CMake，发布阶段无需�
 远端 `544b577a` 已复核，目标冲突、竞争写入和两处回滚均通过。原生夹具保留，
 两处正式七件摘要与现行发布一致。见 [工具审计与实测](../proposals/tooling-cmake-first.md)。
 
-M0 T41 S1 和 T41 已收口。固定 headless-run v2.0.0 负责进程监督，
+M0 T41 S1 已收口。固定 headless-run v2.0.0 负责进程监督，
 CMake 调用 Node.js 生成经典主题。两套旧 C 宿主工具已移除。
 双位宽干净候选、逐字节主题、七件预检和适用实包回归通过，实际远端 `aa1ae620` 已复核。
 范围及未运行项见 [宿主工具记录](../proposals/headless-run-and-theme-tools.md)。
@@ -276,7 +276,7 @@ CMD 模板执行。实际远端 `5ec861fd` 已复核。双位宽构建、13 项�
 - Last allocated T39 S: 4
 - Last allocated T40 S: 1
 - Last allocated T41 S: 2
-- Open task: 当前无活动任务包。M0 T41 S2 已完成。
+- Open task: M0 T41 保持开放。S2 已收口，当前无活动任务包。
 
 ## Technical Baseline
 

@@ -17,7 +17,7 @@ CURRENT 是唯一活动工作权威；本文件拥有顺序，各 proposal 拥�
 
 [CMD 和 CMake 优先的工具审计](../proposals/tooling-cmake-first.md)已收口，状态见 [CURRENT](CURRENT.md)。
 
-[移除项目自编宿主工具](../proposals/headless-run-and-theme-tools.md)已收口，状态见 [CURRENT](CURRENT.md)。
+[移除项目自编宿主工具](../proposals/headless-run-and-theme-tools.md)的 S2 已收口，主任务仍开放。状态见 [CURRENT](CURRENT.md)。
 
 [MSStyles v3／v4 主题加载与应用（Luna／Aero）](../proposals/msstyles-v3-v4.md)
 已按验证范围收口，见 [CURRENT](CURRENT.md)。
