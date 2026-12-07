@@ -211,7 +211,7 @@ async function buildCore(config) {
     const supervisor = path.join(scratch, 'build-timeout.exe');
     assertRegularPath(supervisor, false);
     execFileSync(tools.ccache, [compilers.x64, '-std=c17', '-Wall', '-Wextra', '-Werror', '-municode',
-        path.join(__dirname, 'build_timeout.c'), '-o', supervisor], {
+        path.join(repo, 'tests/lib-win32/process_job.c'), '-o', supervisor], {
         env: { ...process.env, CCACHE_DIR: cache }, cwd: repo, timeout: 30000, windowsHide: true,
     });
     const toolchains = [];
@@ -277,7 +277,11 @@ async function main(args) {
     }
 }
 
-main(process.argv.slice(2)).catch((error) => {
-    console.error(error.message);
-    process.exitCode = 1;
-});
+if (require.main === module) {
+    main(process.argv.slice(2)).catch((error) => {
+        console.error(error.message);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = { requiredTool, resolveCompiler };
