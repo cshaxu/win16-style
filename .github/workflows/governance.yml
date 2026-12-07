@@ -8,11 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify governance and rejection cases
-        shell: pwsh
-        run: ./tools/Verify-Governance.ps1 -SelfTest
+        shell: cmd
+        run: node tools/verify_governance.js --self-test
       - name: Check whitespace
-        shell: pwsh
+        shell: cmd
         run: git diff-tree --check --root HEAD
       - name: Verify local source decisions and receipt rejection cases
-        shell: pwsh
-        run: python tools/verify_source_manifest.py --self-test
+        shell: cmd
+        run: node tools/verify_source_manifest.js --self-test

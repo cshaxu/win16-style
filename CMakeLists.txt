@@ -2639,7 +2639,7 @@ if(BUILD_TESTING)
       "-DTARGET32=${WIN16STYLE_X86_BUILD}/launch-failures.exe" "-DTARGET64=$<TARGET_FILE:launch-failures>"
       -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/long_path.cmake)
     set_tests_properties(launch/long-path PROPERTIES TIMEOUT 70 RUN_SERIAL TRUE)
-    add_test(NAME launch/cli-failures COMMAND ${test_driver} --name launch/cli-failures -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/cli_failures.py
+    add_test(NAME launch/cli-failures COMMAND ${test_driver} --name launch/cli-failures -- ${test_node} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/cli_failures.js
       $<TARGET_FILE:run16s> ${WIN16STYLE_X86_BUILD}/ntwshk32.dll $<TARGET_FILE:ntwshk>
       ${WIN16STYLE_X86_BUILD}/launch-target.exe $<TARGET_FILE:launch-target>)
     set_tests_properties(launch/cli-failures PROPERTIES TIMEOUT 130 RUN_SERIAL TRUE)

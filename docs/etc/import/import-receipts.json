@@ -1661,7 +1661,7 @@
       "path": "tests/integration/automatic_target.c",
       "source": null,
       "source_blob": null,
-      "sha256": "6a59398f99fc03d65573077440bddf1231613e2f35443cd36c701801dea181c3",
+      "sha256": "387fd585161ca6aa49dee390bb1615880084087fd9438dd7432ffae2e03ff12e",
       "disposition": "authored",
       "review": "T3 S2 native MB_OK single-button oracle, exact witnesses and Unicode targets; docs/history/M0-T3-S2-bootstrap.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20",
       "notice": "Project-authored source adaptation or new native fixture; original notices preserved"
@@ -1703,10 +1703,10 @@
       "notice": "Project-authored test, repository MIT"
     },
     {
-      "path": "tests/run16s-exe/cli_failures.py",
+      "path": "tests/run16s-exe/cli_failures.js",
       "source": null,
       "source_blob": null,
-      "sha256": "7a67addc3ba4211ec615bca361d8d0409e6d2c4d8965f43338b09715da51e82b",
+      "sha256": "d04d899c1cbbc2144c764a5ee1f280ecbdce8ded0207a99a53006cd7369246d0",
       "disposition": "authored",
       "review": "T3 S3 final path/CLI contract audit; UNC namespace case and actual exit/I-O cases; docs/proposals/launcher-injection.md; T6 S3 Console-default wait / validated PE subsystem output, GUI stays async unless explicit wait; T25 S2 shared runtime extraction",
       "notice": "Project-authored test, repository MIT"

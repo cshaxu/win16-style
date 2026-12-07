@@ -51,11 +51,12 @@ try{
         if($LASTEXITCODE){throw 'Public process boundary gate failed'}
         & cmake -DBOUNDARY=style -DSELF_TEST=ON -P $boundaryCheck
         if($LASTEXITCODE){throw 'Public style boundary gate failed'}
-        & python (Join-Path $clean 'tools/verify_source_manifest.py') --self-test
+        & node (Join-Path $clean 'tools/verify_source_manifest.js') --self-test
         if($LASTEXITCODE){throw 'Snapshot source gate failed'}
         & cmake -P (Join-Path $clean 'tools/verify_resource_identity.cmake')
         if($LASTEXITCODE){throw 'Snapshot glyph gate failed'}
-        & (Join-Path $clean 'tools/Verify-Governance.ps1') -SelfTest
+        & node (Join-Path $clean 'tools/verify_governance.js') --self-test
+        if($LASTEXITCODE){throw 'Snapshot governance gate failed'}
         & (Join-Path $clean 'tools/Build-Core.ps1') -Worker -TaskRoot "t$Task-package" -RunName clean-build -TestPattern '^core/abi$' -CacheRoot (Join-Path $repo 'build/.ccache') -TimeoutSeconds 600
         $build=Get-Content -Raw (Join-Path $clean "build/t$Task-package/clean-build/result.json") | ConvertFrom-Json
         if($build.status -ne 'passed' -or $build.exit_code -ne 0){throw 'Clean build failed'}

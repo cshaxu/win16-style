@@ -62,6 +62,7 @@ try{
     $verification|Set-Content (Join-Path $scratch 'package-before.json') -Encoding utf8
     $python=(Get-Command python.exe -ErrorAction Stop).Source
     $cmake=(Get-Command cmake.exe -ErrorAction Stop).Source
+    $node=(Get-Command node.exe -ErrorAction Stop).Source
     $run=Join-Path $Package 'run16s.exe'
     $x86=Join-Path $BuildRoot 'x86';$x64=Join-Path $BuildRoot 'x64'
     $d32=Join-Path $x86 'ntw16s32.dll';$d64=Join-Path $x64 'ntw16s64.dll'
@@ -378,7 +379,7 @@ try{
         (Case 'long-path' $cmake @("-DLAUNCHER=$run","-DSHARED32=$shared32","-DSHARED64=$shared64",
             "-DTARGET32=$x86/launch-failures.exe","-DTARGET64=$x64/launch-failures.exe",
             '-P',(Join-Path $SourceRoot 'tests/run16s-exe/long_path.cmake')) @('LONG PATH PASS width=32','LONG PATH PASS width=64')),
-        (Case 'cli-failures' $python (@('-B',(Join-Path $SourceRoot 'tests/run16s-exe/cli_failures.py'))+$pair) @('Win16 ROLLBACK PASS width=32','Win2K ROLLBACK PASS width=32','no target process','CLI IO/EXIT PASS width=32','CLI IO/EXIT PASS width=64'))
+        (Case 'cli-failures' $node (@((Join-Path $SourceRoot 'tests/run16s-exe/cli_failures.js'))+$pair) @('Win16 ROLLBACK PASS width=32','Win2K ROLLBACK PASS width=32','no target process','CLI IO/EXIT PASS width=32','CLI IO/EXIT PASS width=64'))
     )
     $cases+=Pair { param($bits,$tree,$dll)
             Case "ntw2ks-font-accept-$bits" $dialogDriver @('--direct',$run,'Win2K',(Join-Path $tree 'ntw2ks-frame-target.exe'),'--font-accept') @(

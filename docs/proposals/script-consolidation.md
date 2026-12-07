@@ -35,7 +35,7 @@
 | `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 改用 JavaScript 保留退出码、输出轮询及清理 |
 | `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
 | `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2 改用同一个 CMake 脚本 |
-| `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | S2/S4 共用判定 |
+| `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | 改用 JavaScript 传递参数和字节流，复用 C 夹具查进程 |
 | `tests/run16s-exe/long_path.py` | CTest 和包测试的长路径用例 | S2 改用 CMake；保留扩展路径、实际进入和原退出码 |
 | `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
 | `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
@@ -54,14 +54,14 @@
 | `tools/Test-GlobalHeadless.ps1` | 手工无桌面的全局用例 | S4 评估和现有测试的重叠 |
 | `tools/Test-Package.ps1` | 包测试公开入口 | S4 迁移 |
 | `tools/Test-Vb6-BoundData.ps1` | 一次性 T18 外部 VB6 数据样本封装 | S2 退役，保留原生观察器及历史证据 |
-| `tools/Verify-Governance.ps1` | CI 和构建文档治理 | S3 迁移，保持负例 |
+| `tools/Verify-Governance.ps1` | CI 和构建文档治理 | 改用 Node.js 标准库，保持 13 个负例 |
 | `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | S3 核对 objdump/CMake 与二进制解析需要 |
 | `tools/check_package.py` | 构建、发布和测试的整包契约 | S4 随正式包入口迁移 |
 | `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | 已并入 CMake 公共边界检查 |
 | `tools/check_style_boundary.py` | 构建的样式依赖边界 | 已并入 CMake 公共边界检查 |
 | `tools/run_test.py` | CTest 主驱动 | S2 自动隔离及测时入口改为 JavaScript |
 | `tools/verify_resource_identity.py` | 构建的资源身份 | S1 提前迁入 CMake，打包调用更新，六个实际改字节负例单独执行 |
-| `tools/verify_source_manifest.py` | 构建和 CI 的来源审计 | S3 迁移，逐项保留验证及已有负例 |
+| `tools/verify_source_manifest.py` | 构建和 CI 的来源审计 | 改用 Node.js 标准库处理回执和 Git 二进制流，保留负例 |
 
 完整任务收口前复查所有现行入口、工作流和文档。每个 JavaScript 脚本单列使用理由。当前发布契约、二进制与主题资源独立于脚本迁移。历史记录保留其真实旧命令。
 
@@ -110,3 +110,15 @@
 - 窗口层级用例复用 Win16 主题夹具，并用正式 DLL 名称查询公有导出。双位宽夹具编译成功，CTest 保留两项。用临时替身验证双侧成功、双侧 77、单侧失败。未运行实际私有桌面。
 - 虚拟打印需保留独立入口的退出 77，以及有界等待输出、pdfinfo 检查和临时目录清理。CMake 3.25 无法原样返回 77，CMD 需重新解释操作参数，故使用 Node.js 标准库。替身验证两种位宽、两种编码、缺少 pdfinfo 和环境跳过，临时目录已清理。未实际创建私有桌面或执行打印。
 - 剩余 Python 6 个、PowerShell 13 个。
+
+## 治理和来源验证
+
+- GitHub 治理工作流的三个步骤使用 CMD。构建和 CI 共用 Node.js 的来源、治理验证。两项需要遍历和变异嵌套结构，并按指定原因断言失败；来源研究还读取 Git 二进制对象。使用标准库实现以保留这些语义，两个入口均无需安装 npm 包。
+- 来源验证重放 23 个来源拒绝案例、LF 专项和 9 个第三方拒绝案例。大小写冲突负例从现行资源目的路径构造，防止以其他错误掩盖未命中的负例。另用可选只读研究入口对比已存在的固定来源提交，124 项树、对象、长度和摘要一致，构建仍不依赖该目录。
+- 治理检查重放 13 个负例，并验证具体拒绝原因。迁移后剩余 Python 5 个、PowerShell 12 个。
+
+## CLI 回滚和输入输出
+
+- CLI 失败矩阵改用 Node.js。测试需同时发送带引号、尾部反斜杠、空字符串和 Unicode 的参数，并保持标准输入、两个输出流及退出码。CMD 会重新解释元字符，CMake 3.25 的命令参数汇集会丢掉空参数。进程库仍由既有 C 夹具用原生快照查询，避免依赖当前会话无法运行的 tasklist。
+- 双位宽夹具重新编译。发布版实际通过两套主题的 6 项回滚检查和 4 项双位宽输入输出检查，CTest `launch/cli-failures` 亦通过。临时包未部署至发布位置。
+- 剩余 Python 4 个、PowerShell 12 个。用户工作区的主题对话框测试修改未纳入本批。

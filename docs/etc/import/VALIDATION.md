@@ -1,6 +1,6 @@
 # 来源清单与本地导入回执验证
 
-执行 `python tools/verify_source_manifest.py --self-test`，需要 Python 3.10+
+执行 `node tools/verify_source_manifest.js --self-test`，需要 Node.js 20+
 标准库。默认只读取本仓库，不运行 git、不访问网络/兄弟目录，也不复制源码。
 CI 执行同一命令。来源为 124 decisions / 294 includes；local imports 随已审核准的
 实际导入增长，以 import-receipts.json 和校验输出为准。
@@ -11,7 +11,7 @@ CI 执行同一命令。来源为 124 decisions / 294 includes；local imports �
 T1 的固定源对象研究复核另外执行如下可选命令：
 
 ```powershell
-python tools/verify_source_manifest.py --self-test --source-repository <research-source>
+node tools/verify_source_manifest.js --self-test --source-repository <research-source>
 ```
 
 该选项只对固定 source_commit 批量读取 Git tree 与 blob，逐项核验 mode、

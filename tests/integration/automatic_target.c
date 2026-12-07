@@ -1,6 +1,7 @@
 /* Native UI workload: no style import, LoadLibrary, install, or policy setup.
  * Optional read-only diagnostic query proves actual attached state. */
 #include <windows.h>
+#include <tlhelp32.h>
 #include <stdio.h>
 #include <wchar.h>
 #include <commctrl.h>
@@ -9,6 +10,19 @@ static BOOL dialog_suite;
 static BOOL message_suite;
 static WCHAR witness[MAX_PATH];
 static BOOL (__cdecl *attached)(HWND);
+
+static int process_present(PCWSTR image)
+{
+    HANDLE snapshot=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
+    if(snapshot==INVALID_HANDLE_VALUE)return 2;
+    PROCESSENTRY32W entry={.dwSize=sizeof(entry)};
+    BOOL more=Process32FirstW(snapshot,&entry);
+    while(more && _wcsicmp(entry.szExeFile,image))more=Process32NextW(snapshot,&entry);
+    DWORD error=more?ERROR_SUCCESS:GetLastError();
+    CloseHandle(snapshot);
+    if(more)return 0;
+    return error==ERROR_NO_MORE_FILES?1:2;
+}
 static void failure(int line,const char *expression)
 {
     DWORD error=GetLastError();FILE *file=NULL;
@@ -96,6 +110,7 @@ static DWORD WINAPI windows(void *unused)
 }
 int wmain(int argc,WCHAR **argv)
 {
+    if(argc==3 && !wcscmp(argv[1],L"--process-present"))return process_present(argv[2]);
     HANDLE thread;DWORD code;HMODULE dll;
     CHECK(argc==7 || argc==8);CHECK(!wcscmp(argv[1],L"styled") || !wcscmp(argv[1],L"native"));
     expected=!wcscmp(argv[1],L"styled");
