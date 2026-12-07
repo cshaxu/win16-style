@@ -8,6 +8,7 @@
 *.h text eol=lf
 *.cpp text eol=lf
 *.py text eol=lf
+*.js text eol=lf
 *.txt text eol=lf
 *.def text eol=lf
 *.rc text eol=lf

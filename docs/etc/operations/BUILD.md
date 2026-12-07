@@ -1,7 +1,7 @@
 # Build and candidate package
 
 在x64 Windows准备独立x86/x64 MinGW-w64 GCC、匹配windres/dlltool/as、ccache、
-CMake 3.25+、Ninja、Python 3及PowerShell 7。产品及当前测试使用C17，不需要C++或
+CMake 3.25+、Ninja、Node.js 20+、Python 3 和 PowerShell 7。产品及原生测试使用 C17，无需 C++ 或
 MSVC。MSYS2可提供构建工具；选用目标为i686-w64-mingw32 / x86_64-w64-mingw32的
 原生编译器，不能选会引入msys-2.0.dll的MSYS gcc。源码不需要ntvdm64、softpc、Git、驻留服务或系统DLL安装。
 工具自动从PATH、ccache邻接目录及常用MSYS2目录寻找两个编译器；可用
@@ -125,7 +125,7 @@ ccache DIR/TEMPDIR/MAXSIZE=5G/BASEDIR写入生成的编译命令，直接cmake/n
 不清空全局缓存，不使用sloppiness绕过输入检查。-CacheRoot用于受控的干净构建
 调用。每宽记录cache-before/cache-after以及configure/build/test阶段耗时。
 
-每个CTest由tools/run_test.py将原生命令放到WIN16STYLE_CAPTURE_DIR下的唯一
+每个 CTest 由 `tools/run_test.js` 将原生命令放到 WIN16STYLE_CAPTURE_DIR 下的唯一
 工作/捕获目录；原始命令、参数、返回码（含77）保持，原超时和断言保持。调用者
 须提供自有scratch。包测试已有每case目录，使用相同的有界并行原则，-Jobs默认4、
 重UI占2 slots，保留所有必需标记和四文件测试前后摘要。-Jobs 1可做同集合串行对照。

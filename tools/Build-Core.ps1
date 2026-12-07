@@ -61,6 +61,7 @@ try{
     $cmake=(Get-Command cmake.exe -ErrorAction Stop).Source.Replace('\','/')
     $ninja=(Get-Command ninja.exe -ErrorAction Stop).Source.Replace('\','/')
     $cache=(Get-Command ccache.exe -ErrorAction Stop).Source.Replace('\','/')
+    $node=(Get-Command node.exe -ErrorAction Stop).Source.Replace('\','/')
     $ctest=(Join-Path (Split-Path $cmake) 'ctest.exe').Replace('\','/')
     $gcc=@{x86=(Resolve-Gcc $Gcc32 'i686-w64-mingw32' $cache);x64=(Resolve-Gcc $Gcc64 'x86_64-w64-mingw32' $cache)}
     $build=[IO.Path]::GetFullPath($(if([IO.Path]::IsPathRooted($BuildRoot)){$BuildRoot}else{Join-Path $repo $BuildRoot}))
@@ -91,7 +92,7 @@ try{
         )
         $toolchainText=($settings -join "`n")+"`n"
         if(!(Test-Path -LiteralPath $toolchain) -or [IO.File]::ReadAllText($toolchain) -ne $toolchainText){[IO.File]::WriteAllText($toolchain,$toolchainText,[Text.UTF8Encoding]::new($false))}
-        foreach($value in @($repo,$scratch,$tree,$compiler,$toolchain,$cmake,$ninja,$ctest,$CacheRoot)){
+        foreach($value in @($repo,$scratch,$tree,$compiler,$toolchain,$cmake,$ninja,$ctest,$node,$CacheRoot)){
             if($value -match '["%\r\n]'){throw 'Unsupported batch metacharacter in path'}
         }
         $fresh=''
@@ -108,7 +109,7 @@ try{
             }
             if($previousCompiler -and $previousCompiler.Replace('\','/') -ne $compiler){$fresh=' --fresh'}
         }
-        $measure='python "'+(Join-Path $repo 'tools/run_test.py')+'" --measure "'
+        $measure='"'+$node+'" "'+(Join-Path $repo 'tools/run_test.js')+'" --measure "'
         $commands.Add('"'+$cache+'" --print-stats > "'+(Join-Path $evidence 'cache-before.txt')+'"')
         $commands.Add($measure+(Join-Path $evidence 'configure-time.json')+'" -- "'+$cmake+'"'+$fresh+' -S "'+$repo+'" -B "'+$tree+'" -G Ninja -DCMAKE_TOOLCHAIN_FILE="'+$toolchain.Replace('\','/')+'" -DCMAKE_MAKE_PROGRAM="'+$ninja+'" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWIN16STYLE_ARCH='+$arch+' -DWIN16STYLE_CACHE_ROOT="'+$CacheRoot.Replace('\','/')+'" -DWIN16STYLE_X86_BUILD="'+(Join-Path $build 'x86').Replace('\','/')+'"')
         $commands.Add('if not "%errorlevel%"=="0" exit /b 2')

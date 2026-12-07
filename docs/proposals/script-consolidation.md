@@ -43,7 +43,7 @@
 | `tests/run16s-exe/window_band.py` | CTest 和包测试的窗口层级 | S2/S4 共用判定 |
 | `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
 | `tests/tooling/package_progress_lock.ps1` | 包测试进度锁自测 | S4 随进度管理迁移 |
-| `tests/tooling/test_runner.py` | CTest 驱动自测 | S2 随驱动迁移 |
+| `tests/tooling/test_runner.py` | CTest 驱动自测 | S2 改为 Node.js 原生测试 |
 | `tools/Build-Core.ps1` | 双位宽构建入口及包构建调用 | S3 迁移 |
 | `tools/Build-Package.ps1` | 正式包构建入口 | S4 迁移 |
 | `tools/Publish-Package.ps1` | 正式包原子更新与恢复 | S4 迁移 |
@@ -53,13 +53,13 @@
 | `tools/Test-GlobalElevated.ps1` | 手工提权的正式托盘用例 | S4 评估是否有等价原生入口 |
 | `tools/Test-GlobalHeadless.ps1` | 手工无桌面的全局用例 | S4 评估和现有测试的重叠 |
 | `tools/Test-Package.ps1` | 包测试公开入口 | S4 迁移 |
-| `tools/Test-Vb6-BoundData.ps1` | 手工 VB6 数据绑定实测 | S2 核对现有原生用例的覆盖 |
+| `tools/Test-Vb6-BoundData.ps1` | 一次性 T18 外部 VB6 数据样本封装 | S2 退役，保留原生观察器及历史证据 |
 | `tools/Verify-Governance.ps1` | CI 和构建文档治理 | S3 迁移，保持负例 |
 | `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | S3 核对 objdump/CMake 与二进制解析需要 |
 | `tools/check_package.py` | 构建、发布和测试的整包契约 | S4 随正式包入口迁移 |
 | `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | S3 评估并整合重复边界检查 |
 | `tools/check_style_boundary.py` | 构建的样式依赖边界 | S3 同上 |
-| `tools/run_test.py` | CTest 主驱动 | S2 保持输出、退出码和跳过语义 |
+| `tools/run_test.py` | CTest 主驱动 | S2 自动隔离及测时入口改为 JavaScript |
 | `tools/verify_resource_identity.py` | 构建的资源身份 | S1 提前迁入 CMake，打包调用更新，六个实际改字节负例单独执行 |
 | `tools/verify_source_manifest.py` | 构建和 CI 的来源审计 | S3 迁移，逐项保留验证及已有负例 |
 
@@ -78,5 +78,11 @@
 
 ## 迁移约束
 
-- 测试驱动返回实际子进程退出码，现有测试包含 77 和 42。仓库最低 CMake 为 3.25，`cmake_language(EXIT)` 从 3.29 才可用。候选替代须同时核对退出码、独立工作目录、空参数和原样输出。处置前比较 CMD 转发与直接调用子进程的少量 JavaScript。
+- 测试驱动返回实际子进程退出码，现有测试包含 77 和 42。仓库最低 CMake 为 3.25，`cmake_language(EXIT)` 从 3.29 才可用。CMD 转发需重新解释任意子命令和参数。JavaScript 驱动直接传递参数数组，由系统启动子进程，保留独立工作目录、空参数、原样输出和耗时报告。自测使用同一 Node.js 运行时，两个文件均只用标准库。
 - CMD 可作为固定工具的薄入口。当前构建脚本已生成 CMD 命令供 Ninja 和 CTest 执行，迁移应先复用它。包测试的并行进程、逐例超时、快照和锁属于独立的迁移验证范围。
+
+## S2 测试驱动
+
+- 四个原有驱动合同用例均通过。两宽 ABI 和绘制泄漏负例通过，x64 CTest 驱动自测也通过。通过实际 Build-Core 入口完成两宽增量构建，配置、构建和测试耗时均写入原 JSON 位置。此批只更换测试包装，未触发产品发布。
+- VB6 数据绑定 PowerShell 只包装 T18 的指定外部私有样本，无现行调用方。保留 C 观察器 `vb6-bound-data` 模式和历史结果。
+- 剩余 Python 15 个、PowerShell 14 个。S2 其余测试适配器、S3 构建与治理、S4 包工具尚待迁移。
