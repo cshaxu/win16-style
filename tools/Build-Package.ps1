@@ -46,9 +46,10 @@ try{
     $snapshot | ConvertTo-Json -Depth 3 | Set-Content (Join-Path $scratch 'snapshot.json') -Encoding utf8
     Push-Location $clean
     try{
-        & python (Join-Path $clean 'tools/check_process_global_boundary.py') --self-test
+        $boundaryCheck=Join-Path $clean 'tools/check_boundaries.cmake'
+        & cmake -DBOUNDARY=process -DSELF_TEST=ON -P $boundaryCheck
         if($LASTEXITCODE){throw 'Public process boundary gate failed'}
-        & python (Join-Path $clean 'tools/check_style_boundary.py') --self-test
+        & cmake -DBOUNDARY=style -DSELF_TEST=ON -P $boundaryCheck
         if($LASTEXITCODE){throw 'Public style boundary gate failed'}
         & python (Join-Path $clean 'tools/verify_source_manifest.py') --self-test
         if($LASTEXITCODE){throw 'Snapshot source gate failed'}
@@ -78,18 +79,15 @@ try{
             $compiler=($toolchains.toolchains | Where-Object architecture -eq $arch).compiler
             $nm=Join-Path (Split-Path $compiler -Parent) 'nm.exe'
             $archives=@('libprocess-global.a','libprocess-hook.a','libprocess-image.a','libwin32-handle.a')
-            $arguments=@('--self-test','--nm',$nm)
-            foreach($archive in $archives){$arguments+=@('--archive',(Join-Path $tree "$arch/$archive"))}
-            & python (Join-Path $clean 'tools/check_process_global_boundary.py') @arguments
+            $processPaths=@($archives | ForEach-Object { Join-Path $tree "$arch/$_" })
+            & cmake -DBOUNDARY=process -DSELF_TEST=ON "-DNM=$nm" "-DARCHIVES=$($processPaths -join ';')" -P $boundaryCheck
             if($LASTEXITCODE){throw "Public process binary boundary gate failed: $arch"}
             # This named archive is the generated COMCTL32 import thunk, not a
             # style component; its dlltool symbols embed the build path.
             $styleArchives=@(Get-ChildItem -LiteralPath (Join-Path $tree $arch) -File -Filter 'libstyle-*.a' |
                 Where-Object Name -ne 'libstyle-subclass.a' | Sort-Object Name)
             if(!$styleArchives.Count){throw "No public style archives found: $arch"}
-            $styleArguments=@('--self-test','--nm',$nm)
-            foreach($archive in $styleArchives){$styleArguments+=@('--archive',$archive.FullName)}
-            & python (Join-Path $clean 'tools/check_style_boundary.py') @styleArguments
+            & cmake -DBOUNDARY=style -DSELF_TEST=ON "-DNM=$nm" "-DARCHIVES=$($styleArchives.FullName -join ';')" -P $boundaryCheck
             if($LASTEXITCODE){throw "Public style binary boundary gate failed: $arch"}
             $dependencies=& ninja -C (Join-Path $tree $arch) -t deps
             if($LASTEXITCODE){throw 'Dependency trace failed'}

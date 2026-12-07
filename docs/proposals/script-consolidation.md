@@ -34,7 +34,7 @@
 | `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2/S4 迁移 |
 | `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 验证环境控制与恢复再迁移 |
 | `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
-| `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2/S4 共用判定 |
+| `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2 改用同一个 CMake 脚本 |
 | `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | S2/S4 共用判定 |
 | `tests/run16s-exe/long_path.py` | CTest 和包测试的长路径用例 | S2 改用 CMake；保留扩展路径、实际进入和原退出码 |
 | `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
@@ -57,8 +57,8 @@
 | `tools/Verify-Governance.ps1` | CI 和构建文档治理 | S3 迁移，保持负例 |
 | `tools/check_core_binary.py` | 构建、打包的 PE/ABI 验证 | S3 核对 objdump/CMake 与二进制解析需要 |
 | `tools/check_package.py` | 构建、发布和测试的整包契约 | S4 随正式包入口迁移 |
-| `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | S3 评估并整合重复边界检查 |
-| `tools/check_style_boundary.py` | 构建的样式依赖边界 | S3 同上 |
+| `tools/check_process_global_boundary.py` | 构建的公共依赖边界 | 已并入 CMake 公共边界检查 |
+| `tools/check_style_boundary.py` | 构建的样式依赖边界 | 已并入 CMake 公共边界检查 |
 | `tools/run_test.py` | CTest 主驱动 | S2 自动隔离及测时入口改为 JavaScript |
 | `tools/verify_resource_identity.py` | 构建的资源身份 | S1 提前迁入 CMake，打包调用更新，六个实际改字节负例单独执行 |
 | `tools/verify_source_manifest.py` | 构建和 CI 的来源审计 | S3 迁移，逐项保留验证及已有负例 |
@@ -92,3 +92,9 @@
 - 公共库上游校验改用 CMake。用钉住的提交 `39e590c8` 复验 32 项逐字节通过，额外文件被拒绝。当前树如原 Python 版一样在 `payload.c` 报差异，未改动源码或固定摘要。
 - 窗口层级旧夹具尝试创建私有桌面，系统拒绝。该夹具和现行超时未修改，后续验证排除这两项。
 - 剩余 Python 12 个、PowerShell 14 个。S2 其余测试适配器、S3 构建与治理、S4 包工具尚待迁移。
+
+## S2 命令行矩阵和依赖检查
+
+- 命令行矩阵改用 CMake，保留空参数、含空格参数、退出码诊断和重命名主题的附件策略对照。CTest 与 `O:/winnt` 发布版均通过。
+- 进程库与样式库的源文件和归档审查共用 CMake 实现。原自测保留，两架构各实际检查 4 个进程归档和 36 个样式归档。打包构建已切换到新命令。
+- 本批完成后，剩余 Python 9 个、PowerShell 14 个。无产品源码或发布件改动。

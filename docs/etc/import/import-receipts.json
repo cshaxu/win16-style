@@ -1622,10 +1622,10 @@
       "notice": "Project-authored adaptation, repository MIT; no source service/RPC implementation imported"
     },
     {
-      "path": "tests/run16s-exe/cli.py",
+      "path": "tests/run16s-exe/cli.cmake",
       "source": null,
       "source_blob": null,
-      "sha256": "8586b5b0bb87cc1cb726162b90f974e7b139131a439f5f2a9982f517c39dd970",
+      "sha256": "0cc1f05728fbd2aae7bce5cbfc58563b2ead67296f3dcd169ac5656d4a3a7002",
       "disposition": "authored",
       "review": "T3 S1 standalone installer/context or new CLI/fixtures; docs/proposals/launcher-injection.md; M0 T25 S1: style selection and experimental Windows 2000 integration",
       "notice": "Project-authored adaptation, repository MIT; no source service/RPC implementation imported"

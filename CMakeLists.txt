@@ -1354,7 +1354,8 @@ if(BUILD_TESTING)
     target_link_libraries(legacy-rejection PRIVATE user32)
     add_test(NAME launch/legacy-rejection COMMAND ${test_driver} --name launch/legacy-rejection -- $<TARGET_FILE:legacy-rejection> $<TARGET_FILE:run16s>)
     set_tests_properties(launch/legacy-rejection PROPERTIES TIMEOUT 100)
-    add_test(NAME launch/cli COMMAND ${test_driver} --name launch/cli -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/cli.py $<TARGET_FILE:run16s>)
+    add_test(NAME launch/cli COMMAND ${test_driver} --name launch/cli --
+      ${CMAKE_COMMAND} "-DLAUNCHER=$<TARGET_FILE:run16s>" -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/cli.cmake)
     set_tests_properties(launch/cli PROPERTIES TIMEOUT 60)
     add_executable(propagate-basic tests/integration/propagate_basic.c)
 
