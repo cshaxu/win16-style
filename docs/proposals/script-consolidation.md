@@ -28,7 +28,7 @@
 | `tests/integration/vb6_sorted_combo_compare.py` | 可选 VB6 外部样本研究 | 退役 |
 | `tests/integration/vb_disabled_picture_compare.py` | 可选 VB6 外部样本研究 | 退役 |
 | `tests/integration/vb_picture_compare.py` | 可选外部样本及上述脚本共享读图 | 同组退役 |
-| `tests/lib-win32/process-hook/verify-upstream.py` | 公共库 README 的上游差异验证 | S3 核对与仓库来源工具复用 |
+| `tests/lib-win32/process-hook/verify-upstream.py` | 公共库 README 的上游差异验证 | S2 迁入 CMake，保留与固定上游快照的对照 |
 | `tests/lib-win32/verify-matrix.ps1` | 公共库 README 的工具链矩阵入口 | S3 收敛构建入口 |
 | `tests/ntw16s-dll/painter_negative.py` | CTest 泄漏拒绝对照 | S1 迁入 CMake |
 | `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2/S4 迁移 |
@@ -36,8 +36,8 @@
 | `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
 | `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2/S4 共用判定 |
 | `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | S2/S4 共用判定 |
-| `tests/run16s-exe/long_path.py` | 长路径整合测试 | S2/S4 验证 Unicode 与清理 |
-| `tests/run16s-exe/shell_handle.py` | CTest 和包测试的 Shell 句柄 | S2/S4 共用判定 |
+| `tests/run16s-exe/long_path.py` | CTest 和包测试的长路径用例 | S2 改用 CMake；保留扩展路径、实际进入和原退出码 |
+| `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
 | `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
 | `tests/run16s-exe/wait.py` | CTest 启动等待契约 | S2 保持进程观察和超时语义 |
 | `tests/run16s-exe/window_band.py` | CTest 和包测试的窗口层级 | S2/S4 共用判定 |
@@ -85,4 +85,10 @@
 
 - 四个原有驱动合同用例均通过。两宽 ABI 和绘制泄漏负例通过，x64 CTest 驱动自测也通过。通过实际 Build-Core 入口完成两宽增量构建，配置、构建和测试耗时均写入原 JSON 位置。此批只更换测试包装，未触发产品发布。
 - VB6 数据绑定 PowerShell 只包装 T18 的指定外部私有样本，无现行调用方。保留 C 观察器 `vb6-bound-data` 模式和历史结果。
-- 剩余 Python 15 个、PowerShell 14 个。S2 其余测试适配器、S3 构建与治理、S4 包工具尚待迁移。
+
+## S2 原生测试适配器
+
+- Shell 六个用例及双位宽长路径改用 CMake，共用最小 Win16 夹具。旧包装缺少主题文件，启动器返回 6。迁移补齐实际测试所需的主题及正式中性 DLL，保留原断言。CTest 七项通过，从 O:/winnt staging 的长路径实测两宽分别进入 338 字符路径并返回 42。
+- 公共库上游校验改用 CMake。用钉住的提交 `39e590c8` 复验 32 项逐字节通过，额外文件被拒绝。当前树如原 Python 版一样在 `payload.c` 报差异，未改动源码或固定摘要。
+- 窗口层级旧夹具尝试创建私有桌面，系统拒绝。该夹具和现行超时未修改，后续验证排除这两项。
+- 剩余 Python 12 个、PowerShell 14 个。S2 其余测试适配器、S3 构建与治理、S4 包工具尚待迁移。

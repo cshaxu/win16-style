@@ -1892,10 +1892,10 @@
       "notice": "Project-authored fixture, repository MIT"
     },
     {
-      "path": "tests/run16s-exe/long_path.py",
+      "path": "tests/run16s-exe/long_path.cmake",
       "source": null,
       "source_blob": null,
-      "sha256": "1fa98a5bed7ffa368fb8285abc18645a1b44c42ffa3000735f8e13aa8fd74fb9",
+      "sha256": "7dd745c19e8ae00c5dc80ab0766a0342c61fc51f54d825e016570fd99bed5525",
       "disposition": "authored",
       "review": "T6 S1 extended target path native CLI/entry proof; docs/history/M0-T6-S1-package.md; T25 S2 shared runtime extraction",
       "notice": "Project-authored fixture, repository MIT"

@@ -1,0 +1,11 @@
+set(package "${CMAKE_CURRENT_BINARY_DIR}/package")
+if(EXISTS "${package}")
+  message(FATAL_ERROR "Fixture package already exists: ${package}")
+endif()
+get_filename_component(theme_root "${LAUNCHER}" DIRECTORY)
+file(MAKE_DIRECTORY "${package}/Win16")
+file(COPY "${LAUNCHER}" "${SHARED32}" "${SHARED64}" DESTINATION "${package}")
+file(COPY "${theme_root}/Win16/Win16.theme" "${theme_root}/Win16/Win16.msstyles"
+     DESTINATION "${package}/Win16")
+get_filename_component(launcher_name "${LAUNCHER}" NAME)
+set(launcher "${package}/${launcher_name}")

@@ -24,7 +24,8 @@ exhaustion using only its own fixture processes. Its deadlines bound tests,
 not production behavior. In this repository CMake outputs reside below
 `build/.ninja/<configuration>/shared-tests`.
 
-`process-hook/verify-upstream.py` checks the pinned source manifest. Source
+Run `cmake -P tests/lib-win32/process-hook/verify-upstream.cmake` from the checkout
+root to compare the process-hook sources with the pinned upstream manifest. Source
 identity is independent of these tests: generalized tests are intended for
 both consumers and are not asserted to match the upstream test tree until
 that project adopts them.

@@ -1172,24 +1172,23 @@ if(BUILD_TESTING)
         ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s> ${band_fixture})
       set_tests_properties(launch/window-band-${band_arch} PROPERTIES TIMEOUT 40 SKIP_RETURN_CODE 77)
     endforeach()
-    add_test(NAME launch/shell-handle-x86 COMMAND ${test_driver} --name launch/shell-handle-x86 --
-      ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/shell_handle.py $<TARGET_FILE:run16s>
-      ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s> ${WIN16STYLE_X86_BUILD}/uac-self-elevate.exe)
-    add_test(NAME launch/shell-handle-x64 COMMAND ${test_driver} --name launch/shell-handle-x64 --
-      ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/shell_handle.py $<TARGET_FILE:run16s>
-      ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s> $<TARGET_FILE:uac-self-elevate>)
-    set_tests_properties(launch/shell-handle-x86 launch/shell-handle-x64 PROPERTIES TIMEOUT 20)
     foreach(shell_arch IN ITEMS x86 x64)
       if(shell_arch STREQUAL "x86")
         set(shell_fixture ${WIN16STYLE_X86_BUILD}/uac-self-elevate.exe)
       else()
         set(shell_fixture $<TARGET_FILE:uac-self-elevate>)
       endif()
-      foreach(shell_mode IN ITEMS invalid invalid-handle)
-        add_test(NAME launch/shell-${shell_mode}-${shell_arch} COMMAND ${test_driver} --name launch/shell-${shell_mode}-${shell_arch} --
-          ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/shell_handle.py $<TARGET_FILE:run16s>
-          ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s> ${shell_fixture} --${shell_mode})
-        set_tests_properties(launch/shell-${shell_mode}-${shell_arch} PROPERTIES TIMEOUT 20)
+      foreach(shell_case IN ITEMS handle invalid invalid-handle)
+        set(shell_mode "--${shell_case}")
+        if(shell_case STREQUAL "handle")
+          set(shell_mode "--handle-control")
+        endif()
+        set(shell_test "launch/shell-${shell_case}-${shell_arch}")
+        add_test(NAME ${shell_test} COMMAND ${test_driver} --name ${shell_test} --
+          ${CMAKE_COMMAND} "-DLAUNCHER=$<TARGET_FILE:run16s>"
+          "-DSHARED32=${WIN16STYLE_X86_BUILD}/ntwshk32.dll" "-DSHARED64=$<TARGET_FILE:ntwshk>"
+          "-DFIXTURE=${shell_fixture}" "-DMODE=${shell_mode}" -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/shell_handle.cmake)
+        set_tests_properties(${shell_test} PROPERTIES TIMEOUT 20)
       endforeach()
     endforeach()
     add_executable(wait-gui-target WIN32 tests/run16s-exe/wait_target.c)
@@ -2631,9 +2630,11 @@ if(BUILD_TESTING)
   add_test(NAME launch/failures COMMAND ${test_driver} --name launch/failures -- $<TARGET_FILE:launch-failures> ${WIN16STYLE_X86_BUILD}/launch-failures.exe)
   set_tests_properties(launch/failures PROPERTIES TIMEOUT 50 RUN_SERIAL TRUE)
   if(WIN16STYLE_ARCH STREQUAL "x64")
-    add_test(NAME launch/long-path COMMAND ${test_driver} --name launch/long-path -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/long_path.py
-      $<TARGET_FILE:run16s> ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s>
-      ${WIN16STYLE_X86_BUILD}/launch-failures.exe $<TARGET_FILE:launch-failures>)
+    add_test(NAME launch/long-path COMMAND ${test_driver} --name launch/long-path --
+      ${CMAKE_COMMAND} "-DLAUNCHER=$<TARGET_FILE:run16s>"
+      "-DSHARED32=${WIN16STYLE_X86_BUILD}/ntwshk32.dll" "-DSHARED64=$<TARGET_FILE:ntwshk>"
+      "-DTARGET32=${WIN16STYLE_X86_BUILD}/launch-failures.exe" "-DTARGET64=$<TARGET_FILE:launch-failures>"
+      -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/long_path.cmake)
     set_tests_properties(launch/long-path PROPERTIES TIMEOUT 70 RUN_SERIAL TRUE)
     add_test(NAME launch/cli-failures COMMAND ${test_driver} --name launch/cli-failures -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/cli_failures.py
       $<TARGET_FILE:run16s> ${WIN16STYLE_X86_BUILD}/ntwshk32.dll $<TARGET_FILE:ntwshk>
