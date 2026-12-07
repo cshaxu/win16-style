@@ -216,26 +216,9 @@ M0 T37 S7 已收口。日期弹窗和主题所有权由独立运行期模块持�
 
 M0 T37 S8 已收口。观察主题模型装配由公共 MSStyles 组件负责，演示对话框模块统一定义布局与命令。双位宽、两处安装和实际远端均已核对。见 [S8 交付记录](../history/M0-T37-S8-theme-assembly.md)。
 
-## M0 T37 S9 Packet
+M0 T37 S9 已收口。模块及 Calculator 共用文件内容比较，调用方仍拥有打开策略。双位宽、两处安装和实际远端均已核对。见 [S9 交付记录](../history/M0-T37-S9-file-contents.md)。
 
-| Field | Required record |
-| --- | --- |
-| Identifier Mode | Continuation |
-| Admission And Approval | 按用户授权继续执行 T37 S1 审计后的质量修复。 |
-| Objective | 由公共 process-image 比较同步文件句柄内容，供严格模块和 Calculator 路由共同使用。 |
-| Non-goals | 保持各自的打开规则、文件身份契约、回落及目标范围。 |
-| Reference Baseline | S8 远端收口及 S1 文件比较审计。 |
-| Candidate Proposal | [S1 审计台账](../history/M0-T37-S1-quality-audit.md)的直连优先条目。 |
-| Files And ABI Surface | process-image 文件句柄内部接口、process-global 模块适配、run16s UWP 路由及现有文件测试。 |
-| Applicable Rules | C17 与双宽 MinGW Ninja ccache；正式包及来源管理。 |
-| Verification | 双宽文件比较、调用者回归、同快照七件两处发布后测试。 |
-| Expected Markers | 句柄内容相同、不同、空文件策略、硬链接、路径替换及无效句柄；原生回落保持。 |
-| Asset Needs | 沿用七件正式产物。 |
-| Reporting Requirements | 记录两方各自契约、实际运行范围、发布与远端摘要。 |
-| Stop Conditions | 文件比较、打开或选择范围变化时查证后继续。 |
-| Exit Criteria | 双宽增量与干净包、两处发布、聚焦测试和远端复核通过。 |
-| Original Owner Request | 直接联通已有基础能力，减少重复计算和产品内重复实现。 |
-| Similar-Issue Sweep | 搜索同一文件身份策略、重复 ReadFile、空文件和名称替换行为。 |
+M0 T37 质量修复已逐项复核。结构调整、重复消除、短路证据和保留契约见 [T37 终审](../history/M0-T37-final-quality-audit.md)。
 
 ## Identifier State
 
@@ -248,7 +231,7 @@ M0 T37 S8 已收口。观察主题模型装配由公共 MSStyles 组件负责，
 - Last allocated T21 S: 44
 - Last allocated T25 S: 8
 - Last allocated T26 S: 14
-- Last verified remote delivery: M0 T37 S8 P1 `a9fc2aa6`，两处发布、远端七件和 2,295 项源码与文档已复核。
+- Last verified remote delivery: M0 T37 S9 P1 `4c885f93`，两处发布、远端七件和 2,296 项源码与文档已复核。
 - Last allocated T27 S: 16
 - Last allocated T28 S: 3
 - Last allocated T29 S: 25
@@ -260,7 +243,7 @@ M0 T37 S8 已收口。观察主题模型装配由公共 MSStyles 组件负责，
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 9
-- Open task: M0 T37 S9，双宽、两处发布和原生回归通过，待远端复核。见 [S9 交付记录](../history/M0-T37-S9-file-contents.md)。
+- Open task: 当前无活动任务包。M0 T37 质量修复完成。
 
 ## Technical Baseline
 
