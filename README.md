@@ -73,32 +73,13 @@ affected application when convenient to load the updated DLL.
 
 Access restrictions, incompatible loaded DLL versions, unsupported controls
 and unresponsive windows can prevent attachment. Shared Windows shell hosts
-(including Explorer) and UWP/XAML applications are excluded. A new headless
+(including Explorer) are excluded from the global sweep. A new headless
 process created by a parent without the hook is not guaranteed to receive it;
 a later visible window can still be discovered. If a system-wide hook cannot
 be registered, the target-thread fallback is asynchronous, so the first frame
 is not guaranteed to be styled.
 
-### Experimental UWP window frames
-
-Launch the system Calculator without remembering an application ID:
-
-```powershell
-.\run16s.exe Win16 calc.exe
-```
-
-This route styles the outer frame of the activated app hosted by the x64
-Windows ApplicationFrameHost. It leaves XAML content and controls untouched.
-The system Calculator executable and byte-identical copies are redirected when its UWP
-package is installed; unrelated programs named calc.exe retain normal launching.
-Global UWP styling, WinUI 3 and other hosting arrangements are not yet supported.
-
-Native tests on Calculator cover activation, caption-button commands and frame
-removal. Final on-screen appearance and cross-monitor DPI acceptance remain
-pending. The runtime adapter writes neither application files nor registry
-settings. Its drawing window is removed with the app frame, while the styling
-DLL stays mapped until the shared host exits. See the
-[current development evidence](docs/history/M0-T22-S1-feasibility.md) for limits.
+The launcher applies styles to Win32 applications.
 
 ## Screenshots
 

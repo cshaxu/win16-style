@@ -34,12 +34,12 @@ SendNotifyMessage、SetTimer、CreateThread、硬编码映像名与类名判断�
 | 方向 | 代码位置 | 结论 |
 | --- | --- | --- |
 | 回调改直连 | [native_frame.h](../../src/lib-win32-style/application/window/native_frame.h)、[observed.c](../../src/ntwshk-dll/observed.c) | suspend_resize_theme 与 resume_resize_theme 是同一提供者的原样适配。可以把固定的 suspend/resume 直接留给已拥有原生主题函数的模块，保留原生函数本身作为可变边界。先核对 capture 的独立语义、其他提供者及重入测试。 |
-| 直连优先 | [uwp.c](../../src/run16s-exe/uwp.c)、[module.c](../../src/lib-win32/process-global/module.c) | 两套同步文件比较多处语义相同。合并可共用的比较核心时，用参数表达分享模式、目录/重解析点、空文件契约，再由调用方直接使用。对照硬链接、两份同内容、文件被并发替换及访问失败。 |
+| 直连优先 | [uwp.c](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/run16s-exe/uwp.c)、[module.c](../../src/lib-win32/process-global/module.c) | 两套同步文件比较多处语义相同。合并可共用的比较核心时，用参数表达分享模式、目录/重解析点、空文件契约，再由调用方直接使用。对照硬链接、两份同内容、文件被并发替换及访问失败。 |
 | 回调优先于队列 | [tray.c](../../src/lib-win32/tray/tray.c)、[tray_controller.c](../../src/run16s-exe/tray_controller.c) | 菜单命令在跟踪返回后载入当前托盘状态，由同步回调交付。该通知无需再二次排队。类似主题目录枚举和线程枚举可用同步 visitor，即时支持停止及借用对象。已核实的现有消息投递中，尚无应改成同步回调的明确候选。 |
 | 回调优先于直连 | [classic_theme.c](../../src/lib-win32-style/appearance/msstyles/classic_theme.c)、[dllmain.c](../../src/ntwshk-dll/dllmain.c) | 保留从消费方读取全局选择的回调，避免主题解析层反向依赖产品。拆文件后由主题选择层拥有回调。托盘菜单工厂及命令也保留回调，让平台托盘不依赖产品策略。 |
 | 收窄回调 | [transaction.c](../../src/lib-win32/process-global/transaction.c)、[attach.c](../../src/lib-win32-style/access/global/attach.c)、[manager.c](../../src/lib-win32-style/access/global/manager.c) | advance 和 run 的当前生产调用方各一个。先把只属于调用方的阶段和参数校验收回调用方，公共层保留等待、取消和同步正常返回契约。两表目前承担不同职责，合并会掩盖状态所有权。 |
-| 队列优先于同步调用 | [uwp_global.c](../../src/lib-win32-style/access/global/uwp_global.c)、[control.c](../../src/lib-win32-style/access/global/control.c) | 全局 UI 发现和工作线程之间须保留队列/异步交接。加入工作者之后的 COM 与停止顺序是必要边界。托盘使用 desired/style 表示最新意图，避免为每次反复点击积压独立操作。 |
-| 消息投递优先 | [repaint.c](../../src/lib-win32-style/application/adapters/repaint.c)、[native_frame.h](../../src/lib-win32-style/application/window/native_frame.h)、[bar_controller.c](../../src/lib-win32-style/application/menu/bar_controller.c)、[print_shell.c](../../src/lib-win32-style/application/dialog/print_shell.c) | 保留创建完成后的刷帧、菜单退出后的命令、Shell 导航及选择通知的延迟。应在并发/重入证据下考虑合并待处理的刷新消息，保持关闭、取消、所有权与每条命令次序。 |
+| 队列优先于同步调用 | [uwp_global.c](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/access/global/uwp_global.c)、[control.c](../../src/lib-win32-style/access/global/control.c) | 全局 UI 发现和工作线程之间须保留队列/异步交接。加入工作者之后的 COM 与停止顺序是必要边界。托盘使用 desired/style 表示最新意图，避免为每次反复点击积压独立操作。 |
+| 消息投递优先 | [repaint.c](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/application/adapters/repaint.c)、[native_frame.h](../../src/lib-win32-style/application/window/native_frame.h)、[bar_controller.c](../../src/lib-win32-style/application/menu/bar_controller.c)、[print_shell.c](../../src/lib-win32-style/application/dialog/print_shell.c) | 保留创建完成后的刷帧、菜单退出后的命令、Shell 导航及选择通知的延迟。应在并发/重入证据下考虑合并待处理的刷新消息，保持关闭、取消、所有权与每条命令次序。 |
 
 ## 短路与特判
 
@@ -49,7 +49,7 @@ SendNotifyMessage、SetTimer、CreateThread、硬编码映像名与类名判断�
 | 重复模糊 | [glass_source.c](../../src/lib-win32-style/application/window/glass_source.c) | 当前在算完模糊后才交给调用者根据签名跳过绘制。用布局和输入像素未变作为短路条件，保留上次输出并独立保留本次采样。当前 PrintWindow 会覆盖 input，单加提前返回会造成未经模糊的绘制。先测 CPU、两宽、DPI、背景内容改变和失效恢复。 |
 | 重复控件识别 | [control_class.h](../../src/lib-win32-style/application/control/control_class.h)、[observed/control.c](../../src/lib-win32-style/application/control/observed/control.c) | 同一分类过程读取窗口类和运行库身份后复用，匹配顺序保持原生、已验证别名及协议。跨消息缓存需要额外处理换父、子类切换及身份变化。 |
 | 重复重绘投递 | [native_frame.h](../../src/lib-win32-style/application/window/native_frame.h) | refresh_pending 已用于取出待刷新状态，当前生产者始终再投递一次。可测量重复创建/调整过程，验证同消息合并时不会吞掉首个 PostMessageW 失败后的重试，之后再做短路。 |
-| 可迁移的特判 | [uwp.c](../../src/run16s-exe/uwp.c)、[console_host.c](../../src/run16s-exe/console_host.c)、[explorer.c](../../src/run16s-exe/explorer.c) | Calculator 的 EXE 和具体包名耦合，Terminal 的 basename 比较出现两处。先统一 Terminal 的身份判断。Calculator 路由先核实能否由可验证包身份与激活契约替代，保留原生 Calculator 的回落及同名文件负例。 |
+| 可迁移的特判 | [uwp.c](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/run16s-exe/uwp.c)、[console_host.c](../../src/run16s-exe/console_host.c)、[explorer.c](../../src/run16s-exe/explorer.c) | Calculator 的 EXE 和具体包名耦合，Terminal 的 basename 比较出现两处。先统一 Terminal 的身份判断。Calculator 路由先核实能否由可验证包身份与激活契约替代，保留原生 Calculator 的回落及同名文件负例。 |
 | 兼容特判 | [classic_theme.c](../../src/lib-win32-style/appearance/msstyles/classic_theme.c)、[target.c](../../src/lib-win32-style/access/startup/target.c) | legacy_profile 和 Win16/Win2K 固定回落作为旧选择契约集中管理，核对仍有的调用后再退役。splwow64 路由由共享打印宿主的边界决定，保留当前排除直到有等价身份契约，不扩大接入范围。 |
 | 协议区分 | [control_protocol.c](../../src/lib-win32-style/application/control/control_protocol.c)、[v4_atlas.c](../../src/lib-win32-style/appearance/msstyles/v4_atlas.c) | 共同控件版本、窗口类及主题部件编号差异需要验证。将探测放到契约入口并集中表达。删除前必须证明原生通知、所有权和旧版资源仍一致。 |
 

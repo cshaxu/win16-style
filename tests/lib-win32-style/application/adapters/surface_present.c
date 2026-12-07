@@ -53,27 +53,27 @@ static BOOL fake_bitmap(style_bitmap *bitmap,HDC dc,SIZE size)
 static BOOL geometry(void *context,RECT *outer,RECT *hole,POINT *anchor)
 {(void)context;*anchor=(POINT){2,1};*outer=(RECT){10,20,16,24};*hole=(RECT){2,1,4,3};return TRUE;}
 static void paint(void *context,HDC dc)
-{(void)dc;++painted;if(style_uwp_surface_refresh(context))++reentered;}
+{(void)dc;++painted;if(style_overlay_surface_refresh(context))++reentered;}
 int main(void)
 {
     BYTE pixels[6*4*4];RECT outer={10,20,16,24},hole={2,1,4,3};BOOL detached=FALSE;
     style_bitmap bitmap={0};bitmap.dc=(HDC)(uintptr_t)6;bitmap.pixels=pixels;bitmap.size=(SIZE){6,4};
     for(mode=0;mode<=4;++mode){
         memset(pixels,0,sizeof(pixels));outer_deleted=inner_deleted=updated=positioned=0;
-        BOOL ok=style_uwp_surface_present(owner,surface,&outer,&hole,&bitmap,&detached);
+        BOOL ok=style_overlay_surface_present(owner,surface,&outer,&hole,&bitmap,&detached);
         if(ok!=(mode==0) || inner_deleted!=1 || outer_deleted!=(mode==1 || mode==2) ||
            updated!=(mode==0 || mode>=3) || positioned!=(mode==0 || mode==4))return 1;
         for(int y=0;y<4;++y)for(int x=0;x<6;++x){BYTE expected=(x>=2 && x<4 && y>=1 && y<3)?0:255;
             if(pixels[(y*6+x)*4+3]!=expected)return 2;}
     }
     detached=TRUE;outer_deleted=inner_deleted=updated=positioned=0;
-    if(style_uwp_surface_present(owner,surface,&outer,&hole,&bitmap,&detached) ||
+    if(style_overlay_surface_present(owner,surface,&outer,&hole,&bitmap,&detached) ||
        outer_deleted || inner_deleted || updated || positioned)return 3;
-    const style_uwp_frame_ops operations={.geometry=geometry,.paint=paint};
-    style_uwp_frame view={.host={.owner=owner,.surface=surface},.bitmap=bitmap,.ops=&operations};
+    const style_overlay_frame_ops operations={.geometry=geometry,.paint=paint};
+    style_overlay_frame view={.host={.owner=owner,.surface=surface},.bitmap=bitmap,.ops=&operations};
     view.context=&view;mode=0;painted=reentered=hidden=updated=positioned=0;
-    if(!style_uwp_surface_refresh(&view) || view.updating || painted!=1 || reentered!=1 || updated!=1 || positioned!=1 || hidden)return 4;
+    if(!style_overlay_surface_refresh(&view) || view.updating || painted!=1 || reentered!=1 || updated!=1 || positioned!=1 || hidden)return 4;
     mode=3;painted=reentered=hidden=updated=positioned=0;
-    if(style_uwp_surface_refresh(&view) || view.updating || painted!=1 || reentered!=1 || updated!=1 || positioned || hidden!=1)return 5;
-    puts("UWP PRESENT PASS alpha=1 region=1 ownership=1 update=1 position=1 detached=1 refresh=1 reentry=1 failure=1");return 0;
+    if(style_overlay_surface_refresh(&view) || view.updating || painted!=1 || reentered!=1 || updated!=1 || positioned || hidden!=1)return 5;
+    puts("OVERLAY PRESENT PASS alpha=1 region=1 ownership=1 update=1 position=1 detached=1 refresh=1 reentry=1 failure=1");return 0;
 }

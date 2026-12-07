@@ -141,9 +141,8 @@ static const style_resize_theme_ops resize_theme={style_theme_capture,suspend_re
 
 static void activate_frame(HWND w,void *context,const RECT *client,BOOL normal)
 {
-    style_client_frame *s=context;style_full_client_layout l;
-    s->native.keep_outer=normal && client && layout(w,s,&l) && !s->instance.detached && style_frame_keep_outer(w,client,&l.client);
-    if(!s->instance.detached)style_native_frame_activate(w,&s->native,&s->instance.detached,client,normal,DwmSetWindowAttribute);
+    style_client_frame *s=context;
+    if(!s->instance.detached)style_native_frame_activate(w,&s->instance.detached,client,normal,DwmSetWindowAttribute);
 #ifdef NTWSHK_UNIFIED
     if(!s->instance.detached && !(GetWindowLongPtrW(w,GWL_STYLE)&WS_CHILD)){
         if(style_theme_capture(w))s->native.resize_theme=&resize_theme;

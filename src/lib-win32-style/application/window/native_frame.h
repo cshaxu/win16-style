@@ -12,7 +12,7 @@ typedef struct style_resize_theme_ops {
  * effective rendering state, never the original set-only policy. */
 typedef struct style_native_frame {
     DWORD policy;
-    BOOL saved, pending, keep_outer;
+    BOOL saved, pending;
     BOOL active;
     BOOL resizing, erase_pending, painting_client;
     BOOL sizing_chrome;
@@ -48,13 +48,13 @@ static inline void style_native_frame_capture(style_native_frame *state,HWND win
 
 /* The owner holds its instance across synchronous position/message reentry.
  * Rendering-policy failure remains best effort for this activation path. */
-static inline void style_native_frame_activate(HWND window,const style_native_frame *state,
+static inline void style_native_frame_activate(HWND window,
     const BOOL *detached,const RECT *client,BOOL normal,style_dwm_set set)
 {
     if(!(GetWindowLongPtrW(window,GWL_STYLE)&WS_CHILD))
         style_dwm_policy(window,set,DWMNCRP_DISABLED);
     if(!*detached)style_frame_changed(window);
-    if(!*detached && normal && !state->keep_outer)style_restore_client(window,client);
+    if(!*detached && normal)style_restore_client(window,client);
 }
 
 /* Callers keep their existing error contract: required restoration bubbles
@@ -70,15 +70,7 @@ static inline void style_native_frame_restore_geometry(HWND window,
     const style_native_frame *state,const RECT *client,BOOL normal)
 {
     if(!IsWindow(window) || state->pending)return;
-    style_frame_changed_restore(window,client,normal && !state->keep_outer);
-    if(state->keep_outer && IsWindow(window)){
-        /* The former caption occupies client pixels again. Discard its old
-         * backing pixels and invalidate the composed children without a hide. */
-        SetWindowPos(window,NULL,0,0,0,0,SWP_FRAMECHANGED|SWP_NOCOPYBITS|
-            SWP_NOMOVE|SWP_NOSIZE|SWP_NOZORDER|SWP_NOACTIVATE|SWP_NOOWNERZORDER);
-        RedrawWindow(window,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN|RDW_NOFRAME);
-        /* Let the app reestablish its own composition margins after detach. */
-        PostMessageW(window,WM_DWMCOMPOSITIONCHANGED,0,0);
-    }
+    style_frame_changed_restore(window,client,normal);
+
 }
 #endif

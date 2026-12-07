@@ -15,7 +15,7 @@
 | `dc_geometry` | `graphics/dc_geometry.c` (viewport, mapping and RTL); Win16 control painting consumers |
 | `text_metrics` | `graphics/text_metrics.c` (alphabet average and invalid DC); Win16 menu and list consumers |
 | `menu_metrics` | `menu/menu_metrics.c` (native font margin and GDI font restoration); Win16 owner-draw menu consumer |
-| `bitmap` | `graphics/bitmap.c`; `tests/lib-win32-style/application/adapters/surface.c`; Win2000 caption button and UWP surface consumers |
+| `bitmap` | `graphics/bitmap.c`; `tests/lib-win32-style/application/adapters/surface_present.c`; Win2000 caption button and Win32 overlay consumers |
 | `bitmap_font` | `graphics/bitmap_font.c` (ANSI FNT v2 header fields and offsets); Win16 font realization tests |
 | `global_window` | `lifecycle/global_window.c` (style lifecycle and descendant visitation); `tests/ntw16s-dll/global_style_bridge.c` (two-style window and child transitions) |
 | `menu_input` | `menu/menu_input.c` |
@@ -56,7 +56,6 @@
 | `control_protocol` | `control/control_protocol.c`; `tests/ntw16s-dll/control_protocol_owner.c` (direct worker); control integration probes |
 | `control_protocol` runtime class | `control/control_runtime.c` (class, owner module, case and missing module) |
 | `control_scope` | `control/control_scope.c`; `tests/lib-win32-style/appearance/win3x/control/control_scope.c` |
-| `frame` XAML child detection | `window/frame_xaml.c`; Win16 frame integration |
 | `control_redraw` | `control/control_redraw.c`; Win16 list/combo/edit integration |
 | `print_resources` | `dialog/print_resources.c`; Win16 PrintDlgEx integration |
 | `print_extended` | `dialog/print_extended.c`; `tests/ntw16s-dll/print_dialog_target.c` (product integration) |
@@ -183,20 +182,9 @@ S10 paint manager: `adapters/win32/paint_dispatch.{c,h}` -> `adapters/win32/pain
 
 `application/control/bindings` setup owns the existing optional list-theme capture/enable/cancel transaction as well as release. Existing `control/bindings.c` native12-case table verifies exact caller phase, preexisting lease, capture/enable failure, retirement inside either callback, final cancellation precedence, non-list exclusion, unchanged held call, owned-flag publication before enable and release only by the captured owner. Actual grid/directory fixtures consume the same setup; default ordinary options remain unchanged.
 
-## Modern host ownership (S12)
+## Win32 composed frame
 
-| Production source | Corresponding tests and real consumer |
-| --- | --- |
-| `adapters/frame.c/h` | `adapters/frame.c`: independent C provider without Win3x rendering, 256 copied actions, wrong thread/invalid/duplicate input, original error, reentrant remove/title destruction, activation/hide/repeat/final disposal; Win3x modern frame and product hook/attachment use this same root |
-| `adapters/host.c/h` | `adapters/host.c`, `adapters/host_start.c`: subclass ownership/failed removal, deferred disposal, eight start outcomes and native synchronous retirement; common frame reuses this installer |
-| `adapters/input.c/h` | `adapters/input.c`: complete common frame pressed/hot/capture/drag/cancel and detachment during refresh; Win3x frame fixture exercises the actual installed surface |
-| `adapters/surface.c/h` | `adapters/surface.c`, `adapters/surface_present.c`: bitmap ownership/reuse, hidden/maximized/native bounds, alpha/region transfer/failure and refresh reentry; common frame owns bitmap/updating/menu anchor |
-| `adapters/repaint.c/h` | `adapters/repaint.c`: coalesced timer, deadline and cancellation during callbacks; ordinary Win3x frame retains its complete scheduler |
-| `adapters/uwp/native.c/h`, `target.c/h` | `adapters/uwp/native.c`, `target.c`: title/auxiliary identity, invalid UIA/thread, target/frame/core association and destruction; actual cross-process OS application coverage is recorded separately |
-
-The existing Win3x `modern_frame.c`, `_hidden.c` and `_layout.c` fixtures cover profile paint/layout, actual menu restrictions/collisions/partial insertion rollback, nested-title destruction and peer isolation. Call `modern_frame` with first argument `--private-worker` to bypass its legacy private-desktop wrapper on the approved current desktop; no private desktop is created/switched in that mode. These tests do not establish coverage of every UWP/WinUI application or physical input.
-
-Actual product composition: `tests/ntw16s-dll/window_thread.c --composed` selects a self-created composed-class/NOREDIRECTION window, applies through the real product thread hook and verifies the shared surface disappears on product removal. It is not an actual Chrome process or a claim about every composed application. Ordinary terminal tests remain separate from modern owner destruction.
+The existing overlay input, surface presentation and system menu tests exercise the shared Win32 adapter. `tests/ntw16s-dll/window_thread.c --composed` checks attach and removal on a self-created Win32 composed window.
 
 ## Font resources (S13 development)
 
@@ -212,7 +200,7 @@ S13 `graphics/present` consumes the complete invocation instance; `present`, `pr
 
 S13 `control/native` also owns captured-font retain/render/native-fallback/release, using the existing control state operations. `control/native.c` tests supported/unsupported output, reentrant font replacement, font-free rendering, and retired-instance suppression; native tab/header v5/v6 and progress matrices exercise the actual product dispatcher. Cleanup assertions cover normal return, not native exception unwind.
 
-S13 `graphics/present_buffered` owns bounded frame buffer commit/fallback; `graphics/present{,_fault}` assert clipped pixels, retirement and allocation failure. Ordinary and modern Win3x callers use `window/frame_renderer` complete operations. `core-dc-failure` triggers real WM_GETTEXT reentry to change the font pair/activation and checks post-callback rendering; existing frames/menu-dispatch/modern-frame/uwp-frame tests retain actual layout, resource and lifecycle assertions.
+S13 `graphics/present_buffered` owns bounded frame buffer commit/fallback; `graphics/present{,_fault}` assert clipped pixels, retirement and allocation failure. Ordinary and modern Win3x callers use `window/frame_renderer` complete operations. `core-dc-failure` triggers real WM_GETTEXT reentry to change the font pair/activation and checks post-callback rendering; existing frame and menu-dispatch tests retain actual layout, resource and lifecycle assertions.
 
 S13 `graphics/font_scope` owns temporary font/DC restoration before lease return; its native test covers selection/saved-DC normal and native-unwind paths, invalid selection and nested gate. `adapters/win32/runtime_text_imports` has an independent test which patches only its own EXE native imports with a plain font provider, plus the real product global VB consumer. Actual static/status/month/VB and menu-only dispatcher cases are recorded in renderer development evidence; both static-exception failures reproduce on formal S12 and remain failures.
 

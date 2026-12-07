@@ -350,8 +350,8 @@ def main():
             subsystem, imports = application(path)
             assert subsystem == 3
             assert {n for n in imports if not core.system_crt(n)} == {
-                'kernel32.dll', 'user32.dll', 'shell32.dll', 'ole32.dll', 'oleaut32.dll',
-                'advapi32.dll', 'dwmapi.dll', 'ntwshk64.dll'}
+                'kernel32.dll', 'user32.dll', 'shell32.dll', 'ole32.dll',
+                'advapi32.dll', 'ntwshk64.dll'}
             digest = hashlib.sha256(raw).hexdigest()
         if args.built_root:
             assert hashlib.sha256((args.built_root/arch/name).read_bytes()).hexdigest() == digest, 'mixed build'

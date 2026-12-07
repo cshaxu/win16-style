@@ -2,7 +2,6 @@
 #define STYLE_GLOBAL_MANAGER_H
 #include <windows.h>
 #include "attach.h"
-#include "uwp_global.h"
 #include "lib-win32/process-global/monitor.h"
 
 typedef struct style_global_manager style_global_manager;
@@ -10,7 +9,7 @@ typedef struct style_global_manager_stats {LONG queued,active,failed,overflow;} 
 
 enum style_global_report_kind {STYLE_GLOBAL_PROCESS_SCAN,STYLE_GLOBAL_TRACE_UNAVAILABLE,
     STYLE_GLOBAL_LOADER_RETAINED,STYLE_GLOBAL_TARGET_STOP,STYLE_GLOBAL_MONITOR_STOP,
-    STYLE_GLOBAL_DISCOVERY_STOP,STYLE_GLOBAL_TARGETS_STOP,STYLE_GLOBAL_UWP_STOP};
+    STYLE_GLOBAL_DISCOVERY_STOP,STYLE_GLOBAL_TARGETS_STOP};
 typedef struct style_global_report {
     enum style_global_report_kind kind;
     DWORD pid,thread,error,worker,loader,phase;
@@ -21,7 +20,6 @@ typedef struct style_global_report {
 typedef struct style_global_manager_config {
     const style_global_attach_config *attach;
     PCWSTR trace_prefix;
-    BOOL (*uwp_services)(DWORD style,DWORD cookie,WORD machine,style_uwp_global_services *,void *);
     void (*report)(const style_global_report *,void *);
     void *context;
 } style_global_manager_config;
@@ -40,7 +38,7 @@ void style_global_manager_stats_read(style_global_manager *manager,style_global_
 BOOL style_global_manager_tracks(style_global_manager *manager,DWORD pid,DWORD thread_id);
 #ifdef STYLE_GLOBAL_MANAGER_TEST
 void style_global_manager_test_process(style_global_manager *manager,DWORD pid);
-/* Restrict the real observer to a test-owned app and its associated UWP frame. */
+/* Restrict the real observer to test-owned processes. */
 void style_global_manager_test_filter(DWORD pid);
 void style_global_manager_test_second(DWORD pid);
 DWORD style_global_manager_test_abandon(void);

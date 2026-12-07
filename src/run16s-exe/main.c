@@ -9,7 +9,6 @@
 #include "startup_error.h"
 #include "global.h"
 #include "tray.h"
-#include "uwp.h"
 #include "explorer.h"
 #include "console_host.h"
 #include "window_target.h"
@@ -114,14 +113,6 @@ int wmain(int argc,WCHAR **argv)
        (terminal && !(hosts&MSSTYLES_HOST_TERMINAL)) ||
        (console && !(hosts&MSSTYLES_HOST_CONSOLE)))
         return diagnostic(10,ERROR_NOT_SUPPORTED,L"theme window attachment for this target");
-    BOOL uwp_handled=FALSE;
-    error=run16s_uwp_command(image,win32_process_next_argument(raw),FALSE,
-        selection,&uwp_handled);
-    if(error)return diagnostic(10,error,L"UWP frame activation");
-    if(uwp_handled){
-        if(private_console)FreeConsole();
-        return 0;
-    }
     error=win32_process_image_validate_ex(image,IMAGE_FILE_MACHINE_AMD64,FALSE,&subsystem);
     if(error==ERROR_BAD_EXE_FORMAT)error=win32_process_image_validate_ex(image,IMAGE_FILE_MACHINE_I386,FALSE,&subsystem);
     if(error){

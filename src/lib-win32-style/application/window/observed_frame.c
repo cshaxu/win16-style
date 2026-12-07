@@ -16,8 +16,6 @@
 #include "lib-win32-style/application/graphics/bitmap.h"
 #include "lib-win32-style/application/window/window_identity.h"
 #include "lib-win32-style/application/window/window_icon.h"
-#include "lib-win32-style/application/adapters/repaint.h"
-#include "lib-win32-style/application/adapters/surface.h"
 #include <commctrl.h>
 #include <dwmapi.h>
 #include <oleacc.h>
@@ -30,18 +28,16 @@ typedef struct frame_window {
     style_caption_button button;
     style_menu_owner menu;
     style_native_scroll scroll;
-    style_uwp_repaint composed_repaint;
     style_bitmap caption_bitmap;
     style_glass_source glass;
     UINT_PTR glass_timer;
     ULONGLONG glass_sample;
     BOOL glass_ready;
-    HWND caption_surface;
     HRGN frame_region;
     RECT region_bounds;
     int region_corner;
     BOOL painting,updating_region;
-    BOOL composed_icon_update,system_slot,system_on_right,system_popup;
+    BOOL system_slot,system_on_right,system_popup;
     style_observed_frame_theme theme;
     const style_observed_frame_provider *provider;
 } frame_window;
@@ -389,10 +385,8 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
     frame_window *frame=frame_state(window);if(!frame || frame->painting)return;
     style_instance_retain(&frame->instance);
     frame->painting=TRUE;
-    BOOL presented=FALSE;
     RECT outer;TITLEBARINFOEX info={0};WCHAR title[1024];
-    if((frame->caption_surface && !IsWindowVisible(window)) ||
-       !GetWindowRect(window,&outer))goto done;
+    if(!GetWindowRect(window,&outer))goto done;
     int width=outer.right-outer.left,height=outer.bottom-outer.top;
     DWORD extended=(DWORD)GetWindowLongPtrW(window,GWL_EXSTYLE);
     const style_observed_frame_theme *theme=frame->theme.present?&frame->theme:NULL;
@@ -418,8 +412,6 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
         synthetic,style,extended);
     if(icon_region && icon.left<caption.left)caption.left=icon.left;
     if(caption.left<0 || caption.top<0 || caption.right>width || caption.bottom>height)goto done;
-    BOOL composed=(extended&WS_EX_NOREDIRECTIONBITMAP) && IsWindowVisible(window) &&
-        style_frame_xaml_bridge(window,FALSE);
     const style_frame_colors *frame_colors=theme?&theme->colors:NULL;
     style_frame_sprites window_sprites;
     const style_frame_sprites *sprites=theme && theme->sprite_resources?&theme->sprites:NULL;
@@ -433,7 +425,7 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
     BOOL glass=FALSE,glass_changed=FALSE;
     BOOL was_ready=frame->glass_ready;
     if(sprites && sprites->border && frame->theme.glass_enabled &&
-       (!maximized || frame->theme.glass_maximized) && !composed &&
+       (!maximized || frame->theme.glass_maximized) &&
        !(extended&(WS_EX_LAYERED|WS_EX_LAYOUTRTL|WS_EX_NOREDIRECTIONBITMAP)) && IsWindowVisible(window)){
         if(!frame->glass_timer)
             frame->glass_timer=SetTimer(window,(UINT_PTR)&frame->glass,75,NULL);
@@ -449,7 +441,7 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
     }
     if(glass_tick && !glass_changed && glass==was_ready)goto done;
     if(frame->instance.detached)goto done;
-    HDC dc=GetWindowDC(window);if(!dc && !composed)goto done;
+    HDC dc=GetWindowDC(window);if(!dc)goto done;
     RECT inner={0};
     COLORREF inner_edge=CLR_INVALID;
     int unit=max(1,MulDiv(1,(int)dpi,96));
@@ -484,7 +476,7 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
                     (void)paint_glass_tile(frame,dc,bands[band],band);
             }
             paint_frame_sprites(dc,caption,width,height,dpi,sprites,frame->native.active);
-            if(sprites->border && !composed){
+            if(sprites->border){
                 inner_edge=sprites->inner_edge[frame->native.active?0:1];
                 inner=(RECT){client.left-unit,caption.bottom-unit,client.right+unit,client.bottom+unit};
             }
@@ -498,7 +490,7 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
         style_native_caption_layout layout={.band=caption,.icon=has_icon?icon:(RECT){0},
             .left_buttons=theme?style_native_caption_left_buttons(&theme->title_buttons):0,
             .sprites=sprites,.active=frame->native.active,.backdrop=glass};
-        if(layout.sprites && !maximized && !composed)
+        if(layout.sprites && !maximized)
             layout.sprite_band=(RECT){0,0,width,caption.bottom};
         if(synthetic){
             layout.system=system;
@@ -528,19 +520,11 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
         RECT surface=IsRectEmpty(&layout.sprite_band)?caption:layout.sprite_band;
         SIZE size={surface.right-surface.left,surface.bottom-surface.top};
         POINT origin;
-        BOOL buffered=dc && layout.sprites && !composed &&
+        BOOL buffered=layout.sprites &&
             style_bitmap_ensure(&frame->caption_bitmap,dc,size) &&
             BitBlt(frame->caption_bitmap.dc,0,0,size.cx,size.cy,dc,surface.left,surface.top,SRCCOPY) &&
             SetViewportOrgEx(frame->caption_bitmap.dc,-surface.left,-surface.top,&origin);
         if(buffered)target=frame->caption_bitmap.dc;
-        if(composed && !frame->instance.detached){
-            if(!frame->caption_surface)
-                frame->caption_surface=CreateWindowExW(WS_EX_LAYERED|WS_EX_TRANSPARENT|WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,
-                    L"STATIC",L"",WS_POPUP,0,0,1,1,window,NULL,GetModuleHandleW(NULL),NULL);
-            if(!frame->instance.detached && frame->caption_surface && style_bitmap_ensure(&frame->caption_bitmap,NULL,size) &&
-               SetViewportOrgEx(frame->caption_bitmap.dc,-caption.left,-caption.top,&origin))
-                target=frame->caption_bitmap.dc;
-        }
         if(glass && target && (!button_mask || buffered)){
             int saved=SaveDC(target);
             if(saved){
@@ -568,11 +552,6 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
             if(!IsRectEmpty(&dirty))
                 BitBlt(dc,dirty.left,dirty.top,dirty.right-dirty.left,dirty.bottom-dirty.top,
                     target,dirty.left-surface.left,dirty.top-surface.top,SRCCOPY);
-        }else if(target && target!=dc){
-            SetViewportOrgEx(target,origin.x,origin.y,NULL);
-            RECT bounds=caption,hole={0};OffsetRect(&bounds,outer.left,outer.top);
-            presented=style_uwp_surface_present(window,frame->caption_surface,&bounds,&hole,
-                &frame->caption_bitmap,&frame->instance.detached);
         }
         if(font)DeleteObject(font);
     }
@@ -582,7 +561,6 @@ static void paint_frame(HWND window,unsigned button_mask,BOOL glass_tick)
         ReleaseDC(window,dc);
     }
 done:
-    if(frame->caption_surface && !presented)ShowWindow(frame->caption_surface,SW_HIDE);
     frame->painting=FALSE;
     style_instance_release(&frame->instance);
 }
@@ -738,28 +716,9 @@ static void recalculate_frame(HWND window)
     if(IsWindow(window))RedrawWindow(window,NULL,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN);
 }
 
-static void repaint_retain(void *context)
-{style_instance_retain(&((frame_window *)context)->instance);}
-static void repaint_release(void *context)
-{style_instance_release(&((frame_window *)context)->instance);}
-static void repaint_activate(HWND window,void *context)
-{
-    frame_window *frame=context;
-    if(style_native_frame_take_refresh(&frame->native))recalculate_frame(window);
-}
-static const style_uwp_repaint_services repaint_services={repaint_retain,repaint_release,repaint_activate};
-
 static void refresh_frame(HWND window,frame_window *frame)
 {
-    style_uwp_repaint *repaint=&frame->composed_repaint;
-    if(!frame->native.refresh_pending || repaint->waiting)return;
-    if(style_frame_xaml_bridge(window,FALSE) && !style_frame_xaml_bridge(window,TRUE)){
-        repaint->waiting=TRUE;
-        repaint->deadline=GetTickCount64()+2000;
-        if(style_uwp_repaint_queue(window,repaint,&frame->instance.detached,frame,&repaint_services))return;
-        repaint->waiting=FALSE;
-    }
-    if(!frame->instance.detached)repaint_activate(window,frame);
+    if(!frame->instance.detached && style_native_frame_take_refresh(&frame->native))recalculate_frame(window);
 }
 
 static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_instance *instance)
@@ -783,14 +742,6 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
         frame->native.sizing_chrome=TRUE;
         update_frame_region(window,frame,(RECT){0},0);
         if(instance->detached)return 0;
-    }
-    if(frame->composed_icon_update &&
-       (message==WM_STYLECHANGING || message==WM_STYLECHANGED || message==WM_NCPAINT || message==WM_NCCALCSIZE))
-        return DefSubclassProc(window,message,wp,lp);
-    if(message==WM_SETICON){
-        LRESULT icon_result=0;
-        if(style_frame_xaml_icon(window,message,wp,lp,&frame->composed_icon_update,&instance->detached,&icon_result))
-            return icon_result;
     }
     if(!(GetWindowLongPtrW(window,GWL_EXSTYLE)&WS_EX_LAYOUTRTL)){
         const style_scroll_ops scroll=style_native_scroll_operations(&frame->scroll);
@@ -872,23 +823,15 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
     }else if(message==WM_NCMOUSELEAVE){((frame_window *)instance)->native.hover=0;repaint=TRUE;}
     if(message==WM_NCDESTROY){
         RemovePropW(window,frame->provider->attachment_property);
-        style_uwp_repaint_cancel(&frame->composed_repaint);
         if(style_instance_detach(instance))style_native_scroll_retire(window,&frame->scroll,TRUE);
     }
     RECT *calculated=message==WM_NCCALCSIZE && lp?
         (wp?&((NCCALCSIZE_PARAMS *)lp)->rgrc[0]:(RECT *)lp):NULL;
-    LONG proposed_top=calculated?calculated->top:0;
     SetLastError(incoming);
     LRESULT result=DefSubclassProc(window,message,wp,lp);
     DWORD outcome=GetLastError();
+    if(message==WM_SHOWWINDOW && wp && IsWindow(window))refresh_frame(window,frame);
     if(instance->detached){SetLastError(outcome);return result;}
-    if(message==WM_SHOWWINDOW && IsWindow(window)){
-        if(wp)refresh_frame(window,frame);
-        else style_uwp_repaint_cancel(&frame->composed_repaint);
-    }
-    if(!instance->detached && message==WM_ERASEBKGND && !frame->composed_repaint.repainting &&
-       !frame->composed_repaint.pending && style_frame_xaml_bridge(window,FALSE))
-        (void)style_uwp_repaint_queue(window,&frame->composed_repaint,&instance->detached,frame,&repaint_services);
     if(instance->detached){SetLastError(outcome);return result;}
     if(calculated && compact_enabled(window) &&
        (GetWindowLongPtrW(window,GWL_STYLE)&WS_CAPTION)==WS_CAPTION &&
@@ -899,17 +842,8 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
         int difference=GetSystemMetricsForDpi(metric,dpi)-reserved;
         int dx=frame_shift(window,TRUE),dy=frame_shift(window,FALSE);
         RECT client=*calculated;
-        if(style_frame_xaml_bridge(window,FALSE)){
-            /* Extended client applications can return the whole window here. Reserve
-             * only the caption row and let the application lay out its children. */
-            frame->native.keep_outer=TRUE;
-            BOOL sizeable=(GetWindowLongPtrW(window,GWL_STYLE)&WS_THICKFRAME)!=0;
-            LONG caption_end=proposed_top+style_frame_native_border_width(sizeable?STYLE_FRAME_SIZEABLE:STYLE_FRAME_FIXED,FALSE,dpi)-dy+reserved;
-            if(caption_end<client.bottom)client.top=max(client.top,caption_end);
-        }else{
-            int shift=frame->theme.sprite_resources?difference:max(0,difference);
-            client.left-=dx;client.right+=dx;client.top-=shift+dy;client.bottom+=dy;
-        }
+        int shift=frame->theme.sprite_resources?difference:max(0,difference);
+        client.left-=dx;client.right+=dx;client.top-=shift+dy;client.bottom+=dy;
         if(!EqualRect(calculated,&client))result=style_frame_set_client(wp,lp,&client,result);
     }
     if(message==WM_GETTITLEBARINFOEX && lp){
@@ -970,8 +904,7 @@ static LRESULT frame_body(HWND window,UINT message,WPARAM wp,LPARAM lp,style_ins
     }
     if(message==WM_NCPAINT || message==WM_NCACTIVATE || message==WM_SETTEXT || message==WM_SIZE ||
        message==WM_NCLBUTTONDOWN || message==WM_NCLBUTTONUP || message==WM_SETICON ||
-       message==WM_STYLECHANGED || message==WM_THEMECHANGED || message==WM_DPICHANGED || repaint || restore_shape ||
-       (frame->caption_surface && (message==WM_WINDOWPOSCHANGED || message==WM_SHOWWINDOW)))
+       message==WM_STYLECHANGED || message==WM_THEMECHANGED || message==WM_DPICHANGED || repaint || restore_shape)
         if(IsWindow(window))paint(window);
     if(message==WM_NCPAINT || message==WM_NCACTIVATE || message==WM_SIZE ||
        message==WM_STYLECHANGED || message==WM_ENABLE || message==WM_VSCROLL ||
@@ -1032,7 +965,6 @@ static void dispose_frame(void *context)
 {
     frame_window *frame=context;
     if(frame->frame_region)DeleteObject(frame->frame_region);
-    if(frame->caption_surface)DestroyWindow(frame->caption_surface);
     style_bitmap_dispose(&frame->caption_bitmap);
     style_glass_source_close(&frame->glass);
     style_menu_owner_stop(&frame->menu);
@@ -1098,7 +1030,6 @@ BOOL style_observed_frame_remove(HWND window)
     RemovePropW(window,frame->provider->attachment_property);
     if(frame->native.resize_theme)frame->native.resize_theme->resume(window,&frame->native);
     update_frame_region(window,frame,(RECT){0},0);
-    style_uwp_repaint_cancel(&frame->composed_repaint);
     style_native_scroll_retire(window,&frame->scroll,TRUE);
     if(frame->menu.bar.keyboard){const style_menu_bar_target menu=menu_target(window,frame);style_menu_bar_finish(&menu,TRUE);}
     style_menu_owner_stop(&frame->menu);

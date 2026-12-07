@@ -11,7 +11,7 @@ src/lib-win32-style/access/
 src/lib-win32-style/application/
   lifecycle/ window/ menu/ control/    公共状态、协议、输入与生命周期
   dialog/ graphics/                   对话框机制、绘图资源
-  adapters/win32/ uwp/ winui/          应用框架适配
+  adapters/win32/                    Win32 应用适配
 src/lib-win32-style/appearance/
   win3x/ win2000/                      各自 common、window、menu、control、dialog、resources
   luna/ aero/                         未来规划，按实际实现建立
@@ -67,26 +67,8 @@ VCL 运行时按钮复用通用按钮外观和组合框箭头；VB 原生文字�
 和字体操作，窗口实例继续负责资源回收和原生控件恢复。
 轮廓样式的消息分派、附着资格和专用绘制也由公共层实现，正式运行时无需旧控件归档。
 
-## 现代外框的当前源码位置与迁移边界
+## Win32 合成外框
 
-公共宿主、输入、表面和重绘机制位于 `src/lib-win32-style/application/adapters/`；
-原生标题和目标观察位于其 `uwp/` 子目录。全客户区的共享几何、命中计算
-及宿主调色位于 `application/window`。现代全客户区和非客户区适配器位于
-`application/adapters/uwp`，由公共 `adapters/frame` 对象维护菜单、输入和表面状态。
-`appearance/msstyles/modern_frame_style.h` 将已解析的主题投影为宿主布局、字体、
-颜色和资源数据，同时按主题声明选择适配器。两个年代目录里的入口用于兼容构建。
-对应测试按相同组件放在 `tests/lib-win32-style/`；实际产品组合验证保留明确标记，不能把它们冒称为独立公共库测试。
-
-接入协调位于 `access/runtime/uwp_dispatch` 和 `access/global/uwp_global`；产品仍有导出、
-消息协议和装配。接入协调、宿主状态、表面、命中和绘制使用公共机制，
-适配器接收主题提供的布局、资源和绘制参数。
-
-现有契约保持：调用者提供根窗口及原生标题 HWND，在所属 GUI 线程应用或移除，
-并持有模块直到移除后全部回调返回。标题动作复制数组，借用标签和上下文；临时菜单命令
-先检查冲突、按身份清理，再调用动作。原生标题动作的 UIA 查询在协调线程进行，
-菜单调用使用独立 MTA worker 及模块引用；OLEAUT32 是系统依赖，不增加产品文件。
-
-启动器已有 calc.exe 身份核验及包激活路径，保留参数、等待和复用实例语义；
-普通同名程序不扩展为全局扫描。全局协调跟踪选定的 CoreWindow/宿主对，
-停止时尽力移除仍存活的适配，已固定 DLL 不物理卸载。客户区 XAML 控件、
-间歇激活失败及实际宿主覆盖仍以 CURRENT 的证据和限制为准。
+`application/adapters/win32/overlay_frame` 提供不使用重定向位图的 Win32 宿主外框。
+`application/adapters` 持有窗口实例、输入和位图，`appearance/msstyles/overlay_frame_style.h`
+从已解析主题构造绘制参数。原生非客户区、控件和对话框继续使用共享样式组件。

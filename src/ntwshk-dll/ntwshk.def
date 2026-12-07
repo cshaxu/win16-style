@@ -1,85 +1,84 @@
 EXPORTS
-    process_hook_install_helper
-    process_hook_run_helper
-    process_hook_stage_process
-    process_hook_stage_pair
-    process_hook_stage_payload
-    process_hook_stage_read
-    process_hook_stage_restore
-    process_hook_startup_begin
-    process_hook_startup_attach
-    process_hook_startup_commit
-    process_hook_startup_abort
-    process_hook_propagation_attach
-    process_hook_propagation_registered
-    process_hook_propagation_discard
-    process_hook_propagation_attach_as_user_w
-    process_hook_late_batch_begin
-    process_hook_late_batch_prepare
-    process_hook_late_batch_commit
-    process_hook_unwind_begin
-    process_hook_unwind_end
-    process_hook_payload_write
-    process_hook_payload_take
-    ntwshk_packet_parse=style_startup_packet_parse
-    ntwshk_context_read=style_startup_read
-    ntwshk_context_paths=style_startup_paths
-    ntwshk_context_library=style_startup_library
-    ntwshk_install
-    ntwshk_run_helper
-    ntwshk_system_print_host_a=style_startup_print_host_a
-    ntwshk_system_print_host_w=style_startup_print_host_w
-    style_theme_capture
-    style_theme_stage
-    style_theme_commit
-    style_theme_cancel_stage
-    style_theme_terminal
-    style_theme_suppress
-    style_theme_retained
-    style_theme_owned
-    style_theme_remove
-    style_theme_set
-    style_theme_intercept
-    style_menu_popup_begin
-    style_menu_popup_end
-    style_menu_popup_scope_context
-    style_menu_popup_idle
-    style_menu_popup_window
-    style_menu_popup_context
-    style_menu_popup_live
-    style_menu_tracking_begin
-    style_menu_tracking_end
-    style_menu_tracking_current
-    style_menu_tracking_update
-    Ntw16sCreationBegin
-    Ntw16sCreationEnd
-    Ntw16sGetAbiVersion
-    Ntw16sScrollChanged
-    Ntw16sSetWindowTheme
-    Ntw16sWindowAttached
-    Ntw16sWindowRemove
-    Ntw16sWindowTerminal
-    win16_style_control_install
-    win16_style_control_remove
-    win16_style_default_palette=style_window_palette_default
-    win16_style_edit_install
-    win16_style_edit_scrollbars_enable
-    win16_style_frame_scrollbars_install
-    win16_style_frame_scrollbars_remove
-    win16_style_get_scroll_info
-    win16_style_hit_test
-    win16_style_install
-    win16_style_list_scrollbar_enable
-    win16_style_remove
-    win16_style_scrollbars_paint
-    win16_style_set_scroll_info
-    Ntw16sShowModernFileDialog
-    Ntw16sGlobalHook
-    Ntw16sGlobalHost
-    Ntw16sWindowAttach
-    Ntw16sGlobalThread=ntw16s_global_thread_worker
-    Ntw16sUwpFrameHook
-    Ntw16sWindowThreadHook
-    Ntw2ksWindowAttach=ntwshk_observed_window_attach
-    Ntw2ksWindowAttached=ntwshk_observed_window_attached
-    Ntw2ksWindowRemove=ntwshk_observed_window_remove
+    process_hook_install_helper @28
+    process_hook_run_helper @38
+    process_hook_stage_process @41
+    process_hook_stage_pair @39
+    process_hook_stage_payload @40
+    process_hook_stage_read @42
+    process_hook_stage_restore @43
+    process_hook_startup_begin @46
+    process_hook_startup_attach @45
+    process_hook_startup_commit @47
+    process_hook_startup_abort @44
+    process_hook_propagation_attach @34
+    process_hook_propagation_registered @37
+    process_hook_propagation_discard @36
+    process_hook_propagation_attach_as_user_w @35
+    process_hook_late_batch_begin @29
+    process_hook_late_batch_prepare @31
+    process_hook_late_batch_commit @30
+    process_hook_unwind_begin @48
+    process_hook_unwind_end @49
+    process_hook_payload_write @33
+    process_hook_payload_take @32
+    ntwshk_packet_parse=style_startup_packet_parse @24
+    ntwshk_context_read=style_startup_read @22
+    ntwshk_context_paths=style_startup_paths @21
+    ntwshk_context_library=style_startup_library @20
+    ntwshk_install @23
+    ntwshk_run_helper @25
+    ntwshk_system_print_host_a=style_startup_print_host_a @26
+    ntwshk_system_print_host_w=style_startup_print_host_w @27
+    style_theme_capture @62
+    style_theme_stage @69
+    style_theme_commit @63
+    style_theme_cancel_stage @61
+    style_theme_terminal @71
+    style_theme_suppress @70
+    style_theme_retained @67
+    style_theme_owned @65
+    style_theme_remove @66
+    style_theme_set @68
+    style_theme_intercept @64
+    style_menu_popup_begin @50
+    style_menu_popup_end @52
+    style_menu_popup_scope_context @55
+    style_menu_popup_idle @53
+    style_menu_popup_window @56
+    style_menu_popup_context @51
+    style_menu_popup_live @54
+    style_menu_tracking_begin @57
+    style_menu_tracking_end @59
+    style_menu_tracking_current @58
+    style_menu_tracking_update @60
+    Ntw16sCreationBegin @2
+    Ntw16sCreationEnd @3
+    Ntw16sGetAbiVersion @4
+    Ntw16sScrollChanged @8
+    Ntw16sSetWindowTheme @9
+    Ntw16sWindowAttached @13
+    Ntw16sWindowRemove @14
+    Ntw16sWindowTerminal @15
+    win16_style_control_install @72
+    win16_style_control_remove @73
+    win16_style_default_palette=style_window_palette_default @74
+    win16_style_edit_install @75
+    win16_style_edit_scrollbars_enable @76
+    win16_style_frame_scrollbars_install @77
+    win16_style_frame_scrollbars_remove @78
+    win16_style_get_scroll_info @79
+    win16_style_hit_test @80
+    win16_style_install @81
+    win16_style_list_scrollbar_enable @82
+    win16_style_remove @83
+    win16_style_scrollbars_paint @84
+    win16_style_set_scroll_info @85
+    Ntw16sShowModernFileDialog @10
+    Ntw16sGlobalHook @5
+    Ntw16sGlobalHost @6
+    Ntw16sWindowAttach @12
+    Ntw16sGlobalThread=ntw16s_global_thread_worker @7
+    Ntw16sWindowThreadHook @16
+    Ntw2ksWindowAttach=ntwshk_observed_window_attach @17
+    Ntw2ksWindowAttached=ntwshk_observed_window_attached @18
+    Ntw2ksWindowRemove=ntwshk_observed_window_remove @19

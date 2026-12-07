@@ -25,7 +25,7 @@
 #include "lib-win32-style/application/control/control_status.h"
 #include "lib-win32-style/application/adapters/win32/outline_attachment.h"
 #include "lib-win32-style/application/control/month.h"
-#include "lib-win32-style/appearance/msstyles/modern_frame_style.h"
+#include "lib-win32-style/appearance/msstyles/overlay_frame_style.h"
 #include "lib-win32-style/application/dialog/message_observer.h"
 #include "lib-win32-style/access/runtime/window_hook.h"
 #include "lib-win32-style/application/window/window_identity.h"
@@ -391,13 +391,12 @@ void __cdecl Ntw16sScrollChanged(HWND w)
 static BOOL composed_frame_class(HWND w)
 {
     return class_is(w,L"CASCADIA_HOSTING_WINDOW_CLASS") ||
-        class_is(w,L"Chrome_WidgetWin_1") || class_is(w,L"MSPaintApp") ||
-        class_is(w,L"XamlWindow");
+        class_is(w,L"Chrome_WidgetWin_1");
 }
 BOOL __cdecl Ntw16sWindowRemove(HWND w)
 {
-    if(composed_frame_class(w) && style_uwp_frame_surface(w) &&
-       !style_uwp_frame_remove(w))return FALSE;
+    if(composed_frame_class(w) && style_overlay_frame_surface(w) &&
+       !style_overlay_frame_remove(w))return FALSE;
     return style_runtime_attachment_remove(w,attachment_proc,&lifecycle_ops);
 }
 BOOL __cdecl Ntw16sWindowTerminal(HWND w)
@@ -497,7 +496,7 @@ static BOOL install_created(HWND w,DWORD original_style)
         (composed_frame_class(w) &&
          (GetWindowLongPtrW(w,GWL_STYLE)&WS_CAPTION)==WS_CAPTION)) &&
        (GetWindowLongPtrW(w,GWL_EXSTYLE)&WS_EX_NOREDIRECTIONBITMAP) &&
-       !classic_modern_client_current((HMODULE)&__ImageBase,w,NULL,NULL,0)){
+       !classic_overlay_client_current((HMODULE)&__ImageBase,w)){
         error=GetLastError();Ntw16sWindowRemove(w);installed=FALSE;
     }
     if(!installed)SetLastError(error?error:ERROR_GEN_FAILURE);

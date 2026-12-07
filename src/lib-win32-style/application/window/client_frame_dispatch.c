@@ -5,16 +5,6 @@
 #include "lib-win32-style/application/menu/tracking.h"
 #include <commctrl.h>
 #include <windowsx.h>
-static void repaint_retain(void *context){style_instance_retain(&((style_client_frame *)context)->instance);}
-static void repaint_release(void *context)
-{style_client_frame *s=context;style_instance_release(&s->instance);}
-static void repaint_activate(HWND owner,void *context)
-{
-    style_client_frame *s=context;s->native.pending=FALSE;
-    RECT client;BOOL normal=!IsIconic(owner)&&!IsZoomed(owner);
-    style_client_screen(owner,&client);s->xaml_activate(owner,s,&client,normal);
-}
-static const style_uwp_repaint_services repaint_services={repaint_retain,repaint_release,repaint_activate};
 typedef struct menu_selection { style_client_frame *state;style_client_frame_menu_button_painter paint; } menu_selection;
 static void menu_button(HWND window,void *context,BOOL selected)
 {menu_selection *s=context;(void)selected;s->paint(window,s->state,HTSYSMENU);}
@@ -30,8 +20,7 @@ LRESULT style_client_frame_dispatch(HWND w,style_client_frame *s,UINT msg,WPARAM
      * merged-control retro painting is a separate S4 menu surface. */
     if((GetWindowLongPtr(w,GWL_EXSTYLE)&WS_EX_MDICHILD) && IsZoomed(w) &&
        msg!=WM_NCDESTROY)goto forward;
-    /* Hidden creation must retain the application's geometry until showing.
-     * XAML bridges may become visible after the parent show notification. */
+    /* Hidden creation retains the application's geometry until showing. */
     if(s->native.pending && msg==WM_NCACTIVATE)s->native.active=(BOOL)wp;
     if(s->native.pending && msg==WM_DPICHANGED){
         result=DefSubclassProc(w,msg,wp,lp);
@@ -41,15 +30,6 @@ LRESULT style_client_frame_dispatch(HWND w,style_client_frame *s,UINT msg,WPARAM
     if(s->native.pending && msg!=WM_SHOWWINDOW && msg!=WM_NCDESTROY)goto forward;
     if(style_frame_resize_message(w,&s->native,msg,wp,lp,&result))goto done;
     if(s->instance.detached)goto done;
-    if(msg==WM_SHOWWINDOW && s->native.pending){
-        if(s->xaml.waiting){if(!wp)style_uwp_repaint_cancel(&s->xaml);goto forward;}
-        if(wp && style_frame_xaml_bridge(w,FALSE)){
-            s->xaml.waiting=TRUE;s->xaml.deadline=GetTickCount64()+2000;s->xaml_activate=v->message->activate;
-            if(style_uwp_repaint_queue(w,&s->xaml,&s->instance.detached,s,&repaint_services))goto forward;
-            s->xaml.waiting=FALSE;
-            if(s->instance.detached)goto done;
-        }
-    }
     /* Our menu bar is custom nonclient chrome. USER hot-tracks HTMENU before
      * NC mouse dispatch (classic/WOW has no UAH draw callback to intercept).
      * Expose neutral nonclient hit-test ownership and route clicks by our
@@ -59,23 +39,12 @@ LRESULT style_client_frame_dispatch(HWND w,style_client_frame *s,UINT msg,WPARAM
         wp=style_menu_route_click(msg,wp,PtInRect(&l.menu,point));
     }
     switch(msg){
-    case WM_GETICON:
     case WM_SETICON: {
-        if(style_frame_xaml_icon(w,msg,wp,lp,&s->xaml_icon_update,&s->instance.detached,&result))break;
-        if(msg!=WM_SETICON || !v->input->layout(w,s,&l) || IsRectEmpty(&l.icon))goto forward;
+        if(!v->input->layout(w,s,&l) || IsRectEmpty(&l.icon))goto forward;
         result=DefSubclassProc(w,msg,wp,lp);
         if(!s->instance.detached)v->message->paint(w,v->message->context,NULL);
         break;
     }
-    case WM_ERASEBKGND:
-        result=DefSubclassProc(w,msg,wp,lp);
-        /* Coalesce a burst of XAML background erases into one frame refresh.
-         * Classic windows do not schedule this additional paint. */
-        if(!s->instance.detached && !s->xaml.repainting && !s->xaml.pending && !(GetWindowLongPtrW(w,GWL_STYLE)&WS_CHILD) &&
-           style_frame_xaml_bridge(w,FALSE)){
-            (void)style_uwp_repaint_queue(w,&s->xaml,&s->instance.detached,s,&repaint_services);
-        }
-        break;
     case WM_CTLCOLORDLG:
     case WM_CTLCOLORSTATIC:
         if(!s->dialog)goto forward;

@@ -30,7 +30,7 @@
 | Win16 Rebar 原生画刷 | 4/4 | 两宽各测直接启动和正式 Win16 启动，抓手范围、默认及应用指定画刷的实际像素均一致。正式启动已验证父框接管。 |
 
 混搭外框第一次在两宽均已验证应用及关闭命令，但夹具的撤销仍提交旧编号操作。
-修正 [夹具](../../tests/lib-win32-style/appearance/win2000/window/modern_frame.c)，
+修正 [夹具](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/tests/lib-win32-style/appearance/win2000/window/modern_frame.c)，
 将原操作作为拒绝用例，再验证正确的目录撤销及表面清除。仅增量重编两宽该夹具，
 产品和已发布主题未改动。复现时复制七件，另复制 `Win2K` 主题目录并改目录名。
 其 `CLASSIC_STYLE` 的记录 1 把按钮组右侧边距改成 30，记录 10 把按钮来源设为

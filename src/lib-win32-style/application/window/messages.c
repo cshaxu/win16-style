@@ -9,9 +9,7 @@ BOOL style_frame_resize_message(HWND window,style_native_frame *state,UINT messa
     DWORD error;
     switch(message){
     case WM_ENTERSIZEMOVE:
-        error=GetLastError();
-        state->resizing=!style_frame_xaml_bridge(window,FALSE);
-        SetLastError(error);
+        state->resizing=TRUE;
         return FALSE;
     case WM_SIZING:
         if(!state->resizing || state->sizing_chrome || !state->resize_theme)return FALSE;

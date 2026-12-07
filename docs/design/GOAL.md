@@ -1,8 +1,8 @@
 # Project Goal
 
 构建运行时 Windows 外观框架，使用统一接入和样式应用机制装配不同年代的呈现。
-当前提供的 Win3.x、Win2000 能力及 Win32/UWP/WinUI 实际覆盖、失败和限制由
-[CURRENT](../states/CURRENT.md)管理；Luna、Aero 是后续方向，不表示已实现。
+目标应用范围为 Win32。Win3.x、Win2000、Luna 和 Aero 的实际覆盖由
+[CURRENT](../states/CURRENT.md)管理。
 
 所有样式能力归 `src/lib-win32-style`，按接入 access（startup/runtime/global）、
 样式应用 application（窗口、菜单、控件、对话框、资源和框架适配）、风格呈现
@@ -17,8 +17,8 @@ run16s 启动器与双宽 ntwshk 共享运行时使用 Win16、Win2K 的两对�
 
 demo直接启动保持系统原生行为，经启动器后才显示所选样式，不加载或链接样式
 代码。运行时外观保留应用业务、内容、控件数据和通知语义，不修改目标文件、
-注册表或系统安全配置，不替换Windows自带DLL。UWP/WinUI现有外框适配不代表
-客户区控件或所有应用均已覆盖。原图形资源及来源声明按[来源策略](../etc/operations/source-policy.md)保留，不用近似重绘替代原资源。
+注册表或系统安全配置，不替换Windows自带DLL。原图形资源及来源声明按
+[来源策略](../etc/operations/source-policy.md)保留。
 
 目标为x64 Windows及已有x86/x64原生应用；ARM64、DOS/Win16二进制执行、
 NTVDM/WOW服务和模拟器不在范围。发布到 assets 根及 O:/winnt 的是同批七件，

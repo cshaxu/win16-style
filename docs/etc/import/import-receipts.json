@@ -1058,7 +1058,7 @@
       "path": "src/ntw16s-dll/attachment.c",
       "source": "src/ntw16s-dll/attachment.c",
       "source_blob": "e467006ab99ada1846f9298b650c30605807466b",
-      "sha256": "ba7b4418ddd5c01bb26417e600a1c7bcfb8d3f6e48c2bc978e291db0658d7d51",
+      "sha256": "a6e51b468a30d41d0db1bd6073719ff86459f65991644fa4858edc55dfecae82",
       "disposition": "adapt",
       "review": "T1 frozen disposition; T2 core import, see docs/history/M0-T2-S1-import.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T15 S2: native superclass classification/early child theme capture and private client-edge adaptation; notices retained; T15 S3: bounded newly created early-dialog attachment and same-thread application-owned menu callback preservation; native dual-width protocol/lifetime tests, no external code copied or resource changes; T15 S4 verified initialized public control roles and native image/PushLike/client-edge support; original notices and resources preserved; T15 S5 verified initialized native/TPageControl tab protocol, native geometry and borrowed image/font painting, pending-install exact ownership and cancellation cleanup; no external code copied, original notices/resources retained; T15 S7 bounded initialized public report-list text scope, exact native custom-draw DC and unchanged app callbacks, independent host System bitmap and ownership/late-view tests; no external code copied or original resources modified; T15 S8 verified initialized native tree protocol and bounded existing System paint scope, native item/font/image/geometry/notifications preserved; exact pending frame ownership and cancellation; ASCII test-thread IME isolation after native no-DLL MSCTF teardown evidence; no external code or original graphics modified; T15 S9 bounded initialized native-v6 progress painter with unchanged public range/position/step/colors/font; old-v5/emulated-state and special-style native fallback; epoch/cancellation guard and existing passive-font ownership; controlled test-thread keyboard state and native positive/negative proofs; no copied external code or original resource changes; T15 S10 initialized trackbar public protocol, exact native custom-draw rectangles/states with original application-requested stages preserved; private extra default-only part stages and per-window native cache invalidation; no font/data/input changes, no external code or original resources changed; T15 S11 initialized native UpDown and exact main-EXE TUpDown; actual COMCTL DrawFrameControl/DrawThemeBackground states and exact window/print/native-compatible DC ownership; bounded weak DC map and deletion/retirement, passive API guard and 40-slot startup transaction; native UDN/buddy/input/font/data retained; own C17 tests and no external code or original graphics changes; T17 S7 exact VB5 file-list roles and bounded owner-draw DC ownership; self-contained dual-width text/image/input/resource tests and optional authentic sample witness; no external implementation or original resources changed; T17 S9 exact runtime PictureBox label-only scope and owned native test witness; no external code/resources copied; T17 S10 exact runtime graphical CommandButton ODT_BUTTON/DC primitive scope, preserved native API semantics and self-contained C/optional real observations; no external code/resources copied; T18 S21 scoped observed checklist owner-draw frame, public state and original graphic, no external code or resource changes; T18 S23 bounded v5 TProgressBar static edge, native client and colors retained; dual-width public-protocol and fallback model; T18 S27 exact observed TSpinButton frame scope, native primitive semantics retained, no external code or original graphics changed; T18 S31 verified native STATIC drawing scope, source font and application printing preserved; T18 S54 scoped runtime grid nonclient border/scrollbars with actual public scroll check, guarded retirement and self-owned dual-width model; original resources retained; T18 S57 witnessed VCL toolbar print forwarding, unique zero-command text-only painting and native fallback, dual-width self-owned tests; original graphics retained; T18 S60 witnessed runtime TTabControl native WM_PAINT forwarding, existing public tab protocol and parent lifetime guard; resources preserved; T18 S64 P19 scoped VB6 checkbox list text and retirement witness; T18 S64 P23 real VB5 checkbox list; T18 S64 P30 exact VB MDI frame identity and self-contained public-window model; T18 S64 P36 bounded VB6 UserControl client-edge renderer, pending paint and role retirement, no external code or graphic changes; T18 S64 P47 limited VB6 Data border; T18 S64 P50 bounded VB6 Data navigation graphics; T18 S64 P52 observed VB6 Data 144 DPI; T18 S64: scoped ordinary Delphi group paint witness and native theme text entry, original notices retained; T18 S64: extend witnessed group frame to ordinary TRadioGroup, original notices retained; T18 S64 observed paired Delphi TPanel outer bevel paint scope, caller/parent/clip and native pen preserved; project-authored native tests; no external code or resources copied; T18 S64: disabled ordinary Delphi group frame, state-consistent paint and reentrant-state regression; T18 S64: disabled Delphi panel outer bevel with mid-pair state validation; T18 S64: witnessed Delphi scrollbar role and disabled direct-key native semantics; T18 S64 exact witnessed TLabeledEdit role; T18 S64 witnessed TNumberBox role; T18 S64 witnessed Delphi SysLink protocol and native typography; no graphics or external code changed; T18 S64 delayed text link retry with fresh native witness; T18 S64 witnessed runtime SpinEdit EDIT protocol, native button retained; T18 S64 P110 modern SpinButton bounded theme, bitmap and paint handling; T18 S64 P111 scoped runtime-owned Delphi push button; T18 S64 P112 runtime-owned Delphi checkbox and parent-background regression; T18 S64 P113 Delphi radio parent-background preservation; T18 S64 P114 witnessed runtime-owned editable Delphi combo; T18 S64 P115 verified Delphi dropdown-list combo ownership, role and font lifecycle; T18 S64 P116 verified Delphi simple combo mode; T18 S64 P117 verified simple Delphi status scoped typography; T18 S64 P117 isolated font lease and lifecycle verification; T18 S64 P119 bounded multi-pane status font; T18 S64 P120 ordinary no-border pane text; T18 S64 P121 ANSI RichEdit witness and native chrome; T18 S64 P122 Unicode witness and abnormal paint cleanup; T18 S64 P123 scroll box witness; T18 S64 P124 hotkey witness; T18 S64 P125 native month calendar arrows; T18 S64 P126 selected-date color; T18 S64 P127 bounded native calendar title and query guards; T18 S64 P128 bounded calendar text; T18 S64 P129 witnessed TValueListEditor in-place button; T18 S64 P130 witnessed combo theme and dropdown arrow; T18 S64 popup list native forwarding and nonclient adaptation; T18 S64 short popup list and dynamic scrollbar transitions; T18 S64 value editor native frame; T18 S64 ordinary grids without visible scrollbars; T18 S64 witnessed VCL control bar frame; T18 S64 control bar observed bevel variants; T18 S64 witnessed TMaskEdit; T18 S64 bounded app-owned TDBGrid frame and model; T18 S64 app-owned ANSI DBEdit forwarding witness and negative model; T18 S64 bounded ANSI data combo forwarding witness; T18 S64 P156: bounded same-owner TDBLookupComboBox dropdown paint witness; original resources and notices retained; T18 S64 P158: scoped lookup popup lifecycle and scrollbar rendering; T18 S64 P159: Alt+Down lookup popup creation scope; T18 S64 P160: bounded same-owner TDBNavigator button backgrounds; T18 S64 P161: bounded TMediaPlayer normal/pressed button backgrounds; T18 S64 P162: bounded disabled/focused TMediaPlayer button backgrounds; T18 S64: same-owner Delphi MDI frame identity and lifecycle; T18 S64: modeled TDBLookupListBox nonclient frame and scrollbar; T18 S64: release MDI host reference on failed subclass installation; T18 S64: candidate bounded same-owner TCoolBar grip custom draw and paint scope; T18 S64 P192: extend witnessed native tab attachment to TPageControl, preserve parent and fallback; T18 S64 runtime-owned tree/report native-paint witness and public-protocol reuse; project-authored adaptation, no graphic changes; preserve existing main-EXE list path after package regression; T18 S64 bounded witnessed list view modes, app-owned images and native state preserved; T21 S5 shared creation and late-attachment classifier; T21 S22 native embedded combo button painter extracted; T23 S4 console and Terminal window adaptation and native tests; T23 S6 Chromium composed frame and stock menu font fallback; T23 S7 composed frame reuse for Paint and XamlWindow; T24 S1 remove same-signature callback forwarding; T26 S1 reuse shared thread dialog observer; T26 S1 neutral message-observer naming; T26 S1 shared thread window message dispatch; T26 S1 simplify shared window hook interface; T26 S1 shared window thread identity; T26 S1 creation records and host refresh reentry; T26 S1 shared native combo identity; T26 S1 shared status identity; T26 S1 shared print clip snapshot; T26 S1 shared VCL MDI identity; T26 S1 shared VCL CoolBar identity; T26 S1 remove unused choice paint include; T26 ordered audit remove unused combo paint include; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md; T26 S10 native combo whole-state owner and first-paint transaction, unchanged rendering/role policy; T26 S10 status whole state/snapshot ownership and real production consumer; native ordering preserved; T26 S10 native button snapshot and shared overlay clip/DC ownership; actual consumer migrated; T26 S10 common runtime state/protocol ownership and first-paint install/rollback transaction; T26 S10 edit/report whole-state protocol/notification lifetime; old product/profile plumbing removed; T26 S10 common grid/VB edge state and delayed binding lifecycle; T26 S10 checklist owner-draw association moved to public runtime, native sequence preserved; T26 S10 complete runtime message transaction and native report prepare migration, original phase/resource order preserved; T26 S10 parent report notification transaction moved to common message, policy retained and original native scope/cleanup order preserved; T26 S10 public attachment root/lifecycle consumed; private state/consumer accesses migrated, normal/terminal cleanup contract retained; T26 S10 native runtime initialization/selection moved to public attachment/runtime, complete owner-policy phase and original query/reference order preserved; T26 S10 native install/theme/scrollbar settlement common, render selection retained; existing error/cancellation order preserved; T26 S10 complete common runtime-current ordered validation, six private/product guards removed; provider VB policy and fresh-lookup semantics preserved; T26 S10 late runtime edit theme/scrollbar/remove settlement common; full renderer operations and original variant failure boundaries retained; T26 S10 complete publication/discard transaction, native success and duplicate rejection; original protocol/reference/raw-owner order and failure error retained; T26 S11 primary creation lifecycle moves to public creation transaction; preserve renderer operations and ABI; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained; T26 S13 complete generic font/glyph and snapshot cache ownership; profile eligibility and native borrow/resource contracts retained",
       "notice": "Project-authored source per fixed component README; original file notices preserved"
@@ -1355,7 +1355,7 @@
       "path": "src/ntw16s-dll/win16_style.c",
       "source": "src/ntw16s-dll/win16_style.c",
       "source_blob": "4235f085cb00c0d17145deec2d04a57c97b98d47",
-      "sha256": "228a79fb8ad16e656a184de6eae4924465d607a5454c1f31b10767cc918625e6",
+      "sha256": "88da691e213ca57fcb977d7ad940cd38b0faf551ee480a6cf52e38c6da64cb22",
       "disposition": "adapt",
       "review": "T1 frozen disposition; T2 core import, see docs/history/M0-T2-S1-import.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T6 S2 restores original resource descriptions and embeds original provenance as RCDATA5; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T8 S2 System glyph variants preserve source metrics, explicit ownership and native pixel oracle; T8 S4 proportional menu System/DPI, shared popup columns and independent native raster/open-menu probes; controls/title policy preserved; T15 S3: bounded newly created early-dialog attachment and same-thread application-owned menu callback preservation; native dual-width protocol/lifetime tests, no external code copied or resource changes; T15 S8 verified initialized native tree protocol and bounded existing System paint scope, native item/font/image/geometry/notifications preserved; exact pending frame ownership and cancellation; ASCII test-thread IME isolation after native no-DLL MSCTF teardown evidence; no external code or original graphics modified; T18 S64 scoped observed Delphi TPopupMenu owner, native callbacks and item restoration; private cleanup, no external code or graphics changed; T21 S22 frame painter extracted; T21 S22 caption and sizing-band presentation extracted with live state references; T21 S22 frame presentation extraction, preserving fault instrumentation; T21 S22 buffered frame/menu/button presentation extraction; T21 S22 frame layout and high-contrast palette extraction; T26 S1 share frame thread identity; T26 S1 shared XAML work-area frame protection; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; S13 complete frame measurement root borrowing and real ownerdraw reentry proof",
       "notice": "Project-authored source per fixed component README; original file notices preserved"
@@ -1418,7 +1418,7 @@
       "path": "src/ntw16s-dll/ntw16s32.def",
       "source": null,
       "source_blob": null,
-      "sha256": "0d3084f5b1a2973a246bc693f270d00ee2f9fcd8454f936ef277928a8cb2cb8e",
+      "sha256": "43b6e2c6f3b3b6c1c23763898fa8c4cdda44ae3790b50a8d10bf83cdf5a00ad7",
       "disposition": "authored",
       "review": "T3 S2 payload bootstrap/real helper ABI, version or bounded test process budget; docs/proposals/launcher-injection.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T21 S3 global controller and independent ordinary-mode ownership; T21 S5 shared creation and late-attachment classifier; T21 S13 additive target-local worker entry ABI audit; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S3 additive ordinal39 targeted window-thread hook, existing ordinals preserved",
       "notice": "Project-authored, repository MIT"
@@ -1427,7 +1427,7 @@
       "path": "src/ntw16s-dll/ntw16s64.def",
       "source": null,
       "source_blob": null,
-      "sha256": "58bf639481e05474530ced020a3f85ea42aaaa58c1de55cdbc19158f844bab5c",
+      "sha256": "1221551d0bc5c88319e16a3cabc9eaa2c246660a7fa98ff2ac39c15aa27a8db0",
       "disposition": "authored",
       "review": "T3 S2 payload bootstrap/real helper ABI, version or bounded test process budget; docs/proposals/launcher-injection.md; T21 S3 global controller and independent ordinary-mode ownership; T21 S5 shared creation and late-attachment classifier; T21 S13 additive target-local worker entry ABI audit; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S3 additive ordinal39 targeted window-thread hook, existing ordinals preserved",
       "notice": "Project-authored, repository MIT"
@@ -1445,7 +1445,7 @@
       "path": "src/ntw16s-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "30127cb8c5e5e7c7f4f8d7225faf950e1a2a59c684a4e0b18819b59390d55d0c",
+      "sha256": "e98f1043443d43851486275745f34b005295604f314937004a4947fe4ad25a4a",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T6 S2 restores original resource descriptions and embeds original provenance as RCDATA5; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL TEdit/TListBox wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored, repository MIT"
@@ -1454,7 +1454,7 @@
       "path": "tests/ntw16s-dll/abi.c",
       "source": null,
       "source_blob": null,
-      "sha256": "6f10c4eb8096677e1f16aa3b9e1a584f9aa8b113616196a7425cc4347b506401",
+      "sha256": "a28e55bc1f89594bbd222bc486a5ec7a70529d00e621480cd45208495f3d4fe2",
       "disposition": "authored",
       "review": "T2 S1 real DLL ABI fixture; docs/history/M0-T2-S1-import.md; T21 S3 global controller and independent ordinary-mode ownership; T21 S5 shared creation and late-attachment classifier; T21 S13 additive target-local worker entry ABI audit; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version",
       "notice": "Project-authored, MIT"
@@ -1535,7 +1535,7 @@
       "path": "tests/ntw16s-dll/frames.c",
       "source": null,
       "source_blob": null,
-      "sha256": "3340d39e9839acc903288fbd0efa9d38d2777406b2ae004c8b523924f6f5d6fc",
+      "sha256": "8bbc45a62e4e7a05052710180979a49871897931c327dabe1a68fcd5bea73993",
       "disposition": "authored",
       "review": "T2 S2 actual-DLL runtime/native counterpart and process-owned private desktop; docs/history/M0-T2-S2-runtime.md; T23 S1 preserve documented DWM rendering state on removal; T23 S2 custom-caption geometry fixture; T23 S4 console and Terminal window adaptation and native tests",
       "notice": "Project-authored, repository MIT"
@@ -1580,7 +1580,7 @@
       "path": "src/run16s-exe/main.c",
       "source": null,
       "source_blob": null,
-      "sha256": "051d8977d8d4da047a133909d6f41029e9f0415201b28020955eb494b165b57a",
+      "sha256": "253215c7322d6cf06d9e44a8908658b9a6ee7be99b6a5b3915ac8aae7349cbcf",
       "disposition": "authored",
       "review": "T21 S36 process launch source and launcher ownership; see fixed source record; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T23 S4 console and Terminal window adaptation and native tests; T24 S1 directly use process-image interface; M0 T25 S1: style selection and experimental Windows 2000 integration; T25 S2 shared runtime extraction; T25 S3 Win2000 frame; T26 S4 startup assembly extraction, parameterized dependency and preserved ABI; see M0-T26-S4-startup.md; T28 S1 shared classic caption and UWP appearance model",
       "notice": "Project MIT; upstream ntvdm64 source identity recorded"
@@ -1589,7 +1589,7 @@
       "path": "src/run16s-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "50629eff789dcd831f6a2ddd59d558ca425cd00e540f4f4d6c328e53f0c20479",
+      "sha256": "41a2296c5ead2f5800062251e984710cd9b58181e1b69488dba2dcfaec8e6eaa",
       "disposition": "authored",
       "review": "T4 S1 native descendant policy/entry/version and ownership; docs/history/M0-T4-S1-propagation.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 final integration delta: native C/CRT argument preservation, private SDK staging, explicit resource/import contract or diagnostic-only phase output; original assertions and notices preserved; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored adaptation, repository MIT; no source service/RPC implementation imported"
@@ -1805,7 +1805,7 @@
       "path": "src/demo-exe/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "3a64017cc939a318ae5e1993f1e4fc77ff336949e1533f2fc7b67315c4ab4d7b",
+      "sha256": "224d81b5448fcf67ef36a83d2db360593bd800c312a14db1ae599ed713e4ae2c",
       "disposition": "authored",
       "review": "T5 S1 native sample selection and removal of all style consumption; docs/history/M0-T5-S1-demo.md; T6 S1 same-batch product string 0.6.0.0 and full original MinHook/HDE license resource in DLLs; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T7 menu cancellation state/ownership correction or T7 version metadata; original resources unchanged; T8 preserve application control font and metrics, role-specific DPI frame fonts; regression uses attachment/unchanged font semantics rather than legacy forced20; T9 S1 minimal external-import compatibility, real initialization/bounds tests or task version 0.9.0.0; no UI/resource implementation changes; T11 S1: on-demand UAC launcher retry or version/documentation update; existing resource bytes and notices retained; T12 S1 bounded missing-IAT directory completion, native OFT/zero-OFT and malformed-range regression, or 0.12 version metadata as applicable; original notices/resources and ABI retained; T14 S1: Windows Shell legacy error UX or version update, native PE injection/UAC and resource bytes retained; T15 S1: scoped VB6 intrinsic classification/client painting and native compatibility regression; original notices retained; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed; T18 S4 public-protocol VCL wrapper support and 0.18 product metadata; original resources/ABI retained; T20 S1 common-dialog bridge and version; T22 S1 runtime UWP frame adapter, additive ordinal38 and M0 T22 version; T23 S1 native Notepad delivery; M0 T25 S1: style selection and experimental Windows 2000 integration; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored source per frozen W16Style README; no third-party artwork"
@@ -4030,7 +4030,7 @@
       "source_blob": null,
       "disposition": "authored",
       "notice": "Project-authored C17; project MIT license",
-      "sha256": "304cdc24428c6876f58027272beda0115b42b75d6f3c53d072932db306ed3f49",
+      "sha256": "9305a734a1f8fb06a8c0e9444456c5e4681ce130577d23f28349bbdc55086cd3",
       "review": "T21 S22 standalone whole-archive linkage and original glyph smoke test; T26 S1 shared classic dialog combo eligibility; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T26 S9 common basic control resource lifecycle and real consumers; T26 S10 native caller classification moved to common runtime text; original identity predicates retained; T26 S10 public attachment root/lifecycle consumed; private state/consumer accesses migrated, normal/terminal cleanup contract retained; T26 S10 complete control message borrow/font/native observation transaction moved to public message; profile consumes full operation object; T26 S10 native runtime initialization/selection moved to public attachment/runtime, complete owner-policy phase and original query/reference order preserved; S13 complete text-fit resource operation and actual-native test mapping; S13 complete glyph translation temporary ownership and real consumer retained"
     },
     {
@@ -4514,7 +4514,7 @@
       "path": "src/lib-win32-style/application/window/client_frame_state.h",
       "source": null,
       "source_blob": null,
-      "sha256": "67001e5e53f9188db51915c525d6a3041c9f3f64f8844fcece5ec409fc6cdcab",
+      "sha256": "16f022091fda98f8338754c6d930a1ec2959b7b94d321682d7962a893f6bce03",
       "disposition": "authored",
       "review": "T21 S24 extract frame presentation state and resource lifetime; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed",
       "notice": "Project-authored C implementation; original notices preserved"
@@ -4631,7 +4631,7 @@
       "path": "src/lib-win32-style/application/window/messages.c",
       "source": null,
       "source_blob": null,
-      "sha256": "f3a7800d38dde44db1933016cde55208abd9f1dc2100448f6d410ab6b45ba4a9",
+      "sha256": "bc175c7f54191f5cc8a7296e5462f52e5a3020a359d7a03a0dae8ce53bc3af87",
       "disposition": "authored",
       "review": "T21 S24 extract nonclient frame presentation message handling; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S13 complete-instance present/print contract and direct renderer consumer; original fallback/order preserved",
       "notice": "Project-authored C implementation; original notices preserved"
@@ -4775,7 +4775,7 @@
       "path": "src/lib-win32-style/application/window/client_frame_lifecycle.c",
       "source": null,
       "source_blob": null,
-      "sha256": "d3109e3f862901fe053ce9b34afb03622708fcc15fa9f18314f7f3d9dc098be9",
+      "sha256": "0c90bf19cebec2aecec86ad12fed44b779bd0de3e5c3c25ae7c4d418c73ce146",
       "disposition": "authored",
       "review": "T21 S24 extract frame lifecycle; T23 S1 preserve documented DWM rendering state on removal; T23 S4 console and Terminal window adaptation and native tests; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions",
       "notice": "Project-authored C implementation; original notices preserved"
@@ -4829,7 +4829,7 @@
       "path": "src/lib-win32-style/application/window/client_frame_dispatch.c",
       "source": null,
       "source_blob": null,
-      "sha256": "4bdc1fc766441ce1a2f1df5ab73bd355fff10ba649f7a66f250fc7d1e209b0e1",
+      "sha256": "e04d5b6517dc1f1c0dd32bdf411b63558a89a895fc7131800e29b8e34fbfc7e3",
       "disposition": "authored",
       "review": "T21 S24 extracted frame message dispatch from project-authored src/ntw16s-dll/win16_style.c; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed",
       "notice": "Project-authored source; existing resource and provenance notices retained"
@@ -5528,184 +5528,22 @@
       "notice": "Project-authored C code; project MIT LICENSE"
     },
     {
-      "path": "src/lib-win32-style/appearance/win3x/window/modern_frame.c",
+      "path": "src/lib-win32-style/application/adapters/win32/overlay_layout.c",
       "source": null,
       "source_blob": null,
-      "sha256": "ea0cf87248af1101ffb7fe5fa08eebd3d47806b721c00beaf2c59ddfbceec4cb",
+      "sha256": "947ce9550566692673cb3a390544e10ded27922ff59722d2bc59a61311eb242c",
       "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 maximized surface clipping and matched native resource preconditioning; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T22 S1 system-menu temporary command state and native cursor handling; T23 S4 console and Terminal window adaptation and native tests; T23 S7 maximize work-area geometry regression and fix; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S1 shared resize cursor mapping; T26 S1 shared surface refresh lifecycle; T26 S1 shared host detach and reentrant lifetime; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained; T28 S1 shared classic caption and UWP appearance model",
+      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T26 S1 shared modern resize margins; T26 S2 mechanical path/include relocation; T38 S1 retains the Win32 overlay provider",
       "notice": "Project MIT; existing graphic resources and their notices unchanged"
     },
     {
-      "path": "src/lib-win32-style/appearance/win3x/window/modern_frame.h",
+      "path": "src/lib-win32-style/application/adapters/win32/overlay_layout.h",
       "source": null,
       "source_blob": null,
-      "sha256": "5d1b71516f20f57e970ebbcbe7894345561474a6e4ba77339f07431ad6f1ef33",
+      "sha256": "a8431039e58aa2fc753c33d9bc6f3a12f31ce00301ff593c94ec49bb94f2069e",
       "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T23 S4 console and Terminal window adaptation and native tests; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained; T28 S1 shared classic caption and UWP appearance model",
+      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 maximized surface clipping and matched native resource preconditioning; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T26 S2 mechanical path/include relocation; T38 S1 retains the Win32 overlay provider",
       "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/client_frame_layout.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "538834917e61fd885871d796b89319b7bc50ce5f2009228f6141905a0e369b78",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T26 S1 shared modern resize margins; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/client_frame_layout.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "5c9dd10cbb876968d2168b511285e9548456d62d119c9afda643ea4b6bbaaee2",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 maximized surface clipping and matched native resource preconditioning; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/ntw16s-dll/uwp/hook.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "43bf5884fe1fbb88d545ed868cb4610345b452e58b33f8d49e4168c193e32551",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T26 S2 mechanical path/include relocation; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/ntw16s-dll/uwp/hook.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "8913c4870404fb3329e5a4e7eb55cdc9c8b0fe09718016f9a687d7116cb61160",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/run16s-exe/uwp.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "94b1333bb1895bd05be5f6eb02baee301f82aa32693887bbc0c90b34d885a18f",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T22 S1 P32 shared UWP target coordination and window-scoped global admission; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/run16s-exe/uwp.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a16a3d79c7b8a34cd1c568174f30014f1ac8b2dd4e44f6bef71a095629647938",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "tests/lib-win32-style/appearance/win3x/window/modern_frame.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "fd606e1f2acce646793e5a69116217adf10302c671544d4c229263dcc0db6565",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 maximized surface clipping and matched native resource preconditioning; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T22 S1 system-menu temporary command state and native cursor handling; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T23 S4 console and Terminal window adaptation and native tests; T23 S7 maximize work-area geometry regression and fix; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "tests/lib-win32-style/appearance/win3x/window/modern_frame_layout.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "5e729da8258ce7bee2e55c55a9f3c17639e7c72493ab202076b2bc19ae9a8f25",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T22 S1 P24 DPI and non-client/client boundary regression; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "tests/run16s-exe/uwp.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "523e3ea500f5a04a3e28617495c950f9e38cf3cd3651fa538be754b67da9c428",
-      "disposition": "authored",
-      "review": "T22 S1 original C runtime frame adaptation and native tests; reuses existing renderer; no external code copied; T22 S1 maximized surface clipping and matched native resource preconditioning; T22 S1 window-only library extraction, activation and thread hook remain product-owned; T22 S1 P22 system calculator entry and activation reuse; P19 shared-frame lifetime regression retained; T22 S1 P25 explicit native fixture target identity; T22 S1 P27 optional real pointer sampling, fresh CURSORINFO per call and bounded restoration; T22 S1 P28 real published launcher wait/close fixture with bounded owned-target cleanup; T22 S1 P29 reactivate after removal, distinguish reuse/new PID and observe hidden surface after close; T22 S1 P30 await actual asynchronous overlay destruction, not just hidden state; T26 S2 mechanical path/include relocation; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/native.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "c8cc156f0389f0c41443bacf464136da5c5512d8513a308bc8b4267ef363acb8",
-      "disposition": "authored",
-      "review": "T22 S1 native UWP title actions; original pure C implementation using system UI Automation, no external code copied; T26 S1 shared host class identity; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/native.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "4ffc64dbb2bec3a2c8e28bfe99187efa4980a2c1e37ac8d5aec20d997c70468d",
-      "disposition": "authored",
-      "review": "T22 S1 native UWP title actions; original pure C implementation using system UI Automation, no external code copied; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/uwp/native.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "3047c6be95d41df97c2aba5aae48c3c6f9bc83374c849380a9d52d06cf45efe6",
-      "disposition": "authored",
-      "review": "T22 S1 native UWP title actions; original pure C implementation using system UI Automation, no external code copied; T26 S2 mechanical path/include relocation",
-      "notice": "Project MIT; existing graphic resources and their notices unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/access/global/uwp_global.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "5d99460f132e339a1e1772aa7a739586b5c89ba9c280e9c6841731fe542e4f4d",
-      "disposition": "authored",
-      "review": "T22 S1 P32 product UWP coordination; no third-party import; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; original resource bytes unchanged"
-    },
-    {
-      "path": "src/lib-win32-style/access/global/uwp_global.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "9ff539650e1d80eddcaf53908aaf00079a0726792f691c08a967a1c826723d26",
-      "disposition": "authored",
-      "review": "T22 S1 P32 product UWP coordination; no third-party import; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; original resource bytes unchanged"
-    },
-    {
-      "path": "src/ntw16s-dll/uwp/target.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "2a2609cfd7754bb5fb16d2efb8e014a1e7715c798db187bc8ef3c9705a4e3272",
-      "disposition": "authored",
-      "review": "T22 S1 P32 product UWP coordination; no third-party import; T26 S2 mechanical path/include relocation; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project-authored C; original resource bytes unchanged"
-    },
-    {
-      "path": "src/ntw16s-dll/uwp/target.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a9bab592f01f2d236039a6d7b6d4870a0b3d52b019322b03aebd9c188df6ba15",
-      "disposition": "authored",
-      "review": "T22 S1 P32 product UWP coordination; no third-party import; T26 S2 mechanical path/include relocation; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project-authored C; original resource bytes unchanged"
-    },
-    {
-      "path": "tests/ntw16s-dll/uwp/global.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "c711c52a4d3dc31128902ab50892da935e3a7d13e28410133b929006a2b4d883",
-      "disposition": "authored",
-      "review": "T22 S1 P32 product UWP coordination; no third-party import; T26 S6 shared global coordination/configuration and callback-context migration; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project-authored C; original resource bytes unchanged"
-    },
-    {
-      "path": "tests/integration/uwp_tray.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "0d53acf1d31aadadedda5b40fcc1191fed07fc02e96bbb1358f74896e39489cf",
-      "disposition": "authored",
-      "review": "T22 S1 P38 opt-in published tray controller UWP integration; native menu input and owned targets; T26 S6 shared global coordination/configuration and callback-context migration; T28 opt-in UWP both styles and restoration via the published tray",
-      "notice": "Project-authored pure C test; no imported artwork"
     },
     {
       "path": "src/ntw16s-dll/window_thread.h",
@@ -6116,7 +5954,7 @@
       "path": "src/ntw2ks-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "ec085b435673236a4cd35da3e44d2cd11a4f3fa98cac167a234e13e3536bb074",
+      "sha256": "8640e48339bb2ee9efa035fe086f98ecc1d15b0708501fa2bc9722ca42985f38",
       "disposition": "authored",
       "review": "M0 T25 S1: experimental Windows 2000 integration and native probes; T27 product build version; T28 S1 Win2000 UWP exterior and verification; T28 S3 preview the Windows 2000 General print sheet",
       "notice": "Project-authored source; no imported Windows 2000 code or artwork"
@@ -6170,7 +6008,7 @@
       "path": "src/ntwshk-dll/ntwshk.def",
       "source": null,
       "source_blob": null,
-      "sha256": "4133e8874bc27a527ed4aaa1a5543583040ffbdcf518bcba6e93d447a0706098",
+      "sha256": "3e7f9b84ca7de1f87d8dbaf1cb45eb8d3ac2004d3a3f136da82dea27938baf18",
       "disposition": "authored",
       "review": "T25 S2 shared runtime and native verification; T25 S2 shared runtime extraction; T26 S1 shared theme state exports; T26 S1 shared control theme lifecycle; T26 S1 explicit theme interception; T26 S4 startup assembly extraction, parameterized dependency and preserved ABI; see M0-T26-S4-startup.md; T26 S8 shared popup scope/observer ownership and current-desktop native regression; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed",
       "notice": "Project-authored; no imported artwork"
@@ -6179,7 +6017,7 @@
       "path": "src/ntwshk-dll/version.rc",
       "source": null,
       "source_blob": null,
-      "sha256": "65924f95c4725405ac758b32456155d49536df5ddd168e3d2264634258f99e97",
+      "sha256": "e6b3d9bc6c13017939f791f5010ae62d83cfe02725e4fb65b83a2162313b7f88",
       "disposition": "authored",
       "review": "T25 S2 shared runtime and native verification; T27 product build version; T28 S1 Win2000 UWP exterior and verification",
       "notice": "Project-authored; no imported artwork"
@@ -6278,7 +6116,7 @@
       "path": "src/lib-win32-style/application/window/observed_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "0c54020311cc45cbd7d7adfe60279ee11d5cb501c848d017ce279d403640d06f",
+      "sha256": "e5c791f1ba2af8946cc4edc8164d9ed45fdeb7bcb43650df15aa6b0e38b79340",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S3 Win2000 frame; T25 S4 caption state and icon; T25 S4 original caption region and state; T25 S8 paired frame removal; T26 S1 shared frame change and client restore; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared window thread identity; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T26 S8 common menu owner protocol, direct modern owner state and explicit popup provider; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T26 S8 public menu snapshot/controller and full owner protocol consumption, original presentation/resources preserved; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S1 shared classic caption and UWP appearance model; T28 S2 reuse composed redraw and reserve caption space for the extended client",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -6305,7 +6143,7 @@
       "path": "tests/ntw2ks-dll/frame_target.c",
       "source": null,
       "source_blob": null,
-      "sha256": "a04c5d74feeca02c6921248dd9b4307e466617772c800e6b804138ce1aca6a37",
+      "sha256": "b9bc4161549a36f89683c351d723f5baa1be200b0c3370a8e685c23f551794b3",
       "disposition": "authored",
       "review": "T25 S3 native Win2000 frame and fixture; T25 S4 caption state and icon; T25 S4 original caption region and state; T26 S8 shared tracking runtime, native input and owner bar state; private hook/state views removed; T28 S3 expanded stock color contract fixture; T28 S3 Color size and message contract assertions; T28 S3 file results, filtering and working directory assertions; T28 S3 short file buffer and required size fixture; T28 S3 measured compact Explorer bounds and caller flags; T28 S3 actual-work-area Places geometry assertions; T28 S3 verify PrintDlgEx default settings on native, Win16 and Win2000 paths; T28 S3 distinguish actual DPI and measured Places geometry",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -6413,7 +6251,7 @@
       "path": "src/lib-win32-style/application/window/frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "592384f80409b1fe9b19757c7a20b27461251ac5022d658f6727ec241cfe5004",
+      "sha256": "e17d212d34baceed182f2d01c31dc03031f728627dcfbe87cde5c580c7d5ab35",
       "disposition": "authored",
       "review": "T25 S8 shared window restoration; T26 S1 shared frame change and client restore; T26 S1 shared resize cursor mapping; T26 S1 shared XAML work-area frame protection; T26 S1 shared work-area geometry; T26 ordered audit shared update region DC acquisition; T26 S2 mechanical path/include relocation; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained",
       "notice": "Project-authored C; no external source or artwork copied"
@@ -6480,33 +6318,6 @@
       "disposition": "authored",
       "review": "T25 S8 pending loader stop lifecycle",
       "notice": "Project-authored native C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/target.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "ab04b4064c01865d45f2ab157c4b3f42368db8bad87dadeacdf7a03fa8cfce57",
-      "disposition": "authored",
-      "review": "T26 S1 extract style-neutral UWP target discovery from existing product coordinator; T26 S1 shared host class identity; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/target.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "dba5fa889fa96ae0c2b6bffe168b3e8abfe6cadd88d27d9f3278d3ea85eae123",
-      "disposition": "authored",
-      "review": "T26 S1 extract style-neutral UWP target discovery from existing product coordinator; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/uwp/target.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "1763ca942d8a25c0f01640f0c0ac316a90614bd38c6195007326ec1510e111df",
-      "disposition": "authored",
-      "review": "T26 S1 extract style-neutral UWP target discovery from existing product coordinator; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
     },
     {
       "path": "tests/lib-win32-style/application/dialog/classic_file.c",
@@ -6620,7 +6431,7 @@
       "path": "src/lib-win32-style/application/adapters/surface.c",
       "source": null,
       "source_blob": null,
-      "sha256": "bf23d979e11fc5ec60cada478e106f6c61701aca2ffc1a19aa2c8ef3d57f9829",
+      "sha256": "9745657b27618cd0c42f9d376b84b64f0dcbeee83057cc4754f754609f71a6f1",
       "disposition": "authored",
       "review": "T26 S1 split existing UWP host geometry and bitmap lifetime with independent fixture; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared modern resize margins; T26 S1 shared surface refresh lifecycle; T26 S1 shared work-area geometry; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported artwork"
@@ -6629,16 +6440,7 @@
       "path": "src/lib-win32-style/application/adapters/surface.h",
       "source": null,
       "source_blob": null,
-      "sha256": "b1c9b9cb6d70c0b873f12c59cb27eea6499a3f51e1daabc6f9a294dad2f5fb36",
-      "disposition": "authored",
-      "review": "T26 S1 split existing UWP host geometry and bitmap lifetime with independent fixture; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared modern resize margins; T26 S1 shared surface refresh lifecycle; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/surface.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "f1e6dd439a8873b5caa2ec798da0b8ee94fb1607ba2fe54986645d89d303f2b0",
+      "sha256": "a77c8875b5018c364defe0cf4c304764a9a4f309057d55b38c05e17f5aece0eb",
       "disposition": "authored",
       "review": "T26 S1 split existing UWP host geometry and bitmap lifetime with independent fixture; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared modern resize margins; T26 S1 shared surface refresh lifecycle; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported artwork"
@@ -6647,7 +6449,7 @@
       "path": "tests/lib-win32-style/application/adapters/surface_present.c",
       "source": null,
       "source_blob": null,
-      "sha256": "f16784e60bcbfab2902ff766c94b6b3ec2508ae36736e9b3938b84b9c24e497d",
+      "sha256": "17069b79cee3d58fccbfc1d1f467c593286fb9e77db03be09554b56af651025f",
       "disposition": "authored",
       "review": "T26 S1 shared layered surface ownership and failure paths; T26 S1 share DIB buffer across UWP and Win2000; T26 S1 shared surface refresh lifecycle; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported artwork"
@@ -6707,15 +6509,6 @@
       "notice": "Project-authored C test; no imported artwork"
     },
     {
-      "path": "tests/lib-win32-style/application/window/frame_xaml.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "142c1894432012a7b2b3c5115dc80de64400d859532325de4a3c032eaac2e65b",
-      "disposition": "authored",
-      "review": "T26 S1 shared frame XAML child detection test; T26 S1 shared XAML work-area frame protection; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C test; no imported artwork"
-    },
-    {
       "path": "src/lib-win32-style/application/control/control_redraw.h",
       "source": null,
       "source_blob": null,
@@ -6731,96 +6524,6 @@
       "sha256": "6ef5c5302faa692c6b0ff2563c8bec567fa0c5220a2fcfe30fa48d1f7d7e75f3",
       "disposition": "authored",
       "review": "T26 S1 shared nested control redraw mechanism and test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/repaint.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a6c6b119913cf949a34f5f2fa27a838c3eb70219af7c6fc0d53108663e652744",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP repaint scheduler and native test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/repaint.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "f625af40355e2e7bf5c93709ed6f9f6c2642b943d6bd418050b4e4b5bfbc880d",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP repaint scheduler and native test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/repaint.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "6dac9805ab65bbf2ad1f4cf87cc834e1feb7b71db5e6dc2c8eae793ba60de97b",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP repaint scheduler and native test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/access/runtime/uwp_dispatch.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "7978e96ba325489b5e5ab23f096eea300b362e3ad3949928f18b3e8adc796aeb",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP target dispatch and native test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/access/runtime/uwp_dispatch.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "a73614149149be5e1231826d517aa4ef338b6be88a2d2e8adc42470f266c621e",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP target dispatch and native test; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/access/runtime/uwp_dispatch.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "941d2d2bfd6b375cea0cf6157ef0663bdaade6a3cfddfde6cb206c3cf18b4453",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP target dispatch and native test; T26 S1 same-process dispatch hook module; T26 S2 mechanical path/include relocation",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/access/runtime/uwp_hook.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "0780afaabd2c2c0ead316ed90b451beb10aa677048f7ce83b6596977663587d4",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP hook protocol and native fixture; T26 S1 shared thread window message dispatch; T26 S1 simplify shared window hook interface; T26 S1 reuse shared window thread identity; T26 S2 mechanical path/include relocation; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "src/lib-win32-style/access/runtime/uwp_hook.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "dbe754ba84458439d7e7ad8c3ec1e7b62936d298dfdf4afb0d8bebcd92e597b6",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP hook protocol and native fixture; T26 S2 mechanical path/include relocation; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/access/runtime/uwp_hook_fixture.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "bfc5ee1347fdbf968598809300975f63318b42a4dda2a97fd7b46424ece7373f",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP hook protocol and native fixture; T26 S2 mechanical path/include relocation; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/access/global/uwp_global.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "f0747baa42e922609e2840526e5d46fdcb717fb1c5cc3d82d725e540fe9756b9",
-      "disposition": "authored",
-      "review": "T26 S1 shared UWP target manager native test; T26 S2 mechanical path/include relocation",
       "notice": "Project-authored C; no imported artwork"
     },
     {
@@ -6911,7 +6614,7 @@
       "disposition": "authored",
       "review": "T26 S1 shared UWP system menu transaction; T26 S2 mechanical path/include relocation",
       "notice": "Project-authored C; no imported artwork",
-      "sha256": "b3ad5fa42ce7e5ef67ce16738788da478b1e4ebe10504a2163d617e1e649cea4"
+      "sha256": "c56b4e47bbb1529421c87ce1d2254de7c2c0d03d925f1808e6a6d21cb4d6f7e6"
     },
     {
       "path": "tests/lib-win32-style/application/menu/host_menu.c",
@@ -6920,7 +6623,7 @@
       "disposition": "authored",
       "review": "T26 S1 shared UWP system menu transaction; T26 S2 mechanical path/include relocation",
       "notice": "Project-authored C; no imported artwork",
-      "sha256": "32bf963e8071a15f961b09241ef635252972d77f229a1fdd0fd7aef694e36823"
+      "sha256": "5b3a37358a9ac3d01034f87b338655331d884a6a273389bdd40d5675800aa416"
     },
     {
       "path": "tests/lib-win32-style/application/dialog/classic_print_contract.c",
@@ -7175,15 +6878,6 @@
       "notice": "Project-authored C; no imported artwork"
     },
     {
-      "path": "tests/lib-win32-style/access/runtime/uwp_hook.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "563990ccdb810e045fed3cb9ea4b69ed3525daa986dfb1cd788a6c8c30b0d2bf",
-      "disposition": "authored",
-      "review": "T26 S1 shared window-hook message dispatch; T26 S2 mechanical path/include relocation; T26 S5 runtime state, notification/module operations or owned current-desktop fixture extraction; see M0-T26-S5-runtime.md",
-      "notice": "Project-authored C; no imported artwork"
-    },
-    {
       "path": "src/lib-win32-style/application/window/window_identity.h",
       "source": null,
       "source_blob": null,
@@ -7313,7 +7007,7 @@
       "path": "src/lib-win32-style/application/adapters/host.c",
       "source": null,
       "source_blob": null,
-      "sha256": "99fb8b1975895bf0cf3a6fb29b3483f1a0b9add17e4bdc3b829cbc1968cb7339",
+      "sha256": "a3bffd8dfa93e00607f08d359c0ccf5072518f56db4149d8d78830206aaac5b6",
       "disposition": "authored",
       "review": "T26 S1 shared modern window host lifetime and native regression; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged",
       "notice": "Project-authored C; no imported code or artwork"
@@ -7322,36 +7016,9 @@
       "path": "src/lib-win32-style/application/adapters/host.h",
       "source": null,
       "source_blob": null,
-      "sha256": "b098e5b84704d5118c3549a6c7d47994f1d86478a378ff501a7dd4ad5db5623e",
+      "sha256": "2f00848cf9652331fad6a2249677483f412ccb93c338619ce1471494ae347501",
       "disposition": "authored",
       "review": "T26 S1 shared modern window host lifetime and native regression; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged",
-      "notice": "Project-authored C; no imported code or artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/host.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "465cebf8d5749093e50597908e8231f6dd4f24afba72bcb17cb0895da57a841c",
-      "disposition": "authored",
-      "review": "T26 S1 shared modern window host lifetime and native regression; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged",
-      "notice": "Project-authored C; no imported code or artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/appearance/win3x/window/modern_frame_hidden.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "13639ebfffa6380a9f441700687fa2b7c6caf5e39d415774f3be25f2ec12898b",
-      "disposition": "authored",
-      "review": "T26 S1 shared modern window host lifetime and native regression; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
-      "notice": "Project-authored C; no imported code or artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/host_start.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "2ea98f0c6af3155209f8c21cdcbeca275bf27cd50333370a8ad7df0c4d6e5815",
-      "disposition": "authored",
-      "review": "T26 S1 shared modern host installation and rollback regression; T26 S1 creation records and host refresh reentry; T26 S2 mechanical path/include relocation; T26 S3 GUI instance identity and lifetime ownership migration; rendering unchanged",
       "notice": "Project-authored C; no imported code or artwork"
     },
     {
@@ -7439,7 +7106,7 @@
       "path": "src/lib-win32-style/application/adapters/input.c",
       "source": null,
       "source_blob": null,
-      "sha256": "9dd21129f9d51f1ccf05152228ad8cc4ee6b9dcbf0974053e638e5f4a916da5b",
+      "sha256": "c3b7c019f671554dc1234a4f9a1fdc9d18aa68e531b0c2a66834a99bdc806e46",
       "disposition": "authored",
       "review": "T26 S1 shared modern surface input and native regression; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported code or artwork"
@@ -7448,7 +7115,7 @@
       "path": "src/lib-win32-style/application/adapters/input.h",
       "source": null,
       "source_blob": null,
-      "sha256": "0c201d5a9671bc1c44a3c5d11ca1818d17fcdd5eaae9588389634aa8a372c86e",
+      "sha256": "7482395f8b530f9ddfda0eee4984df833154f0bfe4b99459da663e0b756e0e03",
       "disposition": "authored",
       "review": "T26 S1 shared modern surface input and native regression; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported code or artwork"
@@ -7457,7 +7124,7 @@
       "path": "tests/lib-win32-style/application/adapters/input.c",
       "source": null,
       "source_blob": null,
-      "sha256": "e441465800f1be7bffe9f9ce3374f7e87a1febe985d5350431412bfc3d4b5df0",
+      "sha256": "49f624958465849ef83ed78c39056a75c2cbda709bf307fe035dbe48401b9f9d",
       "disposition": "authored",
       "review": "T26 S1 shared modern surface input and native regression; T26 S2 mechanical path/include relocation; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained",
       "notice": "Project-authored C; no imported code or artwork"
@@ -7682,7 +7349,7 @@
       "path": "tests/lib-win32-style/appearance/win2000/window/instance_lifetime.c",
       "source": null,
       "source_blob": null,
-      "sha256": "34a392bb69cce9f6f65fa6f99f1a57387437d0bfd66f5cb1fc2d8ce9eb9547d5",
+      "sha256": "689a4145b7aa75b5c38e61220cde5fc758a33e563463c231ab30d17e2a6cf764",
       "disposition": "authored",
       "review": "T26 S3 native Win2000 frame allocation/release witness, reentrant replacement and pending/full installation failure cleanup; production source included with allocation observers; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T27 S2 Win2000 source-based button presentation and existing common lifecycle integration; T27 S3 source-derived common drawing and choice state integration; exact original image glyph reference and dark-shadow64 correction; T28 S2 verify composed client bounds, coalesced repaint, cancellation and geometry restoration",
       "notice": "Project-authored pure C test; no imported artwork"
@@ -7826,7 +7493,7 @@
       "path": "src/ntw16s-dll/global/services.c",
       "source": null,
       "source_blob": null,
-      "sha256": "59f3c500c9967197e2003de68b045e0a28ef34dba825afa4f4ea1a954b7cbc06",
+      "sha256": "fa5ef7c40af974b0cf49ef8196aa86ce246cd08ded84cc970267555c2181cb6d",
       "disposition": "authored",
       "review": "T26 S6 extract/integrate existing global lifecycle with generic callbacks/configuration; native independent and product tests; see M0-T26-S6-global.md; T28 S1 shared classic caption and UWP appearance model",
       "notice": "Project-authored C; no imported artwork or external runtime dependency"
@@ -7907,7 +7574,7 @@
       "path": "src/lib-win32-style/access/global/manager.c",
       "source": null,
       "source_blob": null,
-      "sha256": "c0fd20b4b294e8da84a01822b69c73c9f79e266e0077b03be8e49443b341a21a",
+      "sha256": "20ab50786a4b04d794ee5a0628cd4e384e44703b5090da939d21432e70beb04a",
       "disposition": "authored",
       "review": "T26 S6 extract/integrate existing global lifecycle with generic callbacks/configuration; native independent and product tests; see M0-T26-S6-global.md",
       "notice": "Project-authored C; no imported artwork or external runtime dependency"
@@ -7916,7 +7583,7 @@
       "path": "src/lib-win32-style/access/global/manager.h",
       "source": null,
       "source_blob": null,
-      "sha256": "59d278969879e4b74a0c8221853bbfcd4be98f4363102486ef95c88cf2faf635",
+      "sha256": "b98cf8de63e0b6d0c3cae3a4d1c095a7c62f696391116c296575f0d786dfb6e6",
       "disposition": "authored",
       "review": "T26 S6 extract/integrate existing global lifecycle with generic callbacks/configuration; native independent and product tests; see M0-T26-S6-global.md",
       "notice": "Project-authored C; no imported artwork or external runtime dependency"
@@ -8114,7 +7781,7 @@
       "path": "src/lib-win32-style/application/window/native_frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "a78ea02db7731dfd9ffef8ac7be358433a3d5d3a217ae386b37a547ab6ad15ad",
+      "sha256": "7b65657fab0e219a004bbbfede97818af24991a80f6c3da7249dc6d213d65d79",
       "disposition": "authored",
       "review": "T26 S7 shared native frame state and independent public contract verification; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained; T28 S2 restore application-owned composed frame",
       "notice": "Project-authored C; no imported artwork"
@@ -8123,7 +7790,7 @@
       "path": "tests/lib-win32-style/application/window/native_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "44b68e83586f0e9e2369e5e6fa153f7e41c8d79611528f8a3bb31a43d39ef2fd",
+      "sha256": "2d26895d32ddb654881845f67d69a3267c62fd91e70856df4d108b7d3bb3c2b0",
       "disposition": "authored",
       "review": "T26 S7 shared native frame state and independent public contract verification; T26 S7 window state/messages/install/font-pair ownership and native consumers; era rendering and resource policy retained",
       "notice": "Project-authored C; no imported artwork"
@@ -8321,7 +7988,7 @@
       "path": "tests/lib-win32-style/application/TEST_MAP.md",
       "source": null,
       "source_blob": null,
-      "sha256": "2704b3b2c338eadcce5becd052ab4a3905b682d9018ef3d0b7c01cc33b7e4822",
+      "sha256": "30de268f0c8a4f5b1699b795f0ea12112f4003b77432bed154165fe4ce6a0e8f",
       "disposition": "authored",
       "review": "T26 S8 public menu snapshot/controller and standalone native contract tests; no imported artwork; T26 S9 public control state/resources/font/tabstop transactions and shared GUI instance installation; native test desktop setup removed without reducing assertions; T26 S9 common basic control resource lifecycle and real consumers; T26 S9 list controller and actual render adapter; T26 S9 edit/combo messages and shared native scroll-role state; T26 S9 scroll controller/native management composition; current-desktop native API fixture; T26 S9 common native list/scroll surface snapshots and base resource preparation; T26 S9 button/static/combo snapshots, borrowed image metadata and shared child setup transaction; T26 S10 native combo whole-state owner and first-paint transaction, unchanged rendering/role policy; T26 S10 common native message/state and header/progress snapshot ownership, existing rendering retained; T26 S10 tab native queries/DC/borrowed-image transaction shared, original rendering preserved; T26 S10 shared custom-draw state/binding/protocol and native dispatch unwind; private duplicate removed; T26 S10 native button snapshot and shared overlay clip/DC ownership; actual consumer migrated; T26 S10 common runtime state/protocol ownership and first-paint install/rollback transaction; T26 S10 edit/report whole-state protocol/notification lifetime; old product/profile plumbing removed; T26 S10 common grid/VB edge state and delayed binding lifecycle; T26 S10 complete runtime message transaction and native report prepare migration, original phase/resource order preserved; T26 S10 parent report notification transaction moved to common message, policy retained and original native scope/cleanup order preserved; T26 S10 public attachment root/lifecycle consumed; private state/consumer accesses migrated, normal/terminal cleanup contract retained; T26 S10 complete control message borrow/font/native observation transaction moved to public message; profile consumes full operation object; T26 S10 native runtime initialization/selection moved to public attachment/runtime, complete owner-policy phase and original query/reference order preserved; T26 S10 native install/theme/scrollbar settlement common, render selection retained; existing error/cancellation order preserved; T26 S10 complete common runtime-current ordered validation, six private/product guards removed; provider VB policy and fresh-lookup semantics preserved; T26 S10 late runtime edit theme/scrollbar/remove settlement common; full renderer operations and original variant failure boundaries retained; T26 S10 complete publication/discard transaction, native success and duplicate rejection; original protocol/reference/raw-owner order and failure error retained; T26 S10 existing common role guard owns caller-selected owner-parent invalidation; profile native-parent copy removed; T26 S10 existing bindings setup now owns optional list-theme capture/owned-publication/enable/final-cancel in exact former grid order; normal default options unchanged; T26 S11 COM controller owns native activation/factory/event/resource lifecycle; product retains fixed protocol and session/scope policy; T26 S12 complete common modern frame ownership; existing host/menu/native contracts retained; S13 theme/popup native and actual-consumer scope mapping; S13 complete text-fit resource operation and actual-native test mapping; S13 complete glyph translation temporary ownership and real consumer retained; S13 complete frame measurement root borrowing and real ownerdraw reentry proof",
       "notice": "Project-authored pure C implementation; no imported artwork"
@@ -9698,7 +9365,7 @@
       "path": "src/lib-win32-style/application/adapters/frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "e7081610db135f56f5d5b8a0a5a7fa0ede6bdbc01cb4dabcc6372dc3a1c764db",
+      "sha256": "4d3dcfa14f14c75e8f809083364284a5736acfba9957173e2c9c682ed4fc17c6",
       "disposition": "authored",
       "review": "T26 S12 common modern frame state/lifecycle or independent native provider test; T28 S1 shared classic caption and UWP appearance model",
       "notice": "Project-authored pure C; no imported artwork"
@@ -9707,18 +9374,9 @@
       "path": "src/lib-win32-style/application/adapters/frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "0f5dc2cca9b5c80acd9f39d4d84f892affce34c5458f4e608b61fd21bf61349b",
+      "sha256": "cc50b3e0d2675bcc029b87cd2d403e075eabc9c349a9efe54331a0633fa2c9a9",
       "disposition": "authored",
       "review": "T26 S12 common modern frame state/lifecycle or independent native provider test; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project-authored pure C; no imported artwork"
-    },
-    {
-      "path": "tests/lib-win32-style/application/adapters/frame.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "b550ae2214baa8f1b313cd842f369c758d0d041669ccdd4b95bae12af8b36432",
-      "disposition": "authored",
-      "review": "T26 S12 common modern frame state/lifecycle or independent native provider test",
       "notice": "Project-authored pure C; no imported artwork"
     },
     {
@@ -10205,33 +9863,6 @@
       "sha256": "1e390010666428171754fc41368f53baccce350993c36f52aae10e91df6ceab7",
       "disposition": "authored",
       "review": "T27 S14 VB、VCL 与复合控件",
-      "notice": "Project-authored C; no external implementation or artwork imported"
-    },
-    {
-      "path": "src/lib-win32-style/appearance/win2000/window/modern_frame.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "9298d190ad2a80207e32762b849c6319f8c31885deb8219f9e8d34c7809171ed",
-      "disposition": "authored",
-      "review": "T28 S1 shared classic caption and UWP appearance model; T28 S1 shared classic caption and UWP appearance model; T28 S2 use the same final-size button painter",
-      "notice": "Project-authored C; no external implementation or artwork imported"
-    },
-    {
-      "path": "src/lib-win32-style/appearance/win2000/window/modern_frame.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "991cbad81b79c823ef13eb6367e749d58712fc401f093cc58e994a149e0ccf6a",
-      "disposition": "authored",
-      "review": "T28 S1 shared classic caption and UWP appearance model; T28 S1 shared classic caption and UWP appearance model",
-      "notice": "Project-authored C; no external implementation or artwork imported"
-    },
-    {
-      "path": "tests/lib-win32-style/appearance/win2000/window/modern_frame.c",
-      "source": null,
-      "source_blob": null,
-      "sha256": "460cd63c607ab8a4e7865b17612119ba3b3fb437e5ac58995b53487649e28afa",
-      "disposition": "authored",
-      "review": "T28 S1 shared classic caption and UWP appearance model; T28 S1 shared classic caption and UWP appearance model",
       "notice": "Project-authored C; no external implementation or artwork imported"
     },
     {
@@ -10766,48 +10397,30 @@
       "notice": "Project-authored C declarations and adapter; original artwork and associated notices retained."
     },
     {
-      "path": "src/lib-win32-style/application/adapters/uwp/client_frame.c",
+      "path": "src/lib-win32-style/application/adapters/win32/overlay_frame.c",
       "source": null,
       "source_blob": null,
-      "sha256": "eae81ab01432cc7d6463e2ed521510f6caba076bf6df5cc32bcd53fceab95ccd",
+      "sha256": "d5277eb5b2f0f34eaad3df3e7e460ffe085511d4bb44645f4567c7eb7a40b8d6",
       "disposition": "authored",
-      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.",
+      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.; T38 S1 retains the Win32 overlay provider",
       "notice": "Project-authored C code relocated from the original modern frame adapters; existing artwork and associated notices retained."
     },
     {
-      "path": "src/lib-win32-style/application/adapters/uwp/client_frame.h",
+      "path": "src/lib-win32-style/application/adapters/win32/overlay_frame.h",
       "source": null,
       "source_blob": null,
-      "sha256": "b49007e8c0a681444d3283d79271e2ec2655ac0fcba75dd67f9204fdaaa37259",
+      "sha256": "5490667db50814f3c5e296003fd0d292a6ef0048bc1d81116f4dc2026e1f620e",
       "disposition": "authored",
-      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.",
+      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.; T38 S1 retains the Win32 overlay provider",
       "notice": "Project-authored C code relocated from the original modern frame adapters; existing artwork and associated notices retained."
     },
     {
-      "path": "src/lib-win32-style/application/adapters/uwp/observed_frame.c",
+      "path": "src/lib-win32-style/appearance/msstyles/overlay_frame_style.h",
       "source": null,
       "source_blob": null,
-      "sha256": "d52ef7f0e852375d580d6e1c17a24bc59b413d05250e0b01981a99e201ed8eab",
+      "sha256": "018c004fe534e1f586c9d1b32fe656a588ae67f524cdf4e9e98860b2e7de17af",
       "disposition": "authored",
-      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.",
-      "notice": "Project-authored C code relocated from the original modern frame adapters; existing artwork and associated notices retained."
-    },
-    {
-      "path": "src/lib-win32-style/application/adapters/uwp/observed_frame.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "e3db9586522cb76ae0da9e80a2e4af30cc493433960fa9ec56736d7726cac002",
-      "disposition": "authored",
-      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.",
-      "notice": "Project-authored C code relocated from the original modern frame adapters; existing artwork and associated notices retained."
-    },
-    {
-      "path": "src/lib-win32-style/appearance/msstyles/modern_frame_style.h",
-      "source": null,
-      "source_blob": null,
-      "sha256": "2bf93a125c36a72f124605515473a2a55b8a511cac66b0b524febaaf497fdb2e",
-      "disposition": "authored",
-      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.",
+      "review": "T29 S23: separate the shared modern window adapter and parsed theme projection from the compatibility callers.; T38 S1 retains the Win32 overlay provider",
       "notice": "Project-authored C code relocated from the original modern frame adapters; existing artwork and associated notices retained."
     },
     {

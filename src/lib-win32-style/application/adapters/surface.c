@@ -2,7 +2,7 @@
 #include "frame.h"
 #include "lib-win32-style/application/window/frame.h"
 
-BOOL style_uwp_surface_refresh(style_uwp_frame *frame)
+BOOL style_overlay_surface_refresh(style_overlay_frame *frame)
 {
     if(frame->host.instance.detached || frame->updating)return !frame->host.instance.detached;
     if(!frame->host.surface)return TRUE;
@@ -17,14 +17,14 @@ BOOL style_uwp_surface_refresh(style_uwp_frame *frame)
         if(ok){
             ZeroMemory(frame->bitmap.pixels,(SIZE_T)size.cx*(SIZE_T)size.cy*4);
             frame->ops->paint(frame->context,frame->bitmap.dc);
-            ok=style_uwp_surface_present(frame->host.owner,frame->host.surface,&outer,&hole,&frame->bitmap,&frame->host.instance.detached);
+            ok=style_overlay_surface_present(frame->host.owner,frame->host.surface,&outer,&hole,&frame->bitmap,&frame->host.instance.detached);
         }
     }
     if(!ok && !frame->host.instance.detached)ShowWindow(frame->host.surface,SW_HIDE);
     frame->updating=FALSE;return ok && !frame->host.instance.detached;
 }
 
-LRESULT style_uwp_resize_margin_hit(LRESULT hit,POINT point,const RECT *outer,
+LRESULT style_overlay_resize_margin_hit(LRESULT hit,POINT point,const RECT *outer,
     const RECT *client,SIZE corner,BOOL sizeable)
 {
     if(hit!=HTBORDER || !outer || !client || !sizeable)return hit;
@@ -37,12 +37,9 @@ LRESULT style_uwp_resize_margin_hit(LRESULT hit,POINT point,const RECT *outer,
     return hit;
 }
 
-BOOL style_uwp_frame_bounds(HWND window,HWND title,RECT *outer,RECT *content,BOOL *zoomed)
+BOOL style_overlay_frame_bounds(HWND window,RECT *outer,RECT *content,BOOL *zoomed)
 {
-    RECT title_rect;
     if(!GetWindowRect(window,outer) || !GetClientRect(window,content))return FALSE;
-    if(title && (!IsWindow(title) || GetParent(title)!=window ||
-       !IsWindowVisible(title) || !GetWindowRect(title,&title_rect)))return FALSE;
     *zoomed=IsZoomed(window);
     if(*zoomed){
         RECT visible;
@@ -51,10 +48,6 @@ BOOL style_uwp_frame_bounds(HWND window,HWND title,RECT *outer,RECT *content,BOO
     }
     POINT origin={0,0};ClientToScreen(window,&origin);
     OffsetRect(content,origin.x-outer->left,origin.y-outer->top);
-    if(title){
-        if(title_rect.left<origin.x || title_rect.right!=outer->left+content->right || title_rect.bottom<=origin.y)return FALSE;
-        content->top=title_rect.bottom-outer->top;
-    }
     if(*zoomed){
         RECT bounds={0,0,outer->right-outer->left,outer->bottom-outer->top};
         if(!IntersectRect(content,content,&bounds))return FALSE;
@@ -62,7 +55,7 @@ BOOL style_uwp_frame_bounds(HWND window,HWND title,RECT *outer,RECT *content,BOO
     return TRUE;
 }
 
-BOOL style_uwp_surface_present(HWND owner,HWND surface,const RECT *outer,
+BOOL style_overlay_surface_present(HWND owner,HWND surface,const RECT *outer,
     const RECT *hole,style_bitmap *bitmap,const BOOL *detached)
 {
     SIZE size=bitmap->size;GdiFlush();

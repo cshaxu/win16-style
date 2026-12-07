@@ -1,24 +1,22 @@
 {
   "schema": 1,
-  "delivery": "M0 T37 S9 P1",
-  "stage": "Share synchronous file content comparison",
-  "version": "0.37.0.0",
-  "version_contract": "M0 T37",
+  "delivery": "M0 T38 S1 P1",
+  "stage": "Retire UWP and WinUI adapters",
+  "version": "0.38.0.0",
+  "version_contract": "M0 T38",
   "package_directory": "assets",
   "last_verified_remote_delivery": "M0 T37 S9 P1 4c885f93",
-  "source_snapshot_sha256": "9bf1bf694a7da0b639ef3ce472e641f52634a9f28d86bbbae5f3569e8a37fd2a",
+  "source_snapshot_sha256": "cfcf3661e1f82072f5bc305aaf708e561108ed0df05939e66411040ae8ab7416",
   "artifacts": {
     "run16s.exe": {
       "architecture": "x64",
-      "version": "M0 T37",
-      "sha256": "fb091848e805aa44a0addb24c6d4d387e4f38f0da5d497fa1e32ca591894a67e",
+      "version": "M0 T38",
+      "sha256": "eff81de2dd8f51aa76d96e904a44a92c1802a83c1ee2ff10654062267556af8e",
       "imports": [
         "advapi32.dll",
-        "dwmapi.dll",
         "kernel32.dll",
         "msvcrt.dll",
         "ole32.dll",
-        "oleaut32.dll",
         "shell32.dll",
         "user32.dll",
         "ntwshk64.dll"
@@ -26,8 +24,8 @@
     },
     "ntwshk32.dll": {
       "architecture": "x86",
-      "version": "M0 T37",
-      "sha256": "d1c0881260f11e4dc935447b1339446ac9b26690171169a58024c49fa33ce85f",
+      "version": "M0 T38",
+      "sha256": "3adbbef47574002cb3302977aaa2ccbd30116794ce45dc9e717cb2eeb781342d",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -55,8 +53,8 @@
     },
     "ntwshk64.dll": {
       "architecture": "x64",
-      "version": "M0 T37",
-      "sha256": "e8c4437fc4a855cd3942ac86b9f95cc48f9963ceb08c004d0dc03be384a11a73",
+      "version": "M0 T38",
+      "sha256": "45c02ee4ca8a0b88501b99def5a4298489b4d23e585e583c8d45f54f0533212f",
       "imports": [
         "ACTIVEDS.dll",
         "ADVAPI32.dll",
@@ -106,8 +104,12 @@
   "actual_package_test": {
     "status": "passed-focused",
     "coverage": "focused",
-    "passed": 11,
+    "passed": 15,
     "selected_cases": [
+      "ntw2ks-static-startup-x86",
+      "ntw2ks-static-startup-x64",
+      "ntw2ks-frame-aware-resize-x86",
+      "ntw2ks-frame-aware-resize-x64",
       "progress-sharing",
       "plan-selection",
       "abi-x86",
@@ -117,20 +119,22 @@
       "cli",
       "automatic",
       "propagation",
-      "image-access-32",
-      "image-access-64"
+      "neutral-menu-cancel-32",
+      "neutral-menu-cancel-64"
     ],
     "skipped": [],
     "supplemental_native": {
-      "process_global_module_cases": 2,
-      "calculator_identity_cases": 1
+      "win32_x86": 7,
+      "win32_x64": 7,
+      "deployed_composed_win32_cases": 2
     }
   },
-  "evidence": "../history/M0-T37-S9-file-contents.md",
+  "evidence": "../history/M0-T38-S1-win32-only.md",
   "build": {
-    "command": "tools/Build-Package.ps1 -Task 37 -RunName quality-s9 on scoped T37 snapshot",
+    "command": "tools/Build-Package.ps1 -Task 38 -RunName win32-only-abi on scoped T38 snapshot",
     "toolchain": "C17, MinGW GCC, Ninja, ccache",
-    "cache_hits": 1957,
-    "cache_misses": 171
+    "cache_hits": 2285,
+    "cache_misses": 48,
+    "post_build_package_gate_sha256": "4686ae72d3737777b1e0d5300cfe85ef099213c088b5c3bd855604a3174aac33"
   }
 }

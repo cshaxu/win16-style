@@ -1,10 +1,10 @@
-#ifndef STYLE_UWP_CLIENT_FRAME_H
-#define STYLE_UWP_CLIENT_FRAME_H
+#ifndef STYLE_OVERLAY_CLIENT_FRAME_H
+#define STYLE_OVERLAY_CLIENT_FRAME_H
 #include "lib-win32-style/application/adapters/frame.h"
 #include "lib-win32-style/application/window/client_frame_paint.h"
 #include "lib-win32-style/application/menu/menu_art.h"
 
-typedef struct style_uwp_client_theme {
+typedef struct style_overlay_client_theme {
     classic_button_group title_buttons;
     classic_caption_metrics caption_metrics;
     style_caption_presentation caption_presentation;
@@ -18,7 +18,7 @@ typedef struct style_uwp_client_theme {
     style_menu_art menu_art;
     classic_caption_art art;
     BOOL (*refresh_fonts)(HWND,style_font_pair *,const style_font_descriptor *,const style_font_descriptor *);
-} style_uwp_client_theme;
+} style_overlay_client_theme;
 
-BOOL style_uwp_client_frame_apply(HWND,HWND,const style_uwp_frame_action *,unsigned,const style_uwp_client_theme *);
+BOOL style_overlay_client_frame_apply(HWND,const style_overlay_client_theme *);
 #endif

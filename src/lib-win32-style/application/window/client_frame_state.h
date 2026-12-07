@@ -11,7 +11,6 @@
 #include "lib-win32-style/application/window/caption_button.h"
 #include "lib-win32-style/application/window/caption_slots.h"
 #include "lib-win32-style/application/menu/owner.h"
-#include "lib-win32-style/application/adapters/repaint.h"
 typedef struct style_client_frame {
     style_instance instance;
     style_window_palette palette;
@@ -31,9 +30,6 @@ typedef struct style_client_frame {
     style_menu_owner menu;
     style_native_frame native;
     style_caption_button button;
-    BOOL xaml_icon_update;
-    style_uwp_repaint xaml;
-    void (*xaml_activate)(HWND,void *,const RECT *,BOOL);
 } style_client_frame;
 
 style_client_frame *style_client_frame_state_create(void);

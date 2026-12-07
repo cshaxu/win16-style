@@ -1,6 +1,5 @@
 #include "manager.h"
 #include "trace.h"
-#include "lib-win32-style/application/adapters/uwp/target.h"
 #ifdef STYLE_GLOBAL_MANAGER_TEST
 #include <stdio.h>
 static DWORD test_pid,test_second_pid;
@@ -31,7 +30,6 @@ struct style_global_manager {
     win32_process_global_engine engine;
     WCHAR *dll_path;WORD machine;DWORD owner_thread;
     win32_process_global_monitor *process_monitor;
-    style_uwp_global *uwp;
 };
 
 static void report(style_global_manager *m,style_global_report detail)
@@ -62,11 +60,8 @@ static void discovered(HWND window,DWORD pid,DWORD thread_id,void *context)
     style_global_manager *m=(style_global_manager *)context;
     if(m->session->phase!=STYLE_GLOBAL_ACTIVE || pid==m->session->owner_pid || pid==m->session->host_pid)return;
 #ifdef STYLE_GLOBAL_MANAGER_TEST
-    if(test_pid&&!test_allowed(pid)){style_uwp_target target;
-        if(!window||!style_uwp_target_window(window,&target))return;
-        if(!test_allowed(target.pid)){printf("UWP_TEST_FILTER skipped_pid=%lu allowed=%lu\n",target.pid,test_pid);return;}}
+    if(test_pid&&!test_allowed(pid))return;
 #endif
-    if(window&&style_uwp_global_observe(m->uwp,window))return;
     win32_process_global_engine_submit(&m->engine,pid,thread_id,window);
 }
 /* Snapshot and per-process scan order live in the public component; identity,
@@ -185,11 +180,7 @@ DWORD style_global_manager_refresh(style_global_manager *m)
 DWORD style_global_manager_wait_idle(style_global_manager *m,DWORD timeout)
 {
     if(!m || m->owner_thread!=GetCurrentThreadId())return ERROR_INVALID_PARAMETER;
-    ULONGLONG deadline=GetTickCount64()+timeout;
-    DWORD error=win32_process_global_engine_wait_idle(&m->engine,timeout);
-    if(error)return error;
-    ULONGLONG now=GetTickCount64();
-    return style_uwp_global_wait_idle(m->uwp,now<deadline?(DWORD)(deadline-now):0);
+    return win32_process_global_engine_wait_idle(&m->engine,timeout);
 }
 BOOL style_global_manager_tracks(style_global_manager *m,DWORD pid,DWORD thread_id)
 {
@@ -203,7 +194,6 @@ void style_global_manager_stats_read(style_global_manager *m,style_global_manage
     if(!m)return;
     win32_process_global_engine_stats stats;win32_process_global_engine_stats_read(&m->engine,&stats);
     s->queued=stats.queued;s->active=stats.active;s->failed=stats.failed;s->overflow=stats.overflow;
-    style_uwp_global_stats_read(m->uwp,&s->queued,&s->active,&s->failed);
 }
 static DWORD close_target(win32_process_global_target *target,void *context,ULONGLONG deadline)
 {
@@ -231,7 +221,6 @@ DWORD style_global_manager_stop(style_global_manager *m,DWORD timeout)
     if(m->discover.hook){DWORD error=win32_process_global_window_stop(&m->discover);if(error){report(m,(style_global_report){.kind=STYLE_GLOBAL_DISCOVERY_STOP,.error=error});return error;}}
     DWORD close_error=win32_process_global_engine_stop(&m->engine,timeout,close_target,m);
     if(close_error){report(m,(style_global_report){.kind=STYLE_GLOBAL_TARGETS_STOP,.error=close_error});return close_error;}
-    if(m->uwp){close_error=style_uwp_global_stop(m->uwp,timeout);if(close_error){report(m,(style_global_report){.kind=STYLE_GLOBAL_UWP_STOP,.error=close_error});return close_error;}m->uwp=NULL;}
     if(m->session)UnmapViewOfFile(m->session);
     if(m->mapping)CloseHandle(m->mapping);
     if(m->stop)CloseHandle(m->stop);
@@ -299,11 +288,6 @@ DWORD style_global_manager_start(const style_global_manager_config *config,const
     error=win32_process_global_engine_start(&m->engine,desktop,m->quit,m->stop,m->work,m->changed,
         MANAGER_WORKERS,sizeof(manager_entry),&ops,m,3000);
     if(error)goto fail;
-    style_uwp_global_services uwp_services;
-    if(config->uwp_services && config->uwp_services(m->session->style,m->session->cookie,machine,&uwp_services,config->context)){
-        error=style_uwp_global_start(&m->policy,m->dll_path,desktop,m->quit,m->stop,&uwp_services,&m->uwp);
-        if(error)goto fail;
-    }
     error=win32_process_global_window_start_ex(&m->discover,discovered,m,
         machine==IMAGE_FILE_MACHINE_AMD64?WIN32_PROCESS_GLOBAL_WINDOW_UNCLOAKED:0);if(error)goto fail;
     /* The optional system process trace requires elevation. Retain normal

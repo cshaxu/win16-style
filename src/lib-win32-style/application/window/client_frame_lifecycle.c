@@ -97,7 +97,6 @@ BOOL style_client_frame_remove(HWND w,const style_client_frame_lifecycle_service
     style_instance_retain(&s->instance);
     if(!style_instance_detach(&s->instance)){style_instance_release(&s->instance);return FALSE;}
     if(s->native.resize_theme)s->native.resize_theme->resume(w,&s->native);
-    if(!menu_only)style_uwp_repaint_cancel(&s->xaml);
     if(!menu_only)v->control_remove(w,s);
     style_menu_owner_stop(&s->menu);
     if(!menu_only){
@@ -118,7 +117,6 @@ BOOL style_client_frame_terminal(HWND w,const style_client_frame_lifecycle_servi
     if(!style_instance_detach(&s->instance)){
         style_instance_release(&s->instance);SetLastError(ERROR_INVALID_STATE);return FALSE;
     }
-    style_uwp_repaint_cancel(&s->xaml);
     style_menu_owner_stop(&s->menu);
     style_instance_release(&s->instance);
     return TRUE;

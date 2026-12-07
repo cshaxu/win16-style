@@ -100,7 +100,7 @@ T29 将两个年代已交付的可用主题数据迁入两对外部文件，双�
   两年代呈现按源文件链接进同一个 DLL 目标，并输出两个位宽。
   [样式切换](../../src/ntw16s-dll/global/window.c)在中性分支直接调用两种呈现，
   [会话绑定](../../src/ntw16s-dll/global/session.c)使用中性模块名。
-  [直接 UWP](../../src/ntw16s-dll/uwp/hook.c)从包内描述取主题，按已限定
+  [直接 UWP](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/ntw16s-dll/uwp/hook.c)从包内描述取主题，按已限定
   的宿主范围走同一模型。[主题装载](../../src/lib-win32-style/appearance/msstyles/classic_theme.c)
   解析两组外部文件并约束引用位置。默认绘制常量继续供既有回退使用，旧测试
   装配仍可读取其嵌入资源。源代码中的旧模块名只用于非中性兼容

@@ -61,10 +61,10 @@
 | 40 | 外观 | 打印扩展 General 页的历史内容布局 | — | E | Win2000 的紧凑／标准／大模板为独立模板数据 | [1](../../src/lib-win32-style/application/dialog/print_extended.c) [2](../../src/lib-win32-style/application/dialog/print_general.c) |
 | 41 | 外观 | 色板和查找框的历史展开、压缩几何参数 | E | E | 资源角色与逻辑尺寸可入扩展，实际重排另计 | [1](../../src/ntw16s-dll/injection/window_titles.c) [2](../../src/ntw2ks-dll/controls.c) |
 | 42 | 外观 | 消息框中历史图标、按钮边距与字体样式 | S | S | 映射标题/边距与标准 BUTTON 属性，图标按原有来源借用 | [1](../history/M0-T20-closure-audit.md) [2](../history/M0-T28-S3-common-dialogs.md) |
-| 43 | 外观 | 现代宿主与普通外框最终同像素的完整覆盖 | ? | ? | T28 合成对照是有限宿主和 DPI，尚无主题数据候选 | [1](../../src/lib-win32-style/appearance/win3x/window/modern_frame.c) [2](../../src/lib-win32-style/appearance/win2000/window/modern_frame.c) |
+| 43 | 外观 | 现代宿主与普通外框最终同像素的完整覆盖 | ? | ? | T28 合成对照是有限宿主和 DPI，尚无主题数据候选 | [1](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/appearance/win3x/window/modern_frame.c) [2](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/appearance/win2000/window/modern_frame.c) |
 | 44 | 行为 | 原主题观察、抑制与还原事务 | R | R | 状态及句柄生命周期 | [1](../../src/lib-win32-style/application/lifecycle/theme_track.c) [2](../../src/lib-win32-style/application/window/frame.h) |
 | 45 | 行为 | 窗口尺寸求解、非客户区和命中测试 | R | R | 使用已解析数据与实际客户区、窗口状态 | [1](../../src/lib-win32-style/application/window/client_frame_layout.c) [2](../../src/lib-win32-style/application/window/observed_frame.c) |
-| 46 | 行为 | UWP/WinUI 宿主坐标、重绘及合成提交 | R | R | 由宿主适配器执行 | [1](../../src/lib-win32-style/appearance/win3x/window/modern_frame.c) [2](../../src/lib-win32-style/appearance/win2000/window/modern_frame.c) |
+| 46 | 行为 | UWP/WinUI 宿主坐标、重绘及合成提交 | R | R | 由宿主适配器执行 | [1](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/appearance/win3x/window/modern_frame.c) [2](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/lib-win32-style/appearance/win2000/window/modern_frame.c) |
 | 47 | 行为 | 菜单焦点、跟踪、键盘、取消及 owner 通知 | R | R | 状态机与 HWND 消息 | [1](../../src/lib-win32-style/application/menu/row_paint.c) [2](../../src/lib-win32-style/application/menu/bar_controller.c) |
 | 48 | 行为 | 控件真实状态、应用返回值及回调所有权 | R | R | 原生处理、子窗和重入 | [1](../../src/lib-win32-style/application/control/outline_dispatch.c) [2](../../src/lib-win32-style/application/control/observed/control.c) |
 | 49 | 行为 | 滚动范围计算、捕获、拖拽与通知 | R | R | 交互算法和消息 | [1](../../src/lib-win32-style/application/control/scroll_outline.c) [2](../../src/lib-win32-style/application/control/native_scroll.c) |
@@ -113,7 +113,7 @@ Win16 和 Win2000 的标题色及激活状态、标准按钮状态和滚动条�
 
 ## DLL 退场与发布门槛
 
-生产读审计覆盖 [CLI](../../src/run16s-exe/main.c)、[全局风格装配](../../src/run16s-exe/global.c)、[UWP](../../src/run16s-exe/uwp.c)、[WinUI/运行中窗口](../../src/run16s-exe/window_target.c)、[窗口分派](../../src/ntw16s-dll/global/window.c)、[CMake 消费者](../../CMakeLists.txt)和[当前包契约](../etc/product-contract.json)。Win16 每个位宽有 39 个导出序号，Win2000 每个位宽有 5 个，其中各有一个序号入口。后续逐一核对是否有生产消费者以及是否需要兼容转接，不能凭合计删导出。对话框、状态恢复、宿主输入和接入的可执行部分进入共享代码与中性运行时。
+生产读审计覆盖 [CLI](../../src/run16s-exe/main.c)、[全局风格装配](../../src/run16s-exe/global.c)、[UWP](https://github.com/cshaxu/win16-style/blob/3231f2d99a85880dd3bb998c8be0c2a52e42d952/src/run16s-exe/uwp.c)、[WinUI/运行中窗口](../../src/run16s-exe/window_target.c)、[窗口分派](../../src/ntw16s-dll/global/window.c)、[CMake 消费者](../../CMakeLists.txt)和[当前包契约](../etc/product-contract.json)。Win16 每个位宽有 39 个导出序号，Win2000 每个位宽有 5 个，其中各有一个序号入口。后续逐一核对是否有生产消费者以及是否需要兼容转接，不能凭合计删导出。对话框、状态恢复、宿主输入和接入的可执行部分进入共享代码与中性运行时。
 
 优先制作独立的中性双位宽运行时候选。两份主题文件替代旧年代二进制的外观角色，保持独立基础运行时的方案共八件。把样式代码移入基础运行时可变成六件，进入实施前对比其基础路径 GUI 直接依赖、包字节数、导出消费者、无样式启动以及恢复回归。P45 八件作为回滚基线。先在独立候选目录完成 Win32/UWP/WinUI、对话框、两宽和三种接入方式的原功能回归，再在完全缺少旧 DLL 的候选目录复测。在更新正式包契约前保留 P45 八件摘要，候选回归失败使用现有整包恢复。切换只以完整同快照包进行。
 

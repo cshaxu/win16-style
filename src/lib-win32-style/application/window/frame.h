@@ -117,46 +117,6 @@ static inline void style_invalidate_native_menu_overlap(HWND window)
     RedrawWindow(window,&overlap,NULL,RDW_INVALIDATE|RDW_ERASE|RDW_ALLCHILDREN);
 }
 
-static inline BOOL style_frame_xaml_bridge(HWND w,BOOL visible_only)
-{
-    static const WCHAR *const classes[]={L"Windows.UI.Composition.DesktopWindowContentBridge",L"Microsoft.UI.Content.DesktopChildSiteBridge"};
-    for(unsigned i=0;i<sizeof(classes)/sizeof(classes[0]);++i){
-        HWND child=NULL;
-        while((child=FindWindowExW(w,child,classes[i],NULL))!=NULL)
-            if(!visible_only || IsWindowVisible(child))return TRUE;
-    }
-    return FALSE;
-}
-
-/* Let XAML process WM_GETICON/WM_SETICON without a native caption redraw.
- * The caller retains its state during synchronous window-message reentry. */
-static inline BOOL style_frame_xaml_icon(HWND w,UINT message,WPARAM wp,LPARAM lp,
-    BOOL *updating,const BOOL *detached,LRESULT *result)
-{
-    LONG_PTR style=GetWindowLongPtrW(w,GWL_STYLE);
-    if(*updating || (style&WS_CHILD) || !(style&WS_DLGFRAME) || !style_frame_xaml_bridge(w,FALSE))return FALSE;
-    *updating=TRUE;SetLastError(0);
-    LONG_PTR old=SetWindowLongPtrW(w,GWL_STYLE,style&~WS_DLGFRAME);
-    if(old || !GetLastError()){
-        if(*detached || !IsWindow(w)){
-            if(IsWindow(w)){
-                SetWindowLongPtrW(w,GWL_STYLE,GetWindowLongPtrW(w,GWL_STYLE)|WS_DLGFRAME);
-                *result=DefSubclassProc(w,message,wp,lp);
-            }
-            *updating=FALSE;return TRUE;
-        }
-        *result=DefSubclassProc(w,message,wp,lp);DWORD error=GetLastError();
-        if(IsWindow(w)){
-            LONG_PTR current=GetWindowLongPtrW(w,GWL_STYLE);
-            SetWindowLongPtrW(w,GWL_STYLE,current|WS_DLGFRAME);
-            if(!*detached)SetWindowPos(w,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|
-                SWP_NOZORDER|SWP_NOACTIVATE|SWP_FRAMECHANGED);
-        }
-        *updating=FALSE;SetLastError(error);return TRUE;
-    }
-    *updating=FALSE;return FALSE;
-}
-
 /* Only replace the output on a successful intersection. Callers decide
  * whether failure means native geometry or an unsupported surface. */
 static inline BOOL style_frame_work_area(HWND window,const RECT *outer,RECT *visible)
@@ -165,18 +125,6 @@ static inline BOOL style_frame_work_area(HWND window,const RECT *outer,RECT *vis
     if(!GetMonitorInfoW(MonitorFromWindow(window,MONITOR_DEFAULTTONEAREST),&monitor) ||
        !IntersectRect(&intersection,outer,&monitor.rcWork))return FALSE;
     *visible=intersection;return TRUE;
-}
-
-/* A composed window near the work-area edge can lose its native title if
- * preserving client coordinates would move the outer frame off-screen. */
-static inline BOOL style_frame_keep_outer(HWND window,const RECT *wanted,const RECT *client)
-{
-    RECT outer;MONITORINFO monitor={.cbSize=sizeof(monitor)};
-    if(!wanted || !client || (GetWindowLongPtrW(window,GWL_STYLE)&WS_CHILD) ||
-       !style_frame_xaml_bridge(window,FALSE) || !GetWindowRect(window,&outer) ||
-       !GetMonitorInfoW(MonitorFromRect(&outer,MONITOR_DEFAULTTONEAREST),&monitor))return FALSE;
-    return (outer.top>=monitor.rcWork.top && wanted->top-client->top<monitor.rcWork.top) ||
-           (outer.left>=monitor.rcWork.left && wanted->left-client->left<monitor.rcWork.left);
 }
 
 static inline void style_frame_changed(HWND window)

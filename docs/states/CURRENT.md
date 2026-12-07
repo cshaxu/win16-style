@@ -220,10 +220,31 @@ M0 T37 S9 已收口。模块及 Calculator 共用文件内容比较，调用方�
 
 M0 T37 质量修复已逐项复核。结构调整、重复消除、短路证据和保留契约见 [T37 终审](../history/M0-T37-final-quality-audit.md)。
 
+## M0 T38 S1 Packet
+
+| Field | Required record |
+| --- | --- |
+| Identifier Mode | New |
+| Admission And Approval | 用户明确将产品收敛为 Win32，授权新 T 并删除 UWP/WinUI 实现及测试。 |
+| Objective | 从生产、构建、测试和现行说明清除 UWP/WinUI 专用接管。 |
+| Non-goals | 保持 Win32 通用机制、主题资源和七件包契约；不增加测试或门禁检测已退役框架。 |
+| Reference Baseline | T37 S9 收口提交 3231f2d9，产品现状为双宽中性运行时。 |
+| Candidate Proposal | [Win32 范围整理](../proposals/win32-only.md)。 |
+| Files And ABI Surface | 启动器、共享 DLL、样式库接入及应用、兼容构建、CMake 和包测试；核对专用导出及历史序号，保留现有 Win32 导出序号。 |
+| Applicable Rules | C17 和双位宽 MinGW GCC、Ninja、ccache；保留原资源和来源说明。 |
+| Verification | 复核剩余生产调用、双位宽构建、现有 Win32 ABI 与启动、菜单、窗口、控件、对话框和适用全局回归。 |
+| Expected Markers | 双位宽构建与既有 Win32 用例通过；两处发布和远端七件摘要与验证包一致。 |
+| Asset Needs | 既有七件正式文件及原主题资源。 |
+| Reporting Requirements | 记录删除范围、共用 Win32 机制、适用 ABI 变化与实际测试结果。 |
+| Stop Conditions | 发现删除波及 Win32 时回溯真实调用者，保留共用机制后继续。 |
+| Exit Criteria | 完成清理和现行文档、先发布后回归、提交推送及实际远端复核。 |
+| Original Owner Request | 只针对 Win32；去掉 UWP/WinUI 接管，同时清除全部相关测试，无新增排除测试和门禁。 |
+| Similar-Issue Sweep | 从启动、全局、导出、适配器、测试注册和发行说明逐条反查消费者。 |
+
 ## Identifier State
 
 - Milestone: M0 (fixed)
-- Last allocated T: 37
+- Last allocated T: 38
 - Last allocated Td S: 21
 - Last allocated T18 S: 64
 - Last allocated T19 S: 3
@@ -243,7 +264,8 @@ M0 T37 质量修复已逐项复核。结构调整、重复消除、短路证据�
 - Last allocated T35 S: 1
 - Last allocated T36 S: 5
 - Last allocated T37 S: 9
-- Open task: 当前无活动任务包。M0 T37 质量修复完成。
+- Last allocated T38 S: 1
+- Open task: M0 T38 S1，双宽、两处发布及 Win32 回归通过，待远端复核。见 [S1 交付](../history/M0-T38-S1-win32-only.md)。
 
 ## Technical Baseline
 
@@ -252,7 +274,7 @@ M0 T37 质量修复已逐项复核。结构调整、重复消除、短路证据�
 - 托盘菜单名称来自已验证的主题描述，显示目录以区分同名主题。
 - CLASSIC_STYLE 1.8 进一步声明标题、按钮、边框绘制及几何。外观与文件、目录、打印策略沿用记录 9 的契约。
 - 样式统一src/lib-win32-style的access/application/appearance；通用无样式Windows能力在src/lib-win32。当前结构和接口见[ARCHITECTURE](../design/ARCHITECTURE.md)及[CODING](../design/CODING.md)。
-- 三接入、共同生命周期/窗口/菜单/控件协议/对话框/现代宿主/图形根已有真实消费者；正式 EXE 和 DLL 消费主题定义的度量、绘制策略、字体、资源和对话框路由。产品保留 CLI／托盘业务、目标／会话选择、原 API trampoline、兼容 ABI 和装配。Win2000控件、其他框架与Luna/Aero不因公共根存在即得到完整支持。
+- 三接入、共同生命周期/窗口/菜单/控件协议/对话框/Win32 合成外框/图形根已有真实消费者；正式 EXE 和 DLL 消费主题定义的度量、绘制策略、字体、资源和对话框路由。产品保留 CLI／托盘业务、目标／会话选择、原 API trampoline、兼容 ABI 和装配。Win2000控件、其他框架与Luna/Aero不因公共根存在即得到完整支持。
 - 来源1192回执、五原资源、包内原始栅格表和ABI/PE门禁通过；发布基线两宽各25公共样式归档与4进程归档无产品/年代反向依赖。所有当前构建/运行/测试不依赖或修改兄弟仓库。
 - propagation停用、窗口恢复、thread hook解除与物理DLL/late patch卸载分别报告；原有进程存活期固定/保留能力不改称安全卸载。
 - 禁止computer-use、创建或切换私有桌面；只用自有有界当前桌面探针。用户已永久授权非computer-use验证及按身份处理正式文件实际占用者；不重复请求同一授权，不改系统安全设置。

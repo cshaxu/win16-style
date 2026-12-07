@@ -331,7 +331,7 @@ int main(void)
        !style_frame_set_cursor(window,(WPARAM)window,MAKELPARAM(HTLEFT,0))){DestroyWindow(window);return 17;}
     UINT bar_dpi=96;HFONT bar_font=(HFONT)GetStockObject(SYSTEM_FONT);
     BOOL frame_detached=TRUE;style_native_frame native={.pending=TRUE,.saved=TRUE,.policy=DWMNCRP_ENABLED};
-    style_native_frame_activate(window,&native,&frame_detached,NULL,FALSE,test_frame_policy);
+    style_native_frame_activate(window,&frame_detached,NULL,FALSE,test_frame_policy);
     if(frame_policy_calls!=1 || frame_policy_value!=DWMNCRP_DISABLED){DestroyWindow(window);return 31;}
     style_native_frame_restore_policy(window,&native,test_frame_policy);
     if(frame_policy_calls!=1){DestroyWindow(window);return 32;}

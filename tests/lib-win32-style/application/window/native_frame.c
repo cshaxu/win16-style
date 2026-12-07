@@ -62,20 +62,15 @@ int main(void)
     before=get_calls;style_native_frame_capture(&state,child,get,TRUE);
     if(state.saved || get_calls!=before){result=10;goto done;}
     before=set_calls;detached=TRUE;
-    style_native_frame_activate(child,&state,&detached,NULL,FALSE,set);
+    style_native_frame_activate(child,&detached,NULL,FALSE,set);
     if(set_calls!=before){result=11;goto done;}
-    style_native_frame_activate(window,&state,&detached,NULL,FALSE,set);
+    style_native_frame_activate(window,&detached,NULL,FALSE,set);
     if(set_calls!=before+1 || policy!=DWMNCRP_DISABLED){result=12;goto done;}
     state.pending=TRUE;before=changed;
     style_native_frame_restore_geometry(window,&state,NULL,FALSE);
     if(changed!=before){result=13;goto done;}
-    state.pending=FALSE;state.keep_outer=TRUE;
-    RECT outer,after;GetWindowRect(window,&outer);
-    style_native_frame_restore_geometry(window,&state,NULL,TRUE);
-    GetWindowRect(window,&after);
-    if(!EqualRect(&outer,&after) || changed==before || !discarded_frame_pixels){result=14;goto done;}
+    state.pending=FALSE;
     MSG message;
-    if(!PeekMessageW(&message,window,WM_DWMCOMPOSITIONCHANGED,WM_DWMCOMPOSITIONCHANGED,PM_REMOVE)){result=19;goto done;}
     queued_state=&state;
     UINT refresh=RegisterWindowMessageW(L"NativeFrameStateTest.Refresh");
     if(!refresh){result=16;goto done;}

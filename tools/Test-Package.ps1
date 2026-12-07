@@ -142,8 +142,6 @@ try{
         (Case 'ntw2ks-control-launch-x64' $run @('Win2K',(Join-Path $x64 'ntw2ks-control-target.exe'),'--disabled') @('NTW2KS CONTROL theme=disabled') 20),
         (Case 'ntw2ks-frame-x86' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x86 'ntw2ks-frame-target.exe')) @('WIN2K FRAME bits=32 attached=1','DIALOG_DRIVER exit=0') 20),
         (Case 'ntw2ks-frame-x64' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x64 'ntw2ks-frame-target.exe')) @('WIN2K FRAME bits=64 attached=1','DIALOG_DRIVER exit=0') 20),
-        (Case 'ntw2ks-composed-caption-x86' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x86 'ntw2ks-frame-target.exe'),'--composed-caption') @('COMPOSED CAPTION bits=32 created=1 moved=1 hit=1 hidden=1 resumed=1 removed=1','DIALOG_DRIVER exit=0') 20),
-        (Case 'ntw2ks-composed-caption-x64' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x64 'ntw2ks-frame-target.exe'),'--composed-caption') @('COMPOSED CAPTION bits=64 created=1 moved=1 hit=1 hidden=1 resumed=1 removed=1','DIALOG_DRIVER exit=0') 20),
         (Case 'ntw2ks-startup-size-x86' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x86 'ntw2ks-frame-target.exe'),'--startup-size') @('WIN2K STARTUP SIZE bits=32 early=0 late=1','DIALOG_DRIVER exit=0') 20),
         (Case 'ntw2ks-startup-size-x64' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x64 'ntw2ks-frame-target.exe'),'--startup-size') @('WIN2K STARTUP SIZE bits=64 early=0 late=1','DIALOG_DRIVER exit=0') 20),
         (Case 'ntw2ks-style-transition-x86' $dialogDriver @('--direct',$run,'Win2K',(Join-Path $x86 'ntw2ks-frame-target.exe'),'--style-transition') @('WIN2K STYLE TRANSITION bits=32 initial=1 changed=1 client_hit=1 reset=1 restored=1','DIALOG_DRIVER exit=0') 20),
@@ -419,7 +417,6 @@ try{
             }
     }
     $owned=Join-Path $scratch 'owned-neutral'
-    $uwpIdentity=Join-Path $scratch 'uwp-theme-identity'
     $cases+=Pair { param($bits,$tree,$dll)
         $shared=if($bits -eq 32){$shared32}else{$shared64}
         foreach($provider in @(@('Win16','full',0),@('Win2K','nonclient',1))){
@@ -432,13 +429,6 @@ try{
         Case "neutral-window-directory-$bits" (Join-Path $tree 'core-window-thread.exe') @(
             $shared,'--switch','Win16','Win2K','Missing Fixture Theme') @(
             'WINDOW THREAD DIRECTORY PASS numeric_rejected=1 switched_both_ways=1 missing_keeps_current=1 restored=1') 20
-        Case "neutral-uwp-frame-$bits" (Join-Path $tree 'core-win2k-uwp-frame.exe') @($shared) @(
-            'UWP PRODUCT MODE PASS','WIN2K UWP FRAME PASS') 20
-        $fixture=Join-Path $uwpIdentity $bits
-        Case "neutral-uwp-theme-id-$bits" (Join-Path $tree 'core-win2k-uwp-frame.exe') @(
-            (Join-Path $fixture "ntwshk$bits.dll"),(Join-Path $fixture 'Win16/Win16.theme'),
-            (Join-Path $fixture 'Win2K/Win2K.theme')) @(
-            'UWP THEME ID PASS','UWP MISSING THEME PASS','WIN2K UWP FRAME PASS') 20
         Case "neutral-menu-cancel-$bits" $dialogDriver @('--direct',$run,'Win16',
             (Join-Path $tree 'core-menu-cancel.exe'),'--private-worker',$shared) @(
             'MENU CANCEL PASS 15 scenarios','MENU FRAME INACTIVE dpi=96 pixel=ffffff',
@@ -1127,24 +1117,13 @@ try{
     # Dialog tests that do not compare actual screen pixels run on a private
     # desktop, so they cannot consume the user's physical keyboard input.
     foreach($case in $cases){
-        if($case.command -eq $dialogDriver -and $case.name -notmatch '^ntw2ks-(?:(?:frame|composed-caption)-x(?:86|64)$|com-explorer-)' -and $case.name -ne 'desktop-cleanup' -and $case.name -notmatch '^(scroll-|font-layout-|neutral-(provider-exports|menu-cancel|default-button)-)' -and $case.name -notmatch '^dialog-folder-x(86|64)-controls$' -and $case.arguments[0] -ne '--low-private'){
+        if($case.command -eq $dialogDriver -and $case.name -notmatch '^ntw2ks-(?:frame-x(?:86|64)$|com-explorer-)' -and $case.name -ne 'desktop-cleanup' -and $case.name -notmatch '^(scroll-|font-layout-|neutral-(provider-exports|menu-cancel|default-button)-)' -and $case.name -notmatch '^dialog-folder-x(86|64)-controls$' -and $case.arguments[0] -ne '--low-private'){
             $case.arguments=@('--private')+@($case.arguments)
         }
     }
     $plan=if($focusSpecified){Select-PackageCases -Cases $cases -Focus $Focus}else{Select-PackageCases -Cases $cases}
     if($FullIntegration){$plan.coverage='full-integration'}
     $cases=@($plan.cases)
-    foreach($bits in 32,64){
-        if(!($cases | Where-Object name -eq "neutral-uwp-theme-id-$bits")){continue}
-        $fixture=Join-Path $uwpIdentity $bits
-        New-Item -ItemType Directory -Path $fixture | Out-Null
-        Copy-Item -LiteralPath (Join-Path $Package "ntwshk$bits.dll") -Destination $fixture
-        foreach($name in $contract.themes){
-            $target=Join-Path $fixture $name
-            New-Item -ItemType Directory -Force -Path (Split-Path $target -Parent) | Out-Null
-            Copy-Item -LiteralPath (Join-Path $Package $name) -Destination $target
-        }
-    }
     if(@($cases | Where-Object name -Like 'neutral-global-switch-*').Count){
         New-Item -ItemType Directory -Path $owned | Out-Null
         Copy-Item -LiteralPath (Join-Path $x64 'global-hook-owner.exe') -Destination (Join-Path $owned 'run16s.exe')
