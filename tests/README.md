@@ -1,6 +1,6 @@
 # Product verification
 
-当前构建使用独立 x86/x64 MinGW-w64 GCC、Ninja、ccache、CMake、Node.js 20+、Python 和 PowerShell 7。
+当前构建使用独立 x86/x64 MinGW-w64 GCC、Ninja、ccache、CMake 和 Node.js 20+。
 不需要C++、MSVC、来源仓库、NTVDM或系统样式DLL安装。配置与独立包步骤见
 [构建说明](../docs/etc/operations/BUILD.md)；当前验证状态见
 [CURRENT](../docs/states/CURRENT.md)，不能以注册数量或旧测试结果声称通过。
@@ -46,7 +46,7 @@ GDI/USER检查同时断言已知窗口、最后字体lease和同负载预热后�
 
 必需自包含回归为 `propagate/cmd-nested`，四边32->32、32->64、64->32、64->64；
 32->64使用Sysnative进入真正System32 cmd。CTest从双宽构建输出复制校验三文件
-到自有scratch包；实际包测试 `tools/Test-Package.ps1` 直接使用同批candidate。
+到自有scratch包；实际包测试 `tools/test_package.js` 直接使用同批candidate。
 `launch/staging`另在双宽覆盖可读外部导入表/真实初始化窗口、NOACCESS、1024条
 未终止表及RVA末端越界，不需要Detours、run16、NTVDM或兄弟仓库。
 

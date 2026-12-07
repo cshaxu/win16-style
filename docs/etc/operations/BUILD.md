@@ -1,7 +1,7 @@
 # Build and candidate package
 
 在x64 Windows准备独立x86/x64 MinGW-w64 GCC、匹配windres/dlltool/as、ccache、
-CMake 3.25+、Ninja、Node.js 20+ 和 PowerShell 7。产品及原生测试使用 C17，无需 C++ 或
+CMake 3.25+、Ninja 和 Node.js 20+。产品及原生测试使用 C17，无需 C++ 或
 MSVC。MSYS2可提供构建工具；选用目标为i686-w64-mingw32 / x86_64-w64-mingw32的
 原生编译器，不能选会引入msys-2.0.dll的MSYS gcc。源码不需要ntvdm64、softpc、Git、驻留服务或系统DLL安装。
 工具自动从PATH、ccache邻接目录及常用MSYS2目录寻找两个编译器；可用
@@ -12,7 +12,7 @@ libgcc_s、libwinpthread、libstdc++或MSYS运行库DLL。
 从仓库根运行：
 
 ```powershell
-pwsh -NoProfile -File tools/Build-Package.ps1 -RunName candidate-new
+node tools/build_package.js --run-name candidate-new
 ```
 
 命令返回隐藏worker PID、最终result.json和候选路径。须读取最终结果和worker日志，
@@ -42,7 +42,7 @@ T6 S1曾从干净复制树通过双宽全构建及同包测试；当前发布状
 ```powershell
 .\run16s.exe Win16 notepad.exe
 .\run16s.exe Win2K notepad.exe
-.\run16s.exe --global
+.\run16s.exe
 ```
 
 程序参数原样转交目标。Console 目标返回其实际退出码，GUI 目标在恢复后返回 0。
@@ -63,10 +63,10 @@ RCDATA 3为四产物的项目LICENSE，RCDATA 4为两个DLL的完整MinHook/HDE 
 干净构建成功后先发布同批包至 assets 根目录和 `O:/winnt`：
 
 ```powershell
-pwsh -NoProfile -File tools/Publish-Package.ps1 -Package build/t9-package/candidate-new/candidate -BuildResult build/t9-package/candidate-new/result.json -RunName publish-new
+node tools/publish_package.js --package build/t9-package/candidate-new/candidate --build-result build/t9-package/candidate-new/result.json --run-name publish-new
 ```
 
-`-ValidateOnly`检查干净构建、包身份与目标路径，不写入；正式发布保存两处旧文件和
+`--validate-only`只检查干净构建、包身份与目标路径。正式发布保存两处旧文件和
 摘要，失败记录为 incomplete。发布后从 `O:/winnt` 直接运行相关探针，并核对两处发布
 文件与包的摘要；下面的同包回归随后执行，失败不能标为通过或收口。
 
@@ -74,18 +74,22 @@ pwsh -NoProfile -File tools/Publish-Package.ps1 -Package build/t9-package/candid
 全部标准包用例，包括真实交互式cmd、等待契约、双宽菜单取消和字体布局：
 
 ```powershell
-pwsh -NoProfile -File tools/Test-Package.ps1 -RunName package-test-new -Package build/t9-package/candidate-new/candidate -BuildRoot build/t9-package/candidate-new/clean-source/build/.ninja -SourceRoot build/t9-package/candidate-new/clean-source
+node tools/test_package.js --run-name package-test-new --package build/t9-package/candidate-new/candidate --build-root build/t9-package/candidate-new/clean-source/build/.ninja --source-root build/t9-package/candidate-new/clean-source
 ```
 
-传入`-FullIntegration`另外执行64字段对照、回滚、八对话框及六消息框；它仍不替代
-完整core矩阵或物理验收。工具记录每例参数/退出码/必要标记和四文件前后哈希，
-隐藏worker总预算1800秒，单例120/320/520秒。测试后确认发布文件与测试包摘要一致。
+传入 `--full-integration` 另外执行字体压力、64 字段对照、回滚、八对话框及六消息框。
+工具记录每例参数、退出码、必要标记和七件文件的前后哈希。后台进程总预算 1800 秒，
+单例预算见用例清单。测试后确认发布文件与测试包摘要一致。
 
-每S可按活动包的改动范围显式传入例如`-Focus 'font-layout-x86,font-layout-x64'`。
+每 S 可按活动包的改动范围显式传入例如 `--focus font-layout-x86,font-layout-x64`。
 工具自动加入双位宽ABI、demo边界/双行为、首次启动和传播及工具自检；未知、重复、
 空计划或仅含基础用例的计划会拒绝。结果标为`passed-focused`或
 `passed-focused-with-skips`，并列出请求、执行和未运行的用例；它不能与
-`-FullIntegration`同时使用，也不能替代T收口的完整集成与独立core矩阵。
+`--full-integration` 同时使用。用 `--plan-only` 可只输出用例计划。
+
+管理员手工入口为 `node tools/test_global.js --package <目录> --build-root <双宽构建目录>`。
+带 `--elevated --medium-token-owner-pid <PID>` 执行完整管理员套件，
+可另加 `--medium-only`。这两个入口会使用测试专用桌面。
 
 原图形资源检查运行 `cmake -P tools/verify_resource_identity.cmake`。两DLL须包含
 全部18个原始栅格表及RCDATA5完整来源说明；禁止构建时生成替代图形。
@@ -97,7 +101,7 @@ run16s保持Console子系统，交互cmd自然等待启动器；控制台目标�
 当前交互验收使用原生探针，不用computer-use；私有剪贴板权限跳过和物理输入未覆盖
 如实单列，不再要求用户反复完成整套手工操作。
 
-打包、包测试和发布入口提供-Task参数，当前默认9；Task用于版本校验及build/t9-package
+打包、包测试和发布入口提供 `--task` 参数，当前默认 9。此参数用于版本校验及 build/t9-package
 记录目录。未来任务传入实际编号，不复用旧任务scratch。
 
 字体策略以[UI](../../design/UI.md)为准：菜单System原比例按DPI缩放，控件保持既定原度量适配；本页不复制字号/字形配置。

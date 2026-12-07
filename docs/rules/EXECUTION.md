@@ -124,7 +124,7 @@ Td 只改治理且不改变产品输入时，运行治理检查、提交推送�
 保留供增量编译复用的 build/.ninja 和 build/.ccache；定期检查缓存大小，
 按既有缓存上限回收，避免重复干净构建的副本长期占用磁盘。
 
-交付及关闭前运行 `pwsh -NoProfile -File tools/Verify-Governance.ps1 -SelfTest`
+交付及关闭前运行 `node tools/verify_governance.js --self-test`
 与 `git diff --check`，再运行活动包所需检查。结构检查不证明文档陈述真实，
 也不替代人工实际 diff 复核。
 

@@ -170,7 +170,7 @@ On x64 Windows, prepare:
 
 - Native x86 and x64 MinGW-w64 GCC toolchains, with matching resource tools.
 - CMake 3.25 or later, Ninja, and ccache.
-- Node.js 20 or later and PowerShell 7.
+- Node.js 20 or later.
 
 From the repository root:
 
@@ -185,11 +185,11 @@ remain required for delivery. Compiler commands use the project ccache consisten
 including direct Ninja builds. Then create a clean candidate for release verification:
 
 ```powershell
-pwsh -NoProfile -File tools/Build-Package.ps1 -RunName local-build
+node tools/build_package.js --run-name local-build
 ```
 
 The script starts a hidden worker, copies the sources into an isolated clean
-build tree, builds both architectures, and assembles the four-file candidate at:
+build tree, builds both architectures, and assembles the seven-file candidate at:
 
 ```text
 build/t9-package/local-build/candidate/
@@ -204,10 +204,10 @@ native GCC executables.
 Test that exact candidate package:
 
 ```powershell
-pwsh -NoProfile -File tools/Test-Package.ps1 -RunName local-test `
-  -Package build/t9-package/local-build/candidate `
-  -BuildRoot build/t9-package/local-build/clean-source/build/.ninja `
-  -SourceRoot build/t9-package/local-build/clean-source
+node tools/test_package.js --run-name local-test `
+  --package build/t9-package/local-build/candidate `
+  --build-root build/t9-package/local-build/clean-source/build/.ninja `
+  --source-root build/t9-package/local-build/clean-source
 ```
 
 This also runs in a background worker; inspect its final result under

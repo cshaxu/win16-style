@@ -81,6 +81,17 @@ static int hold_progress(PCWSTR name)
 
 int wmain(int argc,wchar_t **argv)
 {
+    if(argc==2 && !wcscmp(argv[1],L"--is-admin")){
+        BYTE sid[SECURITY_MAX_SID_SIZE];
+        DWORD size=sizeof(sid);
+        BOOL member=FALSE;
+        if(!CreateWellKnownSid(WinBuiltinAdministratorsSid,NULL,sid,&size) ||
+           !CheckTokenMembership(NULL,sid,&member)){
+            fprintf(stderr,"Cannot query administrator membership: %lu\n",GetLastError());
+            return 1;
+        }
+        return member?0:77;
+    }
     if(argc==4 && !wcscmp(argv[1],L"--write-progress"))return write_progress(argv[2],argv[3]);
     if(argc==3 && !wcscmp(argv[1],L"--hold-progress"))return hold_progress(argv[2]);
     if(argc==4 && !wcscmp(argv[1],L"--move-new")){
@@ -92,7 +103,7 @@ int wmain(int argc,wchar_t **argv)
     if(argc!=3 && !direct)return 1;
     wchar_t *tail;
     unsigned long seconds=wcstoul(argv[1],&tail,10);
-    if(!*argv[1] || *tail || seconds<20 || seconds>600)return 1;
+    if(!*argv[1] || *tail || seconds<(direct?1UL:20UL) || seconds>600)return 1;
     WCHAR system[32768],cmd[32768],command[32768];
     PCWSTR executable=cmd;
     if(direct){
