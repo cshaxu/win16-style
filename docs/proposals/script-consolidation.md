@@ -20,7 +20,7 @@
 | `tests/lib-win32/process-hook/portable/CMakeLists.txt` | 可移植测试构建 | 保留 |
 | `tools/build_cache.cmake` | Ninja 工具链缓存配置 | 保留 |
 | `.github/workflows/governance.yml` | 仓库治理和来源 CI | 保留工作流，迁移步骤 |
-| `tests/demo-exe/boundary.py` | CTest 及包测试的 demo 对照 | S2/S4 共用判定 |
+| `tests/demo-exe/boundary.py` | CTest 及包测试的 demo 对照 | S2 共用 CMake 和工具链 objdump |
 | `tests/integration/vb5_checklist_compare.py` | 可选 VB5 外部样本研究 | 退役 |
 | `tests/integration/vb5_custom_compare.py` | 可选 VB5 外部样本研究 | 退役 |
 | `tests/integration/vb5_picture_compare.py` | 可选 VB5 外部样本研究 | 退役 |
@@ -31,7 +31,7 @@
 | `tests/lib-win32/process-hook/verify-upstream.py` | 公共库 README 的上游差异验证 | S2 迁入 CMake，保留与固定上游快照的对照 |
 | `tests/lib-win32/verify-matrix.ps1` | 公共库 README 的工具链矩阵入口 | S3 收敛构建入口 |
 | `tests/ntw16s-dll/painter_negative.py` | CTest 泄漏拒绝对照 | S1 迁入 CMake |
-| `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2/S4 迁移 |
+| `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2 改用 CMake 编排 nm、objdump 和旧夹具 |
 | `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 验证环境控制与恢复再迁移 |
 | `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
 | `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2 改用同一个 CMake 脚本 |
@@ -98,3 +98,9 @@
 - 命令行矩阵改用 CMake，保留空参数、含空格参数、退出码诊断和重命名主题的附件策略对照。CTest 与 `O:/winnt` 发布版均通过。
 - 进程库与样式库的源文件和归档审查共用 CMake 实现。原自测保留，两架构各实际检查 4 个进程归档和 36 个样式归档。打包构建已切换到新命令。
 - 本批完成后，剩余 Python 9 个、PowerShell 14 个。无产品源码或发布件改动。
+
+## S2 Demo 和 Delphi MDI 检查
+
+- Demo 的 CTest 与包测试改用同一 CMake 入口。真实 x64 demo 通过，真实 DLL 被拒绝。保留 PE 子系统、导出、延迟导入、系统依赖和源码边界检查。
+- Delphi MDI 的入口改用 CMake。在 x86 和 x64 兼容 DLL 上验证符号和基址提取，缺失夹具均在启动前被拒绝。完整测试使用私有桌面，本次未运行。
+- 剩余 Python 8 个、PowerShell 13 个。

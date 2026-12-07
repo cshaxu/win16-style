@@ -1829,10 +1829,10 @@
       "notice": "Project-authored fixture, repository MIT; T18 S7 allows a measured decrease after reopening while still rejecting growth above the settled baseline"
     },
     {
-      "path": "tests/demo-exe/boundary.py",
+      "path": "tests/demo-exe/boundary.cmake",
       "source": null,
       "source_blob": null,
-      "sha256": "c9a887cc15d60a2e149e8cfe57b911c4ecebd68beb780a4659eb205742c3ebd9",
+      "sha256": "560d1496793d77d43baa69b18ca89360b1a140e6ba9d012f901bf63568627277",
       "disposition": "authored",
       "review": "T5 S3 actual demo PE and native-only boundary; docs/history/M0-T5-completion.md; T6 S1 C17/GCC portability: explicit TLS, designated initialization, independent statement layout, printf argument types, native staging/helper or explicit C fixture cleanup as applicable; original notices retained, final regression pending; T17 S2 native demo gallery, exact system RichEdit load, owned native controls/fonts/images/modeless sheets and external observer; no renderer or original resources changed",
       "notice": "Project-authored fixture, repository MIT"

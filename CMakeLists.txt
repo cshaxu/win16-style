@@ -1333,7 +1333,8 @@ if(BUILD_TESTING)
     add_test(NAME compatibility/cmd-nested COMMAND ${test_driver} --name compatibility/cmd-nested -- $<TARGET_FILE:cmd-nested> --compat-build "${WIN16STYLE_OPTIONAL_RUN16}"
       $<TARGET_FILE:run16s> ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s>)
     set_tests_properties(compatibility/cmd-nested PROPERTIES TIMEOUT 550 RUN_SERIAL TRUE SKIP_RETURN_CODE 77)
-    add_test(NAME demo/boundary COMMAND ${test_driver} --name demo/boundary -- ${test_python} ${CMAKE_SOURCE_DIR}/tests/demo-exe/boundary.py $<TARGET_FILE:demo>)
+    add_test(NAME demo/boundary COMMAND ${test_driver} --name demo/boundary --
+      ${CMAKE_COMMAND} "-DOBJDUMP=${CMAKE_OBJDUMP}" "-DIMAGE=$<TARGET_FILE:demo>" -P ${CMAKE_SOURCE_DIR}/tests/demo-exe/boundary.cmake)
     set_tests_properties(demo/boundary PROPERTIES TIMEOUT 20)
     add_executable(demo-observe tests/demo-exe/observe.c)
     target_compile_definitions(demo-observe PRIVATE UNICODE _UNICODE _WIN32_WINNT=0x0A00)
