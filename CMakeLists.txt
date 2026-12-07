@@ -1168,9 +1168,10 @@ if(BUILD_TESTING)
         set(band_fixture $<TARGET_FILE:window-band-fixture>)
       endif()
       add_test(NAME launch/window-band-${band_arch} COMMAND ${test_driver} --name launch/window-band-${band_arch} --
-        ${test_python} ${CMAKE_SOURCE_DIR}/tests/run16s-exe/window_band.py $<TARGET_FILE:run16s>
-        ${WIN16STYLE_X86_BUILD}/ntw16s32.dll $<TARGET_FILE:ntw16s> ${band_fixture})
-      set_tests_properties(launch/window-band-${band_arch} PROPERTIES TIMEOUT 40 SKIP_RETURN_CODE 77)
+        ${CMAKE_COMMAND} "-DLAUNCHER=$<TARGET_FILE:run16s>"
+        "-DSHARED32=${WIN16STYLE_X86_BUILD}/ntwshk32.dll" "-DSHARED64=$<TARGET_FILE:ntwshk>"
+        "-DFIXTURE=${band_fixture}" -P ${CMAKE_SOURCE_DIR}/tests/run16s-exe/window_band.cmake)
+      set_tests_properties(launch/window-band-${band_arch} PROPERTIES TIMEOUT 40 SKIP_REGULAR_EXPRESSION "WINDOW BAND BOTH SKIP")
     endforeach()
     foreach(shell_arch IN ITEMS x86 x64)
       if(shell_arch STREQUAL "x86")

@@ -33,9 +33,9 @@ int wmain(int argc,WCHAR **argv)
     band_fn create=(band_fn)(uintptr_t)GetProcAddress(GetModuleHandleW(L"user32.dll"),"CreateWindowInBand");
     if(!create){puts("BAND SKIP unavailable");return 77;}
 #ifdef _WIN64
-    HMODULE style=GetModuleHandleW(L"ntw16s64.dll");
+    HMODULE style=GetModuleHandleW(L"ntwshk64.dll");
 #else
-    HMODULE style=GetModuleHandleW(L"ntw16s32.dll");
+    HMODULE style=GetModuleHandleW(L"ntwshk32.dll");
 #endif
     attached_fn attached=style?(attached_fn)(uintptr_t)GetProcAddress(style,"Ntw16sWindowAttached"):NULL;
     WNDCLASSW cls={0};cls.lpfnWndProc=custom_frame;cls.hInstance=GetModuleHandleW(NULL);cls.lpszClassName=L"Win16BandFixture";

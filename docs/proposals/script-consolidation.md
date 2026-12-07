@@ -32,7 +32,7 @@
 | `tests/lib-win32/verify-matrix.ps1` | 公共库 README 的工具链矩阵入口 | S3 收敛构建入口 |
 | `tests/ntw16s-dll/painter_negative.py` | CTest 泄漏拒绝对照 | S1 迁入 CMake |
 | `tests/ntw16s-dll/vcl_mdi_ref.ps1` | 包测试的 Delphi 对照 | S2 改用 CMake 编排 nm、objdump 和旧夹具 |
-| `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 验证环境控制与恢复再迁移 |
+| `tests/ntw16s-dll/virtual_print.py` | 测试 README 的虚拟打印队列实测 | S2 改用 JavaScript 保留退出码、输出轮询及清理 |
 | `tests/ntwshk-dll/separate_paths.py` | T25 七路径参数探针，要求旧四 DLL | 退役失效入口 |
 | `tests/run16s-exe/cli.py` | CTest 和包测试的 CLI 矩阵 | S2 改用同一个 CMake 脚本 |
 | `tests/run16s-exe/cli_failures.py` | CLI 失败矩阵 | S2/S4 共用判定 |
@@ -40,7 +40,7 @@
 | `tests/run16s-exe/shell_handle.py` | CTest 的 Shell 句柄和失败对照 | S2 改用 CMake |
 | `tests/run16s-exe/theme_dialog_policy.py` | CTest 和包测试的主题对话框策略 | S2/S4 迁移时保留用户工作区改动 |
 | `tests/run16s-exe/wait.py` | CTest 启动等待契约 | S2 保持进程观察和超时语义 |
-| `tests/run16s-exe/window_band.py` | CTest 和包测试的窗口层级 | S2/S4 共用判定 |
+| `tests/run16s-exe/window_band.py` | CTest 的窗口层级 | S2 改用 CMake，双侧跳过由 CTest 消费 |
 | `tests/tooling/package_case_selection.ps1` | 包测试选择器自测 | S4 随选择器迁移 |
 | `tests/tooling/package_progress_lock.ps1` | 包测试进度锁自测 | S4 随进度管理迁移 |
 | `tests/tooling/test_runner.py` | CTest 驱动自测 | S2 改为 Node.js 原生测试 |
@@ -104,3 +104,9 @@
 - Demo 的 CTest 与包测试改用同一 CMake 入口。真实 x64 demo 通过，真实 DLL 被拒绝。保留 PE 子系统、导出、延迟导入、系统依赖和源码边界检查。
 - Delphi MDI 的入口改用 CMake。在 x86 和 x64 兼容 DLL 上验证符号和基址提取，缺失夹具均在启动前被拒绝。完整测试使用私有桌面，本次未运行。
 - 剩余 Python 8 个、PowerShell 13 个。
+
+## S2 窗口层级与虚拟打印
+
+- 窗口层级用例复用 Win16 主题夹具，并用正式 DLL 名称查询公有导出。双位宽夹具编译成功，CTest 保留两项。用临时替身验证双侧成功、双侧 77、单侧失败。未运行实际私有桌面。
+- 虚拟打印需保留独立入口的退出 77，以及有界等待输出、pdfinfo 检查和临时目录清理。CMake 3.25 无法原样返回 77，CMD 需重新解释操作参数，故使用 Node.js 标准库。替身验证两种位宽、两种编码、缺少 pdfinfo 和环境跳过，临时目录已清理。未实际创建私有桌面或执行打印。
+- 剩余 Python 6 个、PowerShell 13 个。

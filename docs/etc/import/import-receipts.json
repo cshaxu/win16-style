@@ -3548,10 +3548,10 @@
       "notice": "Project-authored test; no imported resources"
     },
     {
-      "path": "tests/ntw16s-dll/virtual_print.py",
+      "path": "tests/ntw16s-dll/virtual_print.js",
       "source": null,
       "source_blob": null,
-      "sha256": "2aa7a9e658343836c90c2d17d75220ad4e7de4f21cd0c23c95e917c345c9759e",
+      "sha256": "81cf8df0fd267a396b77112ef29e91a48dce16b273b6030e533e5555dd2355a9",
       "disposition": "authored",
       "review": "T20 S1 optional virtual printer copy-count regression",
       "notice": "Project-authored test; no imported resources"
